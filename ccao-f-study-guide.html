@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAO-F Study Guide — Claude Certified Associate Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F3F4F7; --surface:#FFFFFF; --surface-2:#EEF0F5; --ink:#172033; --muted:#566074; --line:#DADFE8;
+  --accent:#2446C7; --accent-ink:#FFFFFF; --good:#1E7A45; --good-bg:#E5F4EB; --bad:#B42318; --bad-bg:#FCE9E7;
+  --warn:#8A5A00; --warn-bg:#FFF4DB; --code-bg:#1C2333; --code-ink:#E4E8F2;
+  --d1:#5B3FD6; --d2:#0B7A70; --d3:#B4620F; --d4:#B02A6B; --d5:#2F6E3B; --d6:#1F5FAF; --d7:#7A5C2E;
+  --radius-lg:14px; --radius:8px; --radius-sm:5px;
+  --font:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#11151D; --surface:#181E2A; --surface-2:#202839; --ink:#E5E8EF; --muted:#9BA4B6; --line:#2B3446;
+    --accent:#8FA7FF; --accent-ink:#0F1424; --good:#6BD49A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18;
+    --warn:#F2C76B; --warn-bg:#33280F; --code-bg:#0C1018; --code-ink:#D8DEEA;
+    --d1:#A493FF; --d2:#4FD1C0; --d3:#F0A55A; --d4:#F27BB5; --d5:#7FCB8A; --d6:#7EB3FF; --d7:#D4B07A;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:.1em .35em;border-radius:4px}
+
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:22px 16px 40px}
+.brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}
+.brand-mark{width:40px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+.brand h1{font-size:15px;line-height:1.25;margin:0;font-weight:600}
+.brand small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;margin-bottom:14px}
+.nav-group{margin:16px 0 4px;padding:0 8px;font-size:12.5px;color:var(--muted);font-weight:500}
+.nav-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;color:var(--ink)}
+.nav-btn:hover{background:var(--surface-2)}
+.nav-btn.active{background:var(--surface-2);font-weight:600}
+.dom-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px;border-radius:var(--radius-sm);cursor:pointer;text-align:left;font-size:14px;font-weight:600}
+.dom-head:hover{background:var(--surface-2)}
+.dom-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.dom-head .pct{margin-left:auto;font-weight:500;font-size:12px;color:var(--muted)}
+.dom-meter{height:3px;background:var(--line);border-radius:2px;margin:0 8px 4px 26px;overflow:hidden}
+.dom-meter span{display:block;height:100%}
+.topic-link{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;padding:5px 8px 5px 26px;border-radius:var(--radius-sm);cursor:pointer;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.topic-link:hover{background:var(--surface-2);color:var(--ink)}
+.topic-link.active{color:var(--ink);background:var(--surface-2);font-weight:500}
+.topic-link .tid{font-family:var(--mono);font-size:12px;min-width:26px;padding-top:1px}
+.topic-link .tick{margin-left:auto;color:var(--good);font-size:12px}
+
+/* Main */
+.main{padding:40px 48px 80px;min-width:0}
+.wrap{max-width:780px;margin:0 auto}
+.topbar{display:none}
+h2.page{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px;font-weight:700}
+.lede{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:62ch}
+h3{font-size:20px;margin:36px 0 12px;letter-spacing:-.01em}
+h4{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px 3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* Weight bar — the signature element */
+.weightbar{display:flex;height:64px;border-radius:var(--radius-lg);overflow:hidden;margin:10px 0 10px;border:1px solid var(--line)}
+.weightbar button{border:0;cursor:pointer;color:#fff;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;transition:filter .15s}
+.weightbar button:hover{filter:brightness(1.1)}
+.weightbar b{font-size:20px;line-height:1}
+.weightbar span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+@media (prefers-color-scheme: dark){.weightbar button{color:#10131A}}
+.legend{display:grid;gap:10px;margin:18px 0 8px}
+.legend button{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer}
+.legend button:hover{border-color:var(--muted)}
+.legend .dom-dot{margin-top:6px}
+.legend strong{display:block;font-size:15px}
+.legend small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
+.legend em{font-style:normal;font-weight:700;font-size:15px}
+
+.facts{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.facts td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.facts tr:last-child td{border-bottom:0}
+.facts td:first-child{color:var(--muted);width:34%;white-space:nowrap}
+.facts code{white-space:nowrap}
+
+.callout{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;margin:18px 0}
+.callout p:last-child{margin:0}
+
+.plan{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.plan li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.plan b{display:block}
+
+/* Topic page */
+.topic-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:4px}
+.tidbig{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.studied{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.studied[aria-pressed="true"]{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 22px;margin:14px 0}
+.box h4{margin-top:0}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.explain p{font-size:16.5px}
+.remember{border-left:4px solid var(--good)}
+.traps{border-left:4px solid var(--bad)}
+.traps li::marker{color:var(--bad)}
+.remember li::marker{color:var(--good)}
+pre{background:var(--code-bg);color:var(--code-ink);padding:16px 18px;border-radius:var(--radius);overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:14px 0}
+pre code{background:none;padding:0;color:inherit}
+.codelabel{font-size:13px;color:var(--muted);margin:22px 0 -6px}
+
+/* Questions */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;margin:14px 0}
+.q-meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;cursor:pointer;line-height:1.45;font-size:15px}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--mono);font-weight:500;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--surface-2);font-size:13px}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .k{background:var(--good);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:var(--surface)}
+.opt.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[disabled]{cursor:default}
+.why{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:var(--surface-2);font-size:15px}
+.why b{display:block;margin-bottom:2px}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.pager button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;cursor:pointer;text-align:left;max-width:48%}
+.pager button:hover{border-color:var(--muted)}
+.pager small{display:block;color:var(--muted);font-size:12.5px}
+
+/* Scenarios / cards */
+.scen{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 22px;margin:14px 0}
+.scen h4{margin:0 0 6px;font-size:18px}
+.scen .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.scen ul{margin:8px 0 0;padding-left:20px}
+
+.rules{display:grid;gap:12px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.rule .n{font-family:var(--mono);color:var(--muted);font-size:14px;padding-top:2px}
+.rule b{display:block;margin-bottom:2px}
+.rule p{margin:0;color:var(--muted);font-size:15px}
+
+.qr{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);margin:16px 0;overflow:hidden}
+.qr h4{margin:0;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:15px}
+.qr table{width:100%;border-collapse:collapse;font-size:14.5px}
+.qr td{padding:8px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.qr tr:last-child td{border-bottom:0}
+.qr td:first-child{width:38%;font-family:var(--mono);font-size:13px;word-break:break-word}
+
+.gl{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.gl div{padding:11px 18px;border-bottom:1px solid var(--line)}
+.gl div:last-child{border-bottom:0}
+.gl b{display:block}
+.gl span{color:var(--muted);font-size:15px}
+
+.oos{columns:2;column-gap:28px;padding-left:20px}
+.oos li{margin:4px 0;break-inside:avoid}
+
+/* Exam */
+.exam-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.exam-setup button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;cursor:pointer;text-align:left}
+.exam-setup button:hover{border-color:var(--accent)}
+.exam-setup b{display:block;font-size:16px}
+.exam-setup small{color:var(--muted);font-size:13.5px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 18px}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.exam-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.score{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 18px}
+.score .big{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.score .verdict{font-weight:600;font-size:18px}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.dbars{display:grid;gap:10px;margin:12px 0 24px}
+.dbar{display:grid;grid-template-columns:200px 1fr 54px;gap:12px;align-items:center;font-size:14px}
+.dbar .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.dbar .t span{display:block;height:100%}
+.empty{color:var(--muted)}
+.result-list .q{padding:16px 18px}
+
+.multi{display:inline-block;font-size:12.5px;font-weight:600;color:var(--warn);background:var(--warn-bg);padding:2px 9px;border-radius:999px;margin-bottom:8px}
+/* Search results */
+.sr{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:8px 0;cursor:pointer}
+.sr:hover{border-color:var(--accent)}
+.sr small{color:var(--muted);display:block;font-size:13.5px}
+mark{background:var(--warn-bg);color:var(--ink);padding:0 2px;border-radius:2px}
+
+/* Mobile */
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:86%;max-width:330px;z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 0 100vmax transparent}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+  .topbar button{background:var(--surface-2);border:0;border-radius:var(--radius);padding:8px 12px;cursor:pointer;font-weight:600}
+  .topbar span{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .main{padding:24px 18px 60px}
+  h2.page{font-size:27px}
+  .weightbar span{display:none}
+  .weightbar b{font-size:15px}
+  .dbar{grid-template-columns:110px 1fr 44px}
+  .oos{columns:1}
+  .facts td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Study navigation"></aside>
+  <div>
+    <div class="topbar"><button id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button><span id="topTitle">CCAO-F Study Guide</span></div>
+    <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+  </div>
+</div>
+<script>
+const CONFIG = {
+  key: "ccao-f-progress-v1",
+  brandMark: "CCAO",
+  brandTitle: "Associate Foundations",
+  brandSub: "Study guide · exam guide v1.0",
+  pageTitle: "Claude Certified Associate — Foundations",
+  lede: "Start with Domain 2 — output evaluation is the biggest domain at 21%.",
+  scenTitle: "Workplace scenarios",
+  scenNav: "Workplace scenarios",
+  scenLede: "Questions put you in a real job — HR, finance, marketing, a project lead — and ask what the sensible use of Claude is. Practise thinking from each of these seats.",
+  howWritten: "Each question describes a workplace situation and asks for the most appropriate action. The right answer is usually the one that is <b>practical and proportionate</b>: verify what matters, protect sensitive data without abandoning the task, pick the simplest feature or cheapest model that does the job, and escalate technical builds to Developers or Architects.",
+  guideNote: "The exam follows exam guide v1.0 (July 2026). It names the model types Haiku, Sonnet and Opus and features such as Projects, research mode, chat, artifacts and connectors. Newer features or model tiers may exist; answer from the guide's framing.",
+  multiNote: "Some questions are <b>multiple-response</b>: the question says how many to pick (e.g. \"Select TWO\"). You need all picks right to score it — practise those here, they're marked."
+};
+
+const DOMAINS = [
+  { id: 1, name: "Prompting and Task Execution", short: "Prompting", weight: 14, tasks: 4,
+    blurb: "Write effective prompts, break big requests into steps, iterate, and adapt your approach to the task type." },
+  { id: 2, name: "Output Evaluation and Validation", short: "Output Evaluation", weight: 21, tasks: 6,
+    blurb: "Check accuracy and completeness, spot hallucinations and bias, fact-check, know when humans must review, adapt for audiences, choose formats." },
+  { id: 3, name: "Product and Model Selection", short: "Product & Model", weight: 12, tasks: 4,
+    blurb: "Pick the right feature (Projects, research, chat, artifacts) and model (Haiku, Sonnet, Opus), and manage context and memory." },
+  { id: 4, name: "Workflow Integration and Solution Design", short: "Workflow Design", weight: 16, tasks: 5,
+    blurb: "Use Claude for requirements, research and planning, solution design, fitting into existing workflows, and explaining value and limits." },
+  { id: 5, name: "Configuration and Knowledge Management", short: "Configuration", weight: 12, tasks: 4,
+    blurb: "Set up Projects with instructions and knowledge, manage files and connectors, write system-level instructions, keep it all current." },
+  { id: 6, name: "Governance, Risk, and Responsible Use", short: "Governance & Risk", weight: 15, tasks: 4,
+    blurb: "Appropriate vs inappropriate uses, data sensitivity and privacy, organisational AI policy, and ethics." },
+  { id: 7, name: "Troubleshooting and Optimization", short: "Troubleshooting", weight: 10, tasks: 3,
+    blurb: "Diagnose weak prompts and outputs, adjust based on feedback, and make workflows faster and cheaper." }
+];
+
+const EXAM_FACTS = [
+  ["Exam code", "CCAO-F"],
+  ["Questions", "60 — multiple-choice AND multiple-response (each item says how many to select)"],
+  ["Time", "120 minutes (about 2 minutes per question)"],
+  ["Passing score", "720 on a scaled 100–1,000 range"],
+  ["Fee", "$99 USD (partner-tier discounts may apply)"],
+  ["Delivery", "Pearson VUE — online proctored or test centre; closed book"],
+  ["Score report", "Pass/fail + scaled score + percent correct per domain"],
+  ["Validity", "12 months; free online renewal assessment if you renew on time"],
+  ["Retakes", "Wait 14 days after 1st fail, 30 after 2nd, 90 after 3rd; max 4 attempts in 12 months"],
+  ["Who it's for", "Business professionals using Claude and Projects daily (ops, marketing, PM, education, comms). No coding or API knowledge needed"],
+  ["Not for", "Developers building on the API or designing agent systems — Associates escalate that work to Developers/Architects"]
+];
+
+const SCENARIOS = [
+  { name: "Operations lead", domains: [4,7,5],
+    desc: "Wants to cut the time spent on weekly status reports and vendor follow-ups using a Claude Project and connectors.",
+    watch: ["Map the current workflow before redesigning it", "Decide which steps Claude drafts vs which a human approves", "Reusable Project instructions + templates instead of re-explaining each week", "Use the cheaper/faster model for routine drafts", "Measure time saved and error rate"] },
+  { name: "Marketing manager", domains: [1,2,6],
+    desc: "Drafts campaign copy, briefs and social posts for different audiences and brand voices.",
+    watch: ["Give audience, goal, tone, length and examples of the brand voice", "Brainstorming = many options, low constraints; drafting = tight constraints", "Check product claims and statistics before publishing", "Avoid stereotypes and biased framing", "Adapt one master draft for each channel"] },
+  { name: "HR / people partner", domains: [6,2,5],
+    desc: "Uses Claude for policy summaries, job descriptions and interview guides — with personal data close by.",
+    watch: ["Anonymise or remove personal data before uploading", "Never let Claude make hiring, firing or disciplinary decisions", "Check job ads for biased language", "Human review for anything affecting individuals", "Follow the organisation's AI policy and approved tools"] },
+  { name: "Finance analyst", domains: [2,3,6],
+    desc: "Summarises reports, analyses spreadsheets and prepares figures for leadership.",
+    watch: ["Re-check every figure against the source", "Use code execution / analysis for calculations rather than trusting mental maths", "Strip account numbers and regulated data", "High-stakes numbers → human sign-off", "Ask Claude to show where each number came from"] },
+  { name: "Project manager", domains: [4,1,3],
+    desc: "Turns stakeholder notes into requirements, plans, risk logs and status updates.",
+    watch: ["Decompose: extract requirements → gaps and questions → plan", "Use the interview approach to surface missing requirements", "A Project per initiative with the charter and decisions as knowledge", "Restart or summarise long chats when context gets stale", "Communicate what Claude did and didn't verify"] },
+  { name: "Educator / trainer", domains: [1,2,6],
+    desc: "Creates lesson plans, quizzes and explanations at different reading levels.",
+    watch: ["Specify level, learning goals and format", "Check facts and answer keys", "Adapt the same content for beginners and experts", "Artifacts for reusable worksheets or interactive quizzes", "Be transparent about AI-assisted materials per policy"] }
+];
+
+const GOLDEN_RULES = [
+  ["Verify before you send", "Specific details (citations, figures, dates, names, quotes) are where hallucinations hide. Check them against the original source. Claude sounding confident is not evidence."],
+  ["Self-rated confidence is not validation", "Asking Claude 'are you sure?' or for a confidence score doesn't prove accuracy. Use an authoritative source or a qualified human."],
+  ["Protect data, don't abandon the task", "With sensitive or regulated data, remove or anonymise identifiers and use approved tools — then proceed. Uploading as-is and refusing the task are both wrong."],
+  ["Telling Claude 'don't keep this' is not a control", "Policy compliance comes from what you share, not from instructions to the model."],
+  ["Match the model to the job", "High-volume, simple work → faster, lower-cost model (Haiku). Everyday work → balanced (Sonnet). Complex reasoning or high cost of error → most capable (Opus)."],
+  ["Match the feature to the job", "Recurring work with shared files → Project. Multi-source investigation with citations → Research. Reusable standalone output → Artifact. Quick one-off → plain chat."],
+  ["Be specific and give context", "Role, goal, audience, format, constraints and examples beat a one-line ask. If a colleague would be confused by the prompt, so will Claude."],
+  ["Break big tasks into steps", "Chain smaller prompts (extract → analyse → draft → review) instead of one giant request."],
+  ["Fix the input before blaming the model", "Poor output usually means missing context, vague instructions or missing data. Add what's missing; don't just regenerate."],
+  ["Humans own high-stakes decisions", "Legal, medical, financial, HR and anything affecting individuals needs human review. Claude assists; it doesn't decide."],
+  ["Keep configurations current", "Project instructions and knowledge go stale. Update them when policies, products or templates change — and remove outdated files."],
+  ["Know your remit", "Building API integrations or agent systems is for Developers and Architects. Associates recognise that and escalate."]
+];
+
+const QUICK_REF = [
+  { title: "Which Claude feature?", rows: [
+    ["Chat", "Quick, one-off questions and drafts with no ongoing context"],
+    ["Projects", "Ongoing work: shared instructions + knowledge files used in every chat in the project"],
+    ["Research mode", "Multi-step investigation across many sources (web and connected apps), returns a cited report; takes minutes"],
+    ["Web search", "A quick current fact or recent news inside a normal chat"],
+    ["Artifacts", "Standalone output you'll reuse, edit, or share: documents, code, diagrams, small interactive tools"],
+    ["Connectors", "Let Claude read (and sometimes act in) apps like Google Drive, Gmail, Calendar, Slack"],
+    ["Memory", "Claude can recall context from past chats (where enabled); projects keep separate memory"],
+    ["Incognito chat", "Chat not saved to history or memory — but still not a substitute for data policy"],
+    ["Skills", "Packaged instructions/resources Claude loads for repeatable tasks (e.g. house style, document formats)"],
+    ["Code execution / file creation", "Run real calculations and data analysis; create Excel, Word, PowerPoint, PDF files"]]},
+  { title: "Which model?", rows: [
+    ["Haiku", "Fastest, lowest cost — high-volume, simple, well-defined tasks (classify, short replies, extraction)"],
+    ["Sonnet", "Balanced — strong quality at moderate cost; the everyday default for most work"],
+    ["Opus", "Most capable (of the three in the guide) — complex reasoning, nuanced analysis, high cost of error; slower and pricier"],
+    ["Rule", "Pick the cheapest model that meets the quality bar; escalate to a bigger model only when the task needs it"]]},
+  { title: "Context and memory", rows: [
+    ["Context window", "How much Claude can consider at once: the whole conversation + files + instructions"],
+    ["Long chat drifting?", "Ask for a summary of key decisions, start a new chat, paste the summary in"],
+    ["Switching topic", "Start a new chat — old context can confuse the new task"],
+    ["Facts needed every time", "Persist them: put them in Project knowledge or instructions"],
+    ["Big project knowledge", "Paid plans switch to retrieval (RAG) automatically when knowledge nears the limit, expanding capacity up to ~10x"],
+    ["Chats in a project", "Share instructions and knowledge — not each other's conversations"]]},
+  { title: "Projects setup checklist", rows: [
+    ["Instructions", "Role, audience, tone, format, rules, what to do when unsure"],
+    ["Knowledge", "Only current, relevant, clearly named files; remove outdated versions"],
+    ["Project name/description", "For humans — Claude acts on instructions and knowledge"],
+    ["Sharing (Team/Enterprise)", "'Can use' = chat only; 'Can edit' = change instructions and knowledge"],
+    ["Connectors", "Each user authenticates personally; Claude only sees what that user can see"],
+    ["Maintenance", "Review on a schedule and whenever policies, products or templates change"]]},
+  { title: "Hallucination warning signs", rows: [
+    ["Very specific details", "Exact citations, section numbers, statistics, URLs, quotes, dates"],
+    ["No source given", "Claims not traceable to provided documents"],
+    ["Niche or recent topics", "Things after the model's knowledge cutoff or rarely documented"],
+    ["Internal inconsistency", "Numbers or facts that change within the same answer"],
+    ["Reduce them by", "Supplying source docs, asking for quotes/citations from them, allowing 'I don't know', asking to flag uncertainty"]]},
+  { title: "Prompt building blocks", rows: [
+    ["Role", "'You are an HR policy specialist…'"],
+    ["Context", "Why this matters, who reads it, background facts"],
+    ["Task", "One clear instruction; numbered steps if order matters"],
+    ["Format", "Length, structure, headings, table vs prose"],
+    ["Constraints", "What to avoid, what to do if information is missing"],
+    ["Examples", "1–3 samples of the desired output (few-shot)"],
+    ["XML tags", "<instructions>, <context>, <document> to separate parts clearly"],
+    ["Long documents", "Put the document first and the question at the end"]]},
+  { title: "Prompting by task type", rows: [
+    ["Analysis", "Supply data, define criteria, ask for reasoning and evidence"],
+    ["Research", "Ask for sources, dates and confidence; use Research mode for breadth"],
+    ["Drafting", "Audience, purpose, tone, length, examples of voice"],
+    ["Brainstorming", "Ask for many varied options, fewer constraints, then narrow down"]]}
+];
+
+const GLOSSARY = [
+  ["Hallucination", "Confident-sounding output that is false or invented — fake citations, wrong figures, non-existent quotes."],
+  ["Context window", "The total text Claude can consider at once: conversation, files and instructions."],
+  ["Project", "A workspace with its own instructions, knowledge files and chats, so related work shares context."],
+  ["Project instructions", "Standing directions applied to every chat in a project (role, tone, format, rules)."],
+  ["Project knowledge", "Files and text uploaded to a project that Claude uses in all of that project's chats."],
+  ["RAG", "Retrieval augmented generation: Claude searches the knowledge for relevant passages instead of loading everything; used automatically when project knowledge is large."],
+  ["Connector", "A link that lets Claude access an app (Drive, Gmail, Slack…) using your own permissions."],
+  ["Research mode", "A Claude feature that runs many searches across sources and returns a cited report."],
+  ["Artifact", "A standalone piece of content (document, code, diagram, small app) shown beside the chat, easy to edit and share."],
+  ["Memory", "Claude's ability to recall context from previous chats, when enabled."],
+  ["Model tier", "Haiku (fast/cheap), Sonnet (balanced), Opus (most capable) — trade-offs in speed, cost and quality."],
+  ["Few-shot prompting", "Including a few examples of the output you want."],
+  ["Task decomposition", "Splitting a complex request into smaller, ordered steps."],
+  ["Prompt chaining", "Feeding one prompt's output into the next prompt."],
+  ["System-level instructions", "Instructions that apply across a whole conversation or project, rather than one message."],
+  ["Human-in-the-loop", "A person reviews or approves AI output before it's used."],
+  ["Anonymisation", "Removing or replacing identifiers so data can't be linked to a person."],
+  ["PII", "Personally identifiable information — names, emails, ID numbers, addresses."],
+  ["Bias", "Systematic unfairness or slant in output, e.g. stereotypes or one-sided framing."],
+  ["Grounding", "Basing answers on supplied documents rather than general memory."],
+  ["Acceptable use / usage policy", "Rules on what Claude may and may not be used for (Anthropic's and your organisation's)."],
+  ["Escalation", "Handing work beyond your remit (technical builds, high-stakes decisions) to the right expert."],
+  ["Interview pattern", "Asking Claude to question you first so it gathers the details it needs."],
+  ["Knowledge cutoff", "The date after which a model has no built-in knowledge; recent facts need search or documents."]
+];
+
+const OUT_OF_SCOPE = [
+  "Writing code against the Claude API", "Building agents or agentic systems", "MCP server development",
+  "Claude Code configuration", "Model training, fine-tuning, or internals", "Enterprise-scale AI architecture design",
+  "API parameters, tokens, pricing maths", "Machine learning theory"
+];
+
+const STUDY_PLAN = [
+  ["Week 1", "Domains 1 and 2 (35% together). Practise prompting in real work, then hunt for errors in Claude's answers. Do every question in topics 1.1–2.6."],
+  ["Week 2", "Domains 3 and 5. Build a real Project: instructions, knowledge files, a connector. Try the same task on different models and note the trade-offs."],
+  ["Week 3", "Domains 4, 6 and 7. Redesign one of your own workflows with Claude. Read your organisation's AI policy and Anthropic's usage policy."],
+  ["Week 4", "Read the 12 rules and quick reference daily. Take the 60-question mock twice; revisit every topic you miss. Aim for 80%+."]
+];
+
+const TOPICS = [];
+
+/* ================= DOMAIN 1 ================= */
+TOPICS.push({
+  id: "1.1", d: 1, title: "Create effective prompts for business and technical tasks",
+  summary: "Clear, specific, context-rich prompts: role, goal, audience, format, constraints, examples.",
+  know: ["Claude responds best to clear, explicit, specific instructions",
+         "Give the why: context and purpose behind the request",
+         "State role, audience, format and constraints",
+         "Use examples to show what good looks like",
+         "Separate parts with XML-style tags; put long documents first and the question last"],
+  explain: `<p>The single most useful test: <b>would a smart new colleague with no background understand this request?</b> If they'd need to ask questions, Claude will be guessing too.</p>
+<p>A strong business prompt covers: <b>Role</b> ("You're helping a procurement manager…"), <b>Goal and context</b> (why it's needed, what decision it supports), <b>Audience</b> (the CFO, new hires, customers), <b>Task</b> (one clear instruction; numbered steps if order matters), <b>Format</b> (one-page memo, 5 bullets, table with columns X/Y/Z, word limit), <b>Constraints</b> (tone, what to avoid, what to do if information is missing), and <b>Examples</b> of the desired output when style matters.</p>
+<p>Explaining <i>why</i> helps: "Keep it under 150 words because it will be read on mobile" lets Claude make better choices than "keep it short".</p>
+<p>When you include material, separate it clearly — e.g. <code>&lt;document&gt;…&lt;/document&gt;</code>, <code>&lt;instructions&gt;…&lt;/instructions&gt;</code> — so Claude knows what is source text and what is instruction. For long documents, put the document <b>first</b> and your question <b>at the end</b>.</p>
+<p>For technical tasks (a spreadsheet formula, a SQL query for your analyst, an automation rule) the same rules apply, plus exact details: column names, sample data, the tool/version you use, and the expected result.</p>`,
+  points: ["Specific beats short", "Context + purpose → better judgement", "Say the format you want",
+           "Examples show style faster than adjectives", "Tell Claude what to do when info is missing"],
+  traps: ["'Write something about our Q3 results' with no audience or format", "Assuming Claude knows your company's internal terms",
+          "Mixing instructions and pasted text with no separation"],
+  code: { lang: "prompt", text: `You're helping me, an operations manager, brief our CEO.
+
+<context>
+Our warehouse moved to a new picking system in May. The CEO
+wants to know whether to roll it out to the other two sites.
+</context>
+
+<data>
+[paste the monthly metrics table here]
+</data>
+
+Write a one-page briefing with: a 2-sentence recommendation,
+3 key numbers that support it, 2 risks, and next steps.
+Plain language, no jargon. If any figure needed for the
+recommendation is missing from the data, say so — don't estimate.` },
+  qs: [
+    { q: "A sales manager types: 'Write an email about the price change.' The draft is generic and misses key points. What is the BEST improvement to the prompt?",
+      opts: ["Add 'make it really good' to the prompt",
+             "Specify the audience, the change and its effective date, the reason, the desired tone, length, and the action customers should take",
+             "Ask Claude to write five versions and pick one",
+             "Switch to a different model"],
+      a: 1, why: "Generic output comes from a generic prompt. Supplying audience, facts, purpose, tone and format gives Claude what it needs." },
+    { q: "Which TWO practices most improve Claude's results when you ask questions about a 60-page contract you've pasted in?",
+      opts: ["Put the contract first and your question at the end",
+             "Ask the question first and paste the contract after it",
+             "Wrap the contract in clear tags (e.g. <contract>) so it's separated from your instructions",
+             "Remove all headings from the contract to save space"],
+      a: [0,2], multi: 2, why: "For long documents, placing the document before the question and clearly separating it from instructions both improve quality. Removing headings throws away useful structure." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.2", d: 1, title: "Apply task decomposition to structure complex requests",
+  summary: "Break big jobs into smaller, ordered steps — each easier to do well and to check.",
+  know: ["Complex requests do better as a sequence of focused steps",
+         "Prompt chaining: one step's output becomes the next step's input",
+         "Each step can be reviewed before moving on",
+         "Numbered steps when order and completeness matter"],
+  explain: `<p>"Read these 30 customer interviews, find the themes, prioritise them, and write a product strategy deck" is four jobs in one. Asking for everything at once tends to produce shallow results and makes errors hard to find.</p>
+<p><b>Decompose</b> it: (1) extract key pain points from each interview into a table; (2) group them into themes with counts; (3) prioritise themes against stated criteria; (4) draft the strategy outline; (5) turn it into slides. Each step is simpler, and you can <b>check and correct</b> its output before the next step builds on it — this is <b>prompt chaining</b>.</p>
+<p>Decomposition also lets you use the right tool at each step: Research mode for the market scan, a spreadsheet analysis for the numbers, an artifact for the final document.</p>
+<p>Within a single prompt, numbered steps ("First…, then…, finally…") help when the order matters or nothing must be skipped.</p>`,
+  points: ["One big ask → shallow output", "Check each step's output", "Errors are easier to catch early",
+           "Different steps can use different features"],
+  traps: ["One mega-prompt for a multi-stage deliverable", "Skipping the review between steps so errors compound"],
+  qs: [
+    { q: "A project manager needs to turn 40 pages of meeting notes into a risk register and an executive summary. The first single-prompt attempt missed several risks. What's the best approach?",
+      opts: ["Repeat the same prompt until the output looks complete",
+             "Break it into steps: extract all risks from the notes into a list, review it, then build the register, then write the summary from the register",
+             "Ask for a shorter executive summary",
+             "Paste only the first 10 pages"],
+      a: 1, why: "Decomposing the task gives each step full attention and lets you verify the risk list before building on it." },
+    { q: "What is the main benefit of prompt chaining compared with one large prompt?",
+      opts: ["It always uses fewer messages", "Each step is focused and its output can be checked and corrected before the next step uses it",
+             "It removes the need for human review", "It makes Claude use a more powerful model"],
+      a: 1, why: "Chaining improves focus and creates checkpoints to catch problems early." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.3", d: 1, title: "Iterate prompts to improve output quality",
+  summary: "Treat the first draft as a starting point; give specific feedback and fold lessons back into the prompt.",
+  know: ["First outputs are drafts; refine with targeted feedback",
+         "Specific feedback ('cut section 2 to 3 bullets, add the cost figure') beats 'make it better'",
+         "Provide examples of what you want when describing isn't working",
+         "Save improvements into reusable prompts or Project instructions"],
+  explain: `<p>Iteration is normal. The skill is giving feedback that tells Claude <b>exactly what to change</b>: "The tone is too casual for a board audience; remove the jokes, add the Q3 revenue figure to paragraph one, and keep it under 200 words." Vague feedback ("not quite right, try again") usually produces a different, equally off draft.</p>
+<p>Useful iteration moves: point to <b>what worked</b> so it's kept; show an <b>example</b> of the target style; add <b>missing context</b> you realise Claude didn't have; tighten <b>constraints</b>; ask Claude what information would help it ("What else do you need to know to make this stronger?").</p>
+<p>When you find a fix that works, <b>make it permanent</b>: update your saved prompt template or the Project instructions so you don't repeat the same corrections next week.</p>
+<p>If a chat has gone through many rounds and is drifting, it can be better to start a fresh chat with an improved prompt that includes everything you've learned.</p>`,
+  points: ["Name the change you want", "Keep what's good — say so", "Add missing context, not just adjectives",
+           "Promote fixes into templates/instructions", "Fresh chat + better prompt when drifting"],
+  traps: ["Clicking regenerate repeatedly hoping for luck", "'Make it better' feedback", "Making the same correction every week instead of updating the instructions"],
+  qs: [
+    { q: "Claude's draft of a training guide is accurate but too technical for new hires. What is the most effective next message?",
+      opts: ["'Try again.'", "'Rewrite for new hires with no technical background: replace jargon with plain words, add a one-line definition for any term you must keep, and use short steps.'",
+             "'Make it better.'", "Start a new chat with the original prompt"],
+      a: 1, why: "Specific, actionable feedback about audience and changes gets the right revision." },
+    { q: "Every Monday you correct Claude's weekly report draft the same way: use the company's section headings and add a 'Blockers' section. What's the best long-term fix?",
+      opts: ["Keep correcting it each week", "Add the required headings and Blockers section to your saved prompt or the Project instructions",
+             "Switch models every week", "Write the report yourself"],
+      a: 1, why: "Recurring corrections belong in reusable instructions so the output is right first time." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.4", d: 1, title: "Adapt prompting to task type: analysis, research, drafting, brainstorming",
+  summary: "Different jobs need different prompts — tight for drafting and analysis, open for brainstorming.",
+  know: ["Analysis: supply data, define criteria, ask for reasoning and evidence",
+         "Research: ask for sources, dates and uncertainty; use Research mode for breadth",
+         "Drafting: audience, purpose, tone, length, examples of voice",
+         "Brainstorming: many varied options, fewer constraints, then narrow"],
+  explain: `<p><b>Analysis</b> (e.g. "which supplier is best?"): give the data, the <b>criteria and their weights</b>, and ask Claude to show its reasoning and cite the evidence it used. Ask it to flag assumptions. For numbers, prefer Claude's analysis/code tools over mental arithmetic.</p>
+<p><b>Research</b> (e.g. "what are competitors doing on pricing?"): ask for <b>sources, dates</b> and how confident each finding is; use web search for a quick fact or <b>Research mode</b> for a broad, multi-source investigation. Ask it to separate well-supported findings from speculation.</p>
+<p><b>Drafting</b> (emails, reports, posts): specify <b>audience, purpose, tone, length, structure</b>, and give a sample of the voice. Tight constraints produce usable drafts.</p>
+<p><b>Brainstorming</b> (names, campaign ideas, solutions): <b>loosen constraints</b> and ask for <b>quantity and variety</b> ("20 ideas across different angles, including some unconventional ones"). Then evaluate and narrow down in a second step. Over-constraining a brainstorm kills the variety you wanted.</p>`,
+  points: ["Analysis → criteria + evidence", "Research → sources + dates + confidence",
+           "Drafting → audience + tone + format", "Brainstorm → breadth first, filter later"],
+  traps: ["Brainstorming with strict rules and asking for 'the single best idea'", "Asking for analysis without stating criteria",
+          "Accepting research findings without sources"],
+  qs: [
+    { q: "A team wants fresh names for a new internal tool. Which prompt approach fits best?",
+      opts: ["Ask for the one perfect name that meets ten strict criteria",
+             "Ask for 25 varied names across different styles (descriptive, playful, abstract), then shortlist against criteria in a second step",
+             "Ask Claude to research existing tool names and copy the best", "Use Research mode"],
+      a: 1, why: "Brainstorming benefits from breadth and variety first; evaluation comes after." },
+    { q: "Which TWO additions most improve a prompt asking Claude to compare three vendor proposals?",
+      opts: ["The evaluation criteria and how much each matters", "A request to show the evidence from each proposal behind its conclusions",
+             "A request for a creative, playful tone", "An instruction to answer in one sentence"],
+      a: [0,1], multi: 2, why: "Analysis tasks need explicit criteria and traceable reasoning/evidence." }
+  ]
+});
+
+/* ================= DOMAIN 2 ================= */
+TOPICS.push({
+  id: "2.1", d: 2, title: "Evaluate outputs for accuracy and completeness",
+  summary: "Check output against the request and the source: is it correct, complete, and fit for its purpose?",
+  know: ["Define what 'good' means before judging (criteria from your prompt)",
+         "Accuracy: is each claim true and supported by the source?",
+         "Completeness: did it cover every part of the request and the source?",
+         "Fitness: right audience, tone, format and length?"],
+  explain: `<p>Evaluation starts with your own request. Make a quick checklist from it: <b>every question answered? every required section present? constraints followed?</b> Then check the content.</p>
+<p><b>Accuracy</b>: Are facts, figures and names correct? When Claude summarises your documents, do its statements actually appear in them? Spot-check numbers against the source, especially totals, percentages and dates.</p>
+<p><b>Completeness</b>: Summaries can silently drop points — particularly from the middle of long documents, or items that appear only once. Compare against the source's headings or list. Ask Claude directly: "List anything from the document you didn't include."</p>
+<p><b>Fit for purpose</b>: Is it right for the reader and the channel? A correct but 3-page answer is wrong for a Slack update.</p>
+<p>Scale effort to stakes: a brainstorm needs a light check; a board paper or customer-facing figure needs line-by-line verification.</p>`,
+  points: ["Checklist from your prompt", "Spot-check figures against source", "Look for silently missing items",
+           "Fit for reader and channel", "Effort proportional to stakes"],
+  traps: ["Judging by how polished it sounds", "Assuming a summary covered everything", "Same review depth for a brainstorm and a board report"],
+  qs: [
+    { q: "Claude summarised a 12-item policy update for staff, and the summary reads well. What's the most important completeness check before sending?",
+      opts: ["Check spelling", "Compare the summary against all 12 items in the source to confirm none were dropped or changed",
+             "Ask Claude if it's complete and send if it says yes", "Make the summary shorter"],
+      a: 1, why: "Completeness is verified against the source, not by tone or self-report." },
+    { q: "Which TWO are signs that an output may be incomplete?",
+      opts: ["The source has seven sections but the summary mentions only four themes",
+             "Your prompt asked three questions and the answer only clearly addresses two",
+             "The output uses a formal tone", "The output is formatted as a table"],
+      a: [0,1], multi: 2, why: "Mismatches against the source structure or the request's questions signal gaps. Tone and format don't." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.2", d: 2, title: "Identify hallucinations, inconsistencies and biases",
+  summary: "Be most suspicious of very specific details; watch for contradictions and one-sided or stereotyped framing.",
+  know: ["Hallucination = plausible but false or invented content",
+         "Highest risk: citations, section numbers, statistics, quotes, URLs, names, dates",
+         "Inconsistencies: facts or numbers that change within or across answers",
+         "Bias: stereotypes, one-sided framing, assumptions about groups",
+         "Reduce hallucinations: supply sources, ask for quotes from them, allow 'I don't know'"],
+  explain: `<p>Language models generate likely-sounding text. That's why they can produce a <b>confident, precise-looking detail that doesn't exist</b> — a case citation, a regulation subsection, a statistic with a decimal point, a quote from a real person. Specificity <i>looks</i> trustworthy but is exactly where to focus checking.</p>
+<p>Higher risk also comes from <b>niche topics</b>, <b>recent events</b> (after the knowledge cutoff), and questions where you supplied no source material.</p>
+<p><b>Inconsistencies</b> are a strong clue: a total that doesn't match its parts, a date that differs between paragraphs, or a different answer when you ask the same question again.</p>
+<p><b>Bias</b> shows up as stereotypes (assuming nurses are women), unbalanced framing (only benefits, no risks), exclusionary language in job ads, or assumptions about a culture or group. Review people-related content with particular care.</p>
+<p><b>Reducing hallucinations:</b> give Claude the source documents and ask it to answer only from them; ask it to quote the supporting passage; explicitly allow "I don't know" or "not found in the document" — giving Claude permission to express uncertainty reduces invented answers.</p>`,
+  points: ["Precise ≠ correct", "Citations and stats get checked first", "Contradictions are red flags",
+           "Allow 'not found'", "Review people-related content for bias"],
+  traps: ["Trusting a citation because it's formatted properly", "Treating 'Not found' lines as a failure — they're the safeguard working",
+          "Fixing bias by deleting the topic instead of balancing it"],
+  qs: [
+    { q: "An analyst can only fact-check a few statements from a long Claude answer. Which TWO kinds of statement should she check first?",
+      opts: ["A precise statistic such as '37.4% of small firms'", "A citation to a specific report title and page number",
+             "A general sentence explaining what inflation is", "A transition sentence linking two paragraphs"],
+      a: [0,1], multi: 2, why: "Highly specific details like statistics and citations are the most common sites of hallucination and the most damaging if wrong." },
+    { q: "You asked Claude to answer only from attached sales data and to write 'Not found' where data is missing. The draft has several 'Not found' lines and your manager wants no gaps. What should you do?",
+      opts: ["Remove the instruction so Claude fills in estimates", "Keep the instruction and supply the missing data so Claude can complete those lines",
+             "Ask Claude to guess the most likely figures", "Delete the 'Not found' lines"],
+      a: 1, why: "'Not found' shows the safeguard working. Fix the input — provide the data — rather than inviting fabricated figures." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.3", d: 2, title: "Apply fact-checking and validation techniques",
+  summary: "Check against authoritative sources, trace claims to documents, recalculate numbers, cross-check.",
+  know: ["Verify against the original or an authoritative source",
+         "Ask Claude to quote/cite the supporting passage from provided docs, then check it",
+         "Recalculate figures (or use analysis tools) rather than trusting arithmetic in prose",
+         "Cross-check with a second source or subject-matter expert",
+         "Self-reported confidence is not validation"],
+  explain: `<p>Practical validation techniques:</p>
+<p><b>Go to the source.</b> For a regulation, read the actual clause; for a figure, open the spreadsheet; for a quote, find it in the transcript. This is the gold standard for anything high-stakes.</p>
+<p><b>Make claims traceable.</b> Ask Claude to answer from your documents and include the exact supporting quote or section for each claim. Then check the quotes exist. If Claude can't find a supporting quote, treat the claim as unsupported.</p>
+<p><b>Recalculate.</b> Re-add totals and percentages, or have Claude run the calculation with its analysis/code tool so the maths is actually computed.</p>
+<p><b>Cross-check.</b> Compare with a second independent source, or ask a subject-matter expert for specialist content.</p>
+<p><b>Consistency checks.</b> Ask the question a different way or in a fresh chat; disagreement signals uncertainty.</p>
+<p>What does <b>not</b> count: asking Claude "are you sure?", requesting a confidence rating, or rewording the text to sound more formal. None of these verify facts.</p>`,
+  points: ["Original source beats everything", "Quotes make claims checkable", "Compute, don't eyeball",
+           "Second source or expert for specialist topics", "'Are you sure?' isn't a check"],
+  traps: ["Accepting high self-rated confidence", "Reformatting as a fix for accuracy", "Checking against another AI answer as the only source"],
+  qs: [
+    { q: "Claude's summary of a new data-protection rule cites 'Article 14(3)(b)'. The summary is going to the legal team. What should you do?",
+      opts: ["Send it — the citation looks precise", "Open the official text and confirm Article 14(3)(b) exists and says what the summary claims",
+             "Ask Claude to rate its confidence from 1–10", "Rewrite the summary in more formal language"],
+      a: 1, why: "Specific citations can be fabricated. Validate against the authoritative source before sharing with a compliance audience." },
+    { q: "When asking Claude about a 50-page report you uploaded, which instruction makes its answers easiest to verify?",
+      opts: ["'Be accurate.'", "'For each point, include the exact quote and page it comes from; if you can't find support, say so.'",
+             "'Answer in one paragraph.'", "'Use your general knowledge too.'"],
+      a: 1, why: "Requiring supporting quotes makes claims traceable and lets Claude flag unsupported ones." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.4", d: 2, title: "Determine when human review or extra verification is required",
+  summary: "Stakes, audience, and irreversibility decide: high-impact or regulated output gets a qualified human.",
+  know: ["Higher stakes → more verification", "Legal, medical, financial, HR, safety and compliance content needs expert review",
+         "Anything external, published or affecting individuals needs review",
+         "Irreversible actions (sending, publishing, paying) need a human check first",
+         "Low-stakes internal drafts and brainstorms need lighter checks"],
+  explain: `<p>Ask three questions: <b>What happens if it's wrong? Who sees it? Can it be undone?</b></p>
+<p><b>Require qualified human review</b> when output: gives legal, medical, financial or tax guidance; affects a specific person (hiring, performance, discipline, credit); is regulated or goes to auditors/regulators; is published externally or sent to customers at scale; or triggers an irreversible action. The reviewer must be <b>qualified</b> for the domain — a legal summary goes to legal, not just a colleague.</p>
+<p><b>Lighter checks</b> are fine for internal brainstorms, first drafts you'll rewrite anyway, or personal notes.</p>
+<p>Claude <b>assists</b> decisions about people and money; it doesn't <b>make</b> them. Also escalate when the task itself is beyond your remit — building integrations or automated systems goes to Developers or Architects.</p>`,
+  points: ["Stakes × audience × reversibility", "Qualified reviewer, not any reviewer", "People decisions stay human",
+           "Internal brainstorms: light check", "Escalate technical builds"],
+  traps: ["Skipping review because 'Claude is usually right'", "Having a non-expert approve legal/medical content",
+          "Requiring heavy sign-off for trivial internal brainstorms"],
+  qs: [
+    { q: "Which TWO outputs most clearly need review by a qualified person before use?",
+      opts: ["A draft termination letter for an employee", "Investment guidance going into a client newsletter",
+             "Ten brainstormed names for the office quiz team", "A personal to-do list for tomorrow"],
+      a: [0,1], multi: 2, why: "Content affecting an individual's employment and external financial guidance are high-stakes and regulated; the others are low-stakes." },
+    { q: "Claude drafted 2,000 personalised renewal emails that will go out automatically tonight. What's the most appropriate step?",
+      opts: ["Send them all — they were generated from the customer database", "Review a representative sample (and the template logic) before sending, since the action is external, at scale, and irreversible",
+             "Ask Claude to double-check its own emails", "Delay indefinitely"],
+      a: 1, why: "External, high-volume, irreversible actions warrant human verification first; self-checking isn't sufficient." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.5", d: 2, title: "Edit, adapt, refine and compare outputs for the audience",
+  summary: "One core message, many versions: adjust depth, tone, length and format for each reader.",
+  know: ["Tailor depth, vocabulary, tone and length to the reader",
+         "Adapt one source into versions for different audiences/channels",
+         "Compare alternative drafts against explicit criteria",
+         "Human editing adds judgement, voice and context Claude lacks"],
+  explain: `<p>The same project update needs different shapes: an <b>executive</b> wants the decision and impact in three lines; the <b>project team</b> wants tasks and dates; <b>customers</b> want what changes for them in plain language. Ask Claude to adapt a master version for each audience, stating who they are and what they care about.</p>
+<p>Levers to adjust: <b>depth</b> (summary vs detail), <b>vocabulary</b> (jargon vs plain), <b>tone</b> (formal, warm, urgent), <b>length</b>, <b>structure</b> (bullets for scanning, narrative for persuasion), and <b>channel</b> (email, slide, chat message).</p>
+<p><b>Comparing outputs:</b> ask for two or three versions with different approaches, then judge them against criteria you state (clarity, persuasiveness, accuracy, length). You can also ask Claude to compare them — but you make the final call.</p>
+<p>Your own <b>editing</b> remains essential: add company context, correct nuance, match your voice, remove anything you can't stand behind.</p>`,
+  points: ["Who's reading? What do they need?", "Master draft → tailored versions", "Compare against stated criteria",
+           "You own the final edit"],
+  traps: ["Sending the same detailed version to the CEO and customers", "Picking the longest draft as the best",
+          "Publishing without a human edit"],
+  qs: [
+    { q: "You have a detailed technical incident report. Leadership wants a version. What's the best prompt?",
+      opts: ["'Make it shorter.'", "'Rewrite for senior leaders: 5 lines max — what happened, customer impact, cost, root cause in plain words, and what we're doing so it doesn't recur. No technical jargon.'",
+             "'Translate it into business language.'", "Send the technical report as-is"],
+      a: 1, why: "Specifying audience, length and exactly what they need produces a fit-for-purpose version." },
+    { q: "Claude produced three versions of a fundraising appeal. What's the best way to choose?",
+      opts: ["Pick the longest", "Evaluate each against criteria you define (clarity of ask, emotional tone, accuracy, length) and edit the strongest",
+             "Pick the first one", "Merge all three"],
+      a: 1, why: "Comparison works best against explicit criteria, followed by human editing." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.6", d: 2, title: "Organise information and choose output formats (artifacts, inline, structured data)",
+  summary: "Inline for quick reading, artifacts for reusable standalone pieces, structured data for systems and comparison.",
+  know: ["Inline (in the chat): short answers, quick explanations, conversation",
+         "Artifacts: standalone content you'll reuse, iterate, download or share (documents, code, diagrams, small tools)",
+         "Structured data (tables, JSON, CSV): comparisons, feeding spreadsheets or other systems",
+         "Organise information to match how it will be used"],
+  explain: `<p><b>Inline</b> responses suit quick answers and back-and-forth discussion — things you read once.</p>
+<p><b>Artifacts</b> appear as a separate piece of content beside the chat. Use them for substantial, <b>standalone</b> output you'll <b>edit, reuse, download or share</b>: a policy document, a template, a slide outline, a chart, a simple calculator or interactive quiz. They're easy to iterate ("update the artifact to add a section on…") without scrolling through chat.</p>
+<p><b>Structured data</b> — a table, CSV or JSON — is the right choice when information will be <b>compared, sorted, filtered, or imported</b> into another system (a spreadsheet, CRM, tracker). Ask for consistent column names and one row per item.</p>
+<p><b>Curating</b> information means deciding what to include, grouping related points, ordering by importance, and removing noise — e.g. turning 200 survey comments into a table of themes with counts and representative quotes.</p>`,
+  points: ["Read once → inline", "Reuse/share/iterate → artifact", "Compare/import → table, CSV, JSON",
+           "Group, rank, and cut noise"],
+  traps: ["A 6-page procedure buried in a chat reply", "A prose paragraph for data that needs sorting",
+          "An artifact for a one-line answer"],
+  qs: [
+    { q: "You need a reusable onboarding checklist that your team will update and share every month. Which output format fits best?",
+      opts: ["An inline chat reply", "An artifact (a standalone document you can iterate on and share)",
+             "A JSON object", "A voice note"],
+      a: 1, why: "Standalone content you'll reuse, edit and share is what artifacts are for." },
+    { q: "You want Claude to extract supplier name, contract value, start date and renewal date from 50 contracts so finance can sort and filter them. What format should you ask for?",
+      opts: ["A narrative summary of each contract", "A table (or CSV) with one row per contract and fixed columns",
+             "Bullet points per contract", "A slide deck"],
+      a: 1, why: "Structured, consistent columns suit sorting, filtering and importing into spreadsheets." }
+  ]
+});
+
+/* ================= DOMAIN 3 ================= */
+TOPICS.push({
+  id: "3.1", d: 3, title: "Select the right product feature: Projects, research mode, chat, artifacts",
+  summary: "Ongoing work → Project. Deep multi-source investigation → Research. Reusable output → Artifact. Quick ask → Chat.",
+  know: ["Chat: quick, one-off tasks", "Projects: recurring work with shared instructions and knowledge",
+         "Research mode: broad, multi-source investigation with citations",
+         "Artifacts: standalone, editable, shareable outputs",
+         "Supporting features: web search, connectors, memory, file creation, skills"],
+  explain: `<p><b>Chat</b> is for quick, self-contained tasks: rephrase this email, explain a term, brainstorm five ideas.</p>
+<p><b>Projects</b> are workspaces for <b>ongoing</b> work. You set <b>instructions</b> once and upload <b>knowledge</b> (brand guide, policies, product sheets); every chat inside the project uses them. Choose a Project when you'll do related work repeatedly or with the same reference material — a client account, a quarterly report, a course you teach. On Team/Enterprise plans projects can be shared with colleagues.</p>
+<p><b>Research mode</b> runs many searches across the web (and connected sources) over several minutes and returns a <b>report with citations</b>. Use it for broad questions like a competitor landscape or a policy scan. For a single current fact, normal <b>web search</b> in chat is faster.</p>
+<p><b>Artifacts</b> hold standalone output — documents, code, visualisations, small interactive tools — that you'll refine and share.</p>
+<p>Others: <b>connectors</b> bring in your Drive, email or calendar; <b>file creation/code execution</b> produces spreadsheets and decks and runs real calculations; <b>memory</b> recalls context across chats.</p>`,
+  points: ["Repeat work + same files → Project", "Breadth + citations → Research", "Single fact → web search",
+           "Reusable deliverable → Artifact", "One-off → Chat"],
+  traps: ["Re-uploading the same brand guide in every new chat", "Using Research mode for a one-line fact",
+          "Building a Project for a single quick question"],
+  qs: [
+    { q: "A consultant writes weekly updates for the same client, always using the client's style guide, glossary and project charter. What should she set up?",
+      opts: ["Paste the documents into each new chat", "A Project with the style guide, glossary and charter as knowledge and instructions for the update format",
+             "Research mode each week", "An artifact"],
+      a: 1, why: "Recurring work with the same reference material is exactly what Projects are for." },
+    { q: "A strategy lead needs a briefing on how five competitors have changed pricing in the last year, with sources. Which feature fits best?",
+      opts: ["Plain chat without search", "Research mode", "An incognito chat", "Project instructions"],
+      a: 1, why: "Broad, multi-source investigation that needs citations suits Research mode." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.2", d: 3, title: "Differentiate Claude model types: Haiku, Sonnet, Opus",
+  summary: "Haiku = fastest and cheapest; Sonnet = balanced; Opus = most capable, slower and pricier.",
+  know: ["Haiku: fastest, lowest cost, good for simple high-volume tasks",
+         "Sonnet: balanced intelligence, speed and cost — common default",
+         "Opus: most capable of the three for complex reasoning; highest cost, slower",
+         "Trade-off is always capability vs speed vs cost"],
+  explain: `<p>Claude comes in model families that trade off <b>capability, speed and cost</b>:</p>
+<p><b>Haiku</b> — the smallest and fastest; lowest cost. Great for <b>high-volume, well-defined</b> work: classifying tickets, short reply drafts, extracting fields, quick summaries.</p>
+<p><b>Sonnet</b> — the <b>balanced</b> middle: strong reasoning and writing at moderate cost and good speed. A sensible default for most day-to-day business work.</p>
+<p><b>Opus</b> — the most capable of the three the exam names: <b>complex, multi-step reasoning</b>, nuanced analysis, difficult writing, situations where a mistake is costly. Slower and more expensive, so reserve it for work that needs it.</p>
+<p>(Anthropic has since added an even higher tier above Opus; the exam guide only names Haiku, Sonnet and Opus, so answer within that frame.)</p>`,
+  points: ["Haiku: speed + volume", "Sonnet: everyday default", "Opus: hardest problems",
+           "Bigger isn't automatically better — it's slower and costlier"],
+  traps: ["'Always use the most capable model to maximise quality'", "Using the smallest model for nuanced legal analysis"],
+  qs: [
+    { q: "Which model type best fits tagging 20,000 support emails into five clear categories overnight, where cost matters?",
+      opts: ["Opus, for maximum quality", "Haiku, a fast low-cost model suited to simple high-volume tasks",
+             "Whichever model is newest", "Alternate between all three"],
+      a: 1, why: "Simple, well-defined, high-volume work suits the fastest, lowest-cost model." },
+    { q: "A strategy team needs a nuanced analysis of conflicting market reports to inform a major investment decision. Which choice fits best?",
+      opts: ["Haiku, because it's fastest", "Opus, the most capable model, because the reasoning is complex and the cost of error is high",
+             "The cheapest model, then ask it to think harder", "No model — AI can't analyse reports"],
+      a: 1, why: "Complex reasoning with high stakes justifies the most capable model." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.3", d: 3, title: "Align model selection with task requirements: cost, speed, quality",
+  summary: "Choose the cheapest, fastest model that meets the quality bar; move up only when the task demands it.",
+  know: ["Start from requirements: quality needed, volume, turnaround time, budget",
+         "Simple + high volume → faster, cheaper model",
+         "Complex + high stakes → more capable model",
+         "Test on samples; upgrade only if quality falls short",
+         "Mix models across steps of a workflow"],
+  explain: `<p>Model choice is a business trade-off. Ask: <b>How good does this need to be? How many? How fast? What budget?</b></p>
+<p>Default to the <b>least expensive model that reliably meets the quality bar</b>. If a test batch shows Haiku handles your FAQ replies well, using Opus for them just adds cost and latency. If the smaller model misses nuance in contract review, step up.</p>
+<p>Workflows can <b>mix models</b>: a fast model triages or extracts, a more capable one handles the tricky subset or the final synthesis.</p>
+<p>Speed matters too: real-time customer-facing drafts favour fast models; an overnight strategic analysis can afford a slower, stronger one.</p>`,
+  points: ["Requirements first, model second", "Test a sample before scaling", "Upgrade only when needed",
+           "Different steps can use different models"],
+  traps: ["'Use the best model for everything'", "'Use the cheapest for everything'", "Switching platforms or disabling features to save money"],
+  qs: [
+    { q: "A team uses the most capable model to generate thousands of short, routine order-confirmation messages and costs are rising. Quality needs are modest. What's the best change?",
+      opts: ["Keep the most capable model — quality first", "Switch these messages to a faster, lower-cost model and check a sample for quality",
+             "Turn off all Claude features", "Move to another AI vendor"],
+      a: 1, why: "Matching a cheaper, faster model to simple, high-volume work balances cost and quality." },
+    { q: "Which TWO factors should most drive the choice of model for a new task?",
+      opts: ["How complex the reasoning is and how costly an error would be", "The volume of requests and how quickly results are needed",
+             "Which model has the most recent release date", "Which model a colleague used for a different task"],
+      a: [0,1], multi: 2, why: "Model selection balances quality needs (complexity, cost of error) against speed and cost (volume, turnaround)." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.4", d: 3, title: "Manage context limits and memory: restart, summarise, or persist",
+  summary: "Long or drifting chat → summarise and restart. New topic → new chat. Needed every time → persist in a Project.",
+  know: ["The context window holds the conversation, files and instructions",
+         "Very long chats can lose focus or let earlier details fade",
+         "Restart when switching topics or when a chat drifts",
+         "Summarise key decisions before restarting and carry the summary over",
+         "Persist recurring information in Project knowledge/instructions; memory recalls context across chats when enabled"],
+  explain: `<p>Claude works within a <b>context window</b> — everything in the current conversation, plus uploaded files and instructions. In very long conversations, earlier details may get less attention, outdated instructions can conflict with new ones, and answers may start to drift.</p>
+<p>Three moves:</p>
+<p><b>Restart</b> — when you switch to an unrelated task, or a chat has become muddled with abandoned directions. A fresh chat avoids old context confusing the new job.</p>
+<p><b>Summarise</b> — when you need continuity. Ask Claude: "Summarise the decisions, key facts, open questions and the current draft," then start a new chat with that summary. You keep what matters and drop the noise.</p>
+<p><b>Persist</b> — when information is needed <b>every time</b> (style rules, product facts, team roster): put it in <b>Project instructions or knowledge</b>, so every chat starts with it. Chats in a project share its knowledge — not each other's conversations. <b>Memory</b> (where enabled) can recall context from past chats, but deliberate project knowledge is more reliable for must-have facts.</p>
+<p>For big document sets, Projects on paid plans automatically switch to retrieval mode so they can hold far more knowledge.</p>`,
+  points: ["New topic → new chat", "Drifting → summary + restart", "Every-time facts → Project knowledge",
+           "Chats in a project don't see each other's conversations"],
+  traps: ["Continuing a 200-message chat after it started contradicting itself", "Assuming another chat in the same project 'remembers' your decisions",
+          "Re-explaining the same background in every new chat instead of persisting it"],
+  qs: [
+    { q: "After a very long chat planning an event, Claude starts mixing up the venue options you rejected earlier with the one you chose. What's the best approach?",
+      opts: ["Keep going and correct it each time", "Ask Claude to summarise the confirmed decisions and open items, then start a new chat with that summary",
+             "Switch to a smaller model", "Delete the earlier messages one by one"],
+      a: 1, why: "Summarising and restarting keeps the essential facts while clearing confusing old context." },
+    { q: "You decided on a pricing approach in one chat inside your Project. In a new chat in the same Project, Claude doesn't know about it. Why, and what's the fix?",
+      opts: ["The Project is broken; recreate it", "Chats in a project share instructions and knowledge, not each other's conversations — add the decision to Project knowledge or instructions",
+             "Memory must be turned off", "You need a larger model"],
+      a: 1, why: "Anything that should carry across chats needs to be persisted in the project's knowledge or instructions." }
+  ]
+});
+
+/* ================= DOMAIN 4 ================= */
+TOPICS.push({
+  id: "4.1", d: 4, title: "Apply Claude to analyse requirements and use cases",
+  summary: "Use Claude to turn messy input into clear requirements, surface gaps, and judge which use cases suit AI.",
+  know: ["Extract and structure requirements from notes, emails, interviews",
+         "Ask Claude to find gaps, ambiguities and conflicting requirements",
+         "Interview pattern: let Claude ask you clarifying questions",
+         "Evaluate use cases: value, feasibility, risk, data sensitivity, need for human judgement"],
+  explain: `<p>Requirements often arrive as scattered meeting notes, emails and wish lists. Claude is good at <b>structuring</b> them: "From these notes, list functional requirements, non-functional requirements, open questions, and conflicts between stakeholders, in a table."</p>
+<p>Ask it to be critical: <b>what's missing, ambiguous, or contradictory?</b> ("Sales wants weekly reports, finance says monthly.") Those become questions for stakeholders — Claude doesn't resolve them by guessing.</p>
+<p>The <b>interview pattern</b> helps when you're not sure what you need: "Before drafting anything, ask me up to 10 questions about this process."</p>
+<p>When assessing whether a <b>use case</b> fits Claude, weigh: business value and volume; whether the task is language/analysis-heavy (good fit) vs needs real-time systems or guaranteed precision (weaker fit); data sensitivity; cost of error; and how much human judgement must stay in the loop. Good early use cases are frequent, time-consuming, low-to-medium risk, and easy to review.</p>`,
+  points: ["Structure the mess into tables", "Surface conflicts — don't paper over them",
+           "Let Claude interview you", "Good first use cases: frequent, reviewable, lower risk"],
+  traps: ["Letting Claude 'resolve' conflicting stakeholder requirements by picking one", "Starting AI adoption with the highest-risk process"],
+  qs: [
+    { q: "A business analyst has notes from six stakeholder interviews with overlapping and conflicting needs. What's the most useful first request to Claude?",
+      opts: ["'Write the final requirements document.'",
+             "'Organise these notes into a table of requirements by stakeholder, flag conflicts and ambiguities, and list questions to resolve them.'",
+             "'Choose the most important stakeholder's view.'", "'Summarise in one sentence.'"],
+      a: 1, why: "Structuring requirements and surfacing conflicts for humans to resolve is the right use of Claude at this stage." },
+    { q: "Which TWO characteristics make a process a strong first candidate for using Claude?",
+      opts: ["It's frequent and time-consuming, involving lots of reading or writing", "Outputs are easy for a person to review before use",
+             "Errors would cause irreversible legal harm with no review step", "It requires real-time control of physical machinery"],
+      a: [0,1], multi: 2, why: "Frequent, language-heavy, reviewable tasks give value with manageable risk." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.2", d: 4, title: "Leverage Claude for research, planning and process optimisation",
+  summary: "Research with sources, plan with structure, and map current processes to find what Claude can speed up.",
+  know: ["Research: Research mode/web search with sources; verify key findings",
+         "Planning: timelines, task breakdowns, risk lists, dependencies",
+         "Process optimisation: map current steps, find bottlenecks and repetitive work",
+         "Claude proposes; people decide and validate"],
+  explain: `<p><b>Research:</b> use Research mode for broad questions, web search for quick facts, and your own uploaded documents for internal knowledge. Ask for sources and dates, and verify the findings your decision depends on.</p>
+<p><b>Planning:</b> give Claude the goal, constraints (deadline, budget, team size) and known dependencies; ask for a phased plan, a task list with owners, risks and mitigations. Then sanity-check estimates against your team's reality.</p>
+<p><b>Process optimisation:</b> describe the current process step by step (or have Claude interview you), then ask: Where are the bottlenecks? Which steps are repetitive reading/writing that Claude could draft? Where are handoffs causing delays? Which steps need human judgement? This produces a prioritised list of improvements rather than "use AI everywhere".</p>`,
+  points: ["Sources for research, always", "Constraints make plans realistic", "Map before you optimise",
+           "Keep humans on judgement steps"],
+  traps: ["Accepting a plan's time estimates without checking", "Automating a broken process instead of fixing it first"],
+  qs: [
+    { q: "An operations lead wants to use Claude to improve the invoice-approval process. What should come first?",
+      opts: ["Ask Claude to automate approvals immediately", "Describe or map the current steps, then ask Claude to identify bottlenecks, repetitive tasks it could assist with, and steps needing human judgement",
+             "Buy a new finance system", "Ask Claude to approve all invoices under $10,000"],
+      a: 1, why: "Understanding the current process first leads to targeted, safe improvements." },
+    { q: "Claude produced a project plan that finishes in six weeks. What's the most appropriate next step?",
+      opts: ["Publish it to stakeholders immediately", "Check estimates, dependencies and resource assumptions with the team before committing",
+             "Ask Claude to shorten it to four weeks", "Ignore it"],
+      a: 1, why: "Claude's plan is a draft; people validate feasibility before committing." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.3", d: 4, title: "Use Claude to support solution design, development and iteration",
+  summary: "Explore options, prototype quickly with artifacts, test with real cases, and iterate.",
+  know: ["Generate and compare alternative solution options with pros/cons",
+         "Prototype with artifacts (templates, mock-ups, simple tools)",
+         "Test with real or representative examples, including edge cases",
+         "Iterate based on results and feedback",
+         "Escalate production-grade technical builds to Developers/Architects"],
+  explain: `<p>Claude helps you move from idea to working solution faster. Ask for <b>several options</b> ("three ways to handle customer onboarding emails, with pros, cons and effort"), then pick and refine.</p>
+<p><b>Prototype</b> with artifacts: an email template set, a decision checklist, a simple calculator or form, a slide outline. Prototypes make ideas concrete for stakeholder feedback.</p>
+<p><b>Test</b> the solution on real examples — including awkward edge cases (an angry customer, missing data, unusual requests) — before rolling out. Collect feedback, then iterate on the prompt, instructions, or knowledge.</p>
+<p>Know your remit: if the solution needs API integrations, automated agents, or connecting systems at enterprise scale, <b>escalate</b> to Claude Developers or Architects with a clear description of the need.</p>`,
+  points: ["Options before commitment", "Prototype to get feedback", "Test edge cases", "Escalate technical builds"],
+  traps: ["Rolling out after testing only the easy example", "Trying to build a production integration yourself as an Associate"],
+  qs: [
+    { q: "You've built a Claude Project that drafts responses to supplier queries. Before rolling it out to the team, what should you do?",
+      opts: ["Roll out immediately", "Test it on a set of real past queries, including unusual and difficult ones, and refine the instructions based on results",
+             "Test it on one easy query", "Ask Claude whether it's ready"],
+      a: 1, why: "Testing with realistic and edge cases before rollout catches problems early." },
+    { q: "Your team wants Claude to automatically read new orders from the ERP system and post updates to the warehouse system without human involvement. As an Associate, what's the appropriate step?",
+      opts: ["Build it yourself using trial and error", "Document the requirement and escalate to a Claude Developer or Architect to design the integration",
+             "Copy and paste orders manually forever", "Abandon the idea"],
+      a: 1, why: "Automated system integrations are beyond the Associate remit; escalation is expected." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.4", d: 4, title: "Integrate Claude into existing workflows to augment or redesign them",
+  summary: "Augment = Claude assists inside today's steps. Redesign = rethink the steps around what Claude makes possible.",
+  know: ["Augment: Claude drafts, summarises or checks within the current process",
+         "Redesign: restructure the workflow, removing or merging steps",
+         "Define handoffs: where Claude's output goes, who reviews, when",
+         "Use Projects, templates and connectors to make it repeatable",
+         "Measure impact (time saved, quality, errors)"],
+  explain: `<p><b>Augmenting</b> keeps the process and inserts Claude at the slow steps: drafting the first version of a report, summarising long threads before a meeting, checking a document against a checklist. Low disruption, quick wins.</p>
+<p><b>Redesigning</b> asks: if drafting takes minutes instead of hours, what should the process look like now? Maybe the weekly status meeting becomes an async Claude-drafted update with a short decision call. Bigger gains, more change management.</p>
+<p>Either way, design the <b>handoffs</b>: what input Claude gets, what it produces, who reviews it, and where it goes next. Make it <b>repeatable</b> with a Project (instructions + templates), saved prompts, and connectors to the documents and email it needs.</p>
+<p><b>Measure</b> before and after — hours spent, turnaround time, error rate, satisfaction — so you can show value and catch problems.</p>`,
+  points: ["Augment: quick, low-risk", "Redesign: bigger gains, more change", "Explicit review points",
+           "Repeatable via Projects/templates", "Measure before and after"],
+  traps: ["Adding Claude with no defined review step", "Rolling out with no baseline to measure against"],
+  qs: [
+    { q: "A communications team currently writes each monthly newsletter from scratch over three days. Which change is an example of augmenting the existing workflow?",
+      opts: ["Having Claude draft each section from submitted updates, with the team still editing and approving as before",
+             "Replacing the newsletter with an AI chatbot", "Cancelling the newsletter", "Letting Claude publish without review"],
+      a: 0, why: "Augmenting inserts Claude into existing steps while keeping the process and human review." },
+    { q: "Which TWO actions best make a new Claude-assisted workflow reliable and repeatable for a team?",
+      opts: ["Set up a shared Project with instructions, templates and reference files", "Define who reviews Claude's output and at which step",
+             "Let each person write their own prompts from scratch every time", "Skip review to save time"],
+      a: [0,1], multi: 2, why: "Shared configuration and defined review points create consistency and quality control." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.5", d: 4, title: "Communicate Claude's value and limitations to stakeholders",
+  summary: "Be concrete about benefits, honest about limits, and clear about the human role.",
+  know: ["Show value with concrete examples and measured results",
+         "Be honest about limitations: hallucinations, knowledge cutoff, context limits, no guarantee of accuracy",
+         "Explain the human-in-the-loop and verification steps",
+         "Set realistic expectations; avoid hype and fear"],
+  explain: `<p>Stakeholders need a balanced picture. <b>Value</b> is most convincing when concrete: "Drafting the vendor summaries went from 4 hours to 45 minutes, with the same review step and no increase in errors." Show a before/after example.</p>
+<p><b>Limitations</b> to explain plainly: Claude can produce confident errors (hallucinations); it may not know recent events; it works within a context limit; it doesn't have access to company systems unless connected; and it shouldn't make final decisions on people, money or legal matters.</p>
+<p>Explain the <b>controls</b>: who reviews what, which data is allowed, how output is verified. This builds trust without overpromising.</p>
+<p>Tailor the message: executives care about ROI and risk; frontline teams care about how their day changes and whether they're still in control; legal/compliance care about data handling and policy.</p>`,
+  points: ["Numbers and examples beat claims", "Name the limits honestly", "Explain the review controls",
+           "Tailor to each stakeholder"],
+  traps: ["Promising '100% accurate' or 'fully automated'", "Hiding limitations to get buy-in", "Dismissing concerns instead of addressing them"],
+  qs: [
+    { q: "A director asks whether Claude-generated customer reports can now go out without anyone checking them. What's the most appropriate response?",
+      opts: ["'Yes, Claude is always accurate.'", "Explain that Claude speeds up drafting significantly but can make confident errors, so a review step stays in place — and share the time saved with review included",
+             "'No, AI is too risky to use at all.'", "Avoid the question"],
+      a: 1, why: "Balanced communication states value and limitations and explains the human control." },
+    { q: "What is the strongest way to demonstrate Claude's value to a sceptical finance leader?",
+      opts: ["Share general articles about AI", "Show measured results from a pilot — time saved, quality maintained, review steps — with a real before/after example",
+             "Say competitors are using it", "Promise cost savings without data"],
+      a: 1, why: "Concrete, measured evidence is most persuasive and credible." }
+  ]
+});
+
+/* ================= DOMAIN 5 ================= */
+TOPICS.push({
+  id: "5.1", d: 5, title: "Configure Claude Projects with instructions and knowledge sources",
+  summary: "Instructions tell Claude how to behave; knowledge gives it what to know — both apply to every chat in the Project.",
+  know: ["A Project = instructions + knowledge + its own chats",
+         "Instructions shape behaviour across all chats in the Project",
+         "Knowledge files are used across all chats in the Project",
+         "Claude acts on instructions and knowledge — not the project name/description",
+         "Large knowledge automatically switches to retrieval (RAG) on paid plans",
+         "Sharing (Team/Enterprise): 'can use' vs 'can edit'"],
+  explain: `<p>A <b>Project</b> is a self-contained workspace with its own chats and a knowledge base. Two configuration pieces matter:</p>
+<p><b>Project instructions</b> — standing guidance used in every chat: role, audience, tone, output formats, rules ("always cite the policy section"), and what to do when unsure. They work alongside your personal preferences and chosen style.</p>
+<p><b>Project knowledge</b> — documents and text you upload (style guide, product catalogue, policies, templates). Anything uploaded is used across all chats in that project. Choose <b>relevant, current, clearly named</b> files — good file names help Claude find the right information, especially when the project is large.</p>
+<p>When knowledge approaches the context limit, Claude on paid plans automatically switches to <b>retrieval (RAG) mode</b>, searching the knowledge for relevant passages and expanding capacity up to about ten times.</p>
+<p>The project's <b>name and description</b> help people find it; Claude acts on instructions and knowledge. On Team/Enterprise plans you can share a project: <b>Can use</b> members chat with it; <b>Can edit</b> members can change instructions and knowledge.</p>`,
+  points: ["Behaviour → instructions; facts → knowledge", "Every chat in the project gets both",
+           "Clear file names help retrieval", "Name/description is for humans",
+           "Give 'can edit' only to people who maintain it"],
+  traps: ["Putting key rules only in the project description", "Uploading every old version 'just in case'",
+          "Giving the whole department edit rights"],
+  qs: [
+    { q: "You want every chat in your 'Client Proposals' Project to follow the company template and a formal tone. Where should this guidance go?",
+      opts: ["In the project's title", "In the Project instructions (with the template uploaded as knowledge)",
+             "In the first chat only", "In your phone's notes"],
+      a: 1, why: "Project instructions apply to every chat; the template belongs in knowledge." },
+    { q: "Which TWO statements about Claude Projects are correct?",
+      opts: ["Files in project knowledge are available across all chats in that project",
+             "On paid plans, very large project knowledge is handled by automatically switching to retrieval mode",
+             "Each chat in a project can read the full conversations of the other chats", "Claude follows rules written only in the project description"],
+      a: [0,1], multi: 2, why: "Knowledge is shared across chats and scales via retrieval. Chats don't see each other's conversations, and Claude acts on instructions/knowledge, not the description." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.2", d: 5, title: "Manage uploaded knowledge and connectors (e.g. Google Drive, Gmail)",
+  summary: "Upload for stable reference files; connect for live sources. Connectors use each person's own permissions.",
+  know: ["Uploaded files: fixed snapshots — must be replaced when they change",
+         "Connectors: live access to services like Google Drive, Gmail, Calendar, Slack",
+         "Each user authenticates personally; Claude can't see more than that user can",
+         "Team/Enterprise: an Owner enables a connector org-wide before users authenticate",
+         "Admins can restrict actions (e.g. read but not send)",
+         "Only connect trusted services; disconnect what you don't use"],
+  explain: `<p><b>Uploaded knowledge</b> is a snapshot. Great for stable references (brand guide, policy PDF). But when the source changes, the upload doesn't — you must replace it.</p>
+<p><b>Connectors</b> give Claude live access to your apps — e.g. search your Drive, read email threads, check your calendar — so answers use current information without re-uploading.</p>
+<p>Key facts about connectors: an organisation (Team/Enterprise) Owner first <b>enables</b> a connector, but that grants nobody access by itself — <b>each person authenticates with their own account</b>. Claude then inherits <b>that person's permissions</b>: it can't reach a file or channel the user can't access. Admins can <b>restrict actions</b> — for example allow reading email but block sending. For Google Workspace, Claude can read email and create drafts with your approval; sending is done by you.</p>
+<p>Good hygiene: connect only <b>trusted</b> services, review the permissions requested, turn on only the connectors a conversation needs, and <b>disconnect</b> ones you no longer use.</p>`,
+  points: ["Upload = snapshot; connector = live", "Org enablement ≠ user access", "Claude inherits each user's permissions",
+           "Admins can make connectors read-only", "Least access, trusted sources"],
+  traps: ["Assuming enabling a connector for the org shares everyone's files", "Leaving an outdated uploaded PDF while the live doc changed",
+          "Connecting unknown custom servers without reviewing access"],
+  qs: [
+    { q: "Your team's pricing sheet in Google Drive changes weekly, but Claude keeps quoting old prices from a copy uploaded to the Project two months ago. What's the best fix?",
+      opts: ["Remind Claude each time to use new prices", "Remove the outdated upload and use the Google Drive connector (or replace the file whenever it changes)",
+             "Upload every weekly version alongside the old ones", "Switch to Opus"],
+      a: 1, why: "Uploads are snapshots; live sources suit a connector, and outdated copies should be removed." },
+    { q: "An admin enabled the Google Drive connector for the whole organisation. What can Claude access for a given employee?",
+      opts: ["All files in the company Drive", "Nothing until that employee authenticates, and then only files that employee already has permission to see",
+             "Only the admin's files", "Every file shared with anyone in the company"],
+      a: 1, why: "Each user authenticates individually and Claude inherits that user's permissions." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.3", d: 5, title: "Create effective system-level instructions",
+  summary: "Write standing instructions like a brief to a new team member: role, audience, rules, format, and what to do when unsure.",
+  know: ["System-level = applies to the whole project/conversation (project instructions, preferences, styles)",
+         "Define role, audience, tone, output format and boundaries",
+         "Explain the reason behind rules",
+         "Tell Claude how to handle uncertainty and missing information",
+         "Keep instructions focused and consistent; avoid contradictions"],
+  explain: `<p>System-level instructions — in Claude.ai, mainly <b>Project instructions</b>, plus personal <b>preferences</b> and <b>styles</b> — apply to every message, so they're your highest-leverage text.</p>
+<p>A solid structure: <b>Role</b> ("You support the customer success team at a SaaS company"). <b>Audience</b> ("Replies go to non-technical customers"). <b>Goals and priorities</b>. <b>Format</b> ("Greeting, 3 short paragraphs max, sign-off"). <b>Rules with reasons</b> ("Never promise delivery dates, because logistics confirms them"). <b>Knowledge use</b> ("Base product answers on the attached FAQ; if it's not covered, say so and suggest contacting support"). <b>Uncertainty</b> ("If you're unsure, ask a clarifying question rather than guessing").</p>
+<p>Keep them <b>specific and consistent</b>. Contradictory rules ("be brief" and "explain everything thoroughly") produce inconsistent output. Long walls of minor rules dilute the important ones — prioritise.</p>
+<p>Instructions shape behaviour, but they are <b>not a data-security control</b>: telling Claude "don't remember this" doesn't make it acceptable to upload restricted data.</p>`,
+  points: ["Brief it like a new hire", "Rules + reasons", "Say what to do when unsure",
+           "No contradictions", "Instructions ≠ security control"],
+  traps: ["Vague instructions like 'be helpful and professional' only", "Contradictory rules", "Relying on instructions instead of data policy"],
+  qs: [
+    { q: "Which project instruction is MOST likely to reduce invented answers about company policy?",
+      opts: ["'Be accurate and helpful.'", "'Answer policy questions only from the attached handbook, citing the section; if the handbook doesn't cover it, say so and suggest contacting HR.'",
+             "'Never say you don't know.'", "'Answer quickly.'"],
+      a: 1, why: "Grounding in the source, requiring citations, and permitting 'not covered' reduces hallucination." },
+    { q: "Your project instructions say both 'keep every answer under 50 words' and 'always give full step-by-step detail'. Outputs are inconsistent. What should you do?",
+      opts: ["Add a third rule", "Resolve the conflict — e.g. short answers by default, with full steps only when the user asks for a procedure",
+             "Switch models", "Delete all instructions"],
+      a: 1, why: "Contradictory instructions cause inconsistency; make them coherent with clear conditions." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.4", d: 5, title: "Inform, maintain and update configurations, knowledge and instructions",
+  summary: "Projects go stale: review on a schedule, update when things change, remove outdated files, and tell users.",
+  know: ["Knowledge and instructions become outdated as policies, products, prices change",
+         "Remove superseded files so Claude doesn't use old versions",
+         "Turn recurring corrections into instruction updates",
+         "Assign an owner and review cadence; track changes",
+         "Inform users when configurations change"],
+  explain: `<p>A Project is only as good as its newest file. When a policy is revised, a price list changes, or a template is updated, the Project must be updated too — otherwise Claude confidently uses the old version.</p>
+<p>Good maintenance: <b>replace</b> (don't just add) superseded documents, since keeping both creates conflicting answers; use clear names and dates in file names; <b>review</b> on a schedule (e.g. monthly) and whenever a known change happens; give one person <b>ownership</b> and edit rights; keep a simple change log.</p>
+<p>Watch for signals: users repeatedly correcting the same thing, answers citing old figures, or feedback that tone has drifted. Fold those corrections into the <b>instructions</b>.</p>
+<p>When you change a shared Project, <b>tell its users</b> what changed and why, so they trust (and check) the new behaviour.</p>`,
+  points: ["Replace, don't pile up versions", "Owner + review cadence", "Recurring correction → instruction update",
+           "Announce changes"],
+  traps: ["Keeping 2023 and 2025 policies side by side", "Nobody owning the shared project", "Silent changes to a team-wide project"],
+  qs: [
+    { q: "HR updated the leave policy. The HR Project's knowledge still contains the old policy PDF, and now you've also uploaded the new one. Staff get mixed answers. What should you do?",
+      opts: ["Keep both so Claude has more information", "Remove the old policy, keep the new one with a clearly dated file name, and let users know the project was updated",
+             "Tell staff to ignore wrong answers", "Create a new Project and keep the old one active too"],
+      a: 1, why: "Superseded files cause conflicting answers; remove them and communicate the change." },
+    { q: "Which TWO practices best keep a shared team Project accurate over time?",
+      opts: ["Assign an owner who reviews knowledge and instructions on a regular schedule", "Update instructions when users keep making the same correction",
+             "Give everyone edit access so anyone can add files", "Never change the instructions once set"],
+      a: [0,1], multi: 2, why: "Ownership with regular reviews, and folding recurring corrections into instructions, keep configurations current." }
+  ]
+});
+
+/* ================= DOMAIN 6 ================= */
+TOPICS.push({
+  id: "6.1", d: 6, title: "Identify appropriate and inappropriate use cases",
+  summary: "Claude assists with language and analysis work; it shouldn't make high-stakes decisions alone or be used against policy.",
+  know: ["Appropriate: drafting, summarising, analysis, research, brainstorming, learning — with review",
+         "Inappropriate: sole decision-maker for hiring, firing, credit, medical, legal outcomes",
+         "Inappropriate: anything violating law, organisational policy, or Anthropic's usage policy",
+         "Inappropriate: tasks needing guaranteed accuracy with no verification",
+         "Consider impact on people, reversibility, and need for human judgement"],
+  explain: `<p><b>Good fits:</b> first drafts, summaries, comparisons, research synthesis, brainstorming, explaining concepts, reformatting, translating, checklists — tasks where a person reviews the result.</p>
+<p><b>Poor or inappropriate fits:</b> letting Claude <b>decide</b> outcomes about individuals (who gets hired, promoted, fired, approved for credit), giving final medical or legal advice without professionals, producing deceptive content (fake reviews, impersonation), surveillance of employees without proper basis, or anything that breaks the law, your <b>organisation's AI policy</b>, or <b>Anthropic's usage policy</b>.</p>
+<p>The test: <b>Who is affected? Can a mistake be undone? Is a human with appropriate expertise making the final call?</b> Many "inappropriate" uses become appropriate when restructured — Claude can <i>summarise</i> candidate applications against published criteria for a recruiter who decides, but shouldn't <i>select</i> candidates.</p>`,
+  points: ["Assist, don't decide, on people", "No deception or impersonation", "Org policy + usage policy both apply",
+           "Restructure risky uses with human decision points"],
+  traps: ["'Let Claude rank and reject applicants automatically'", "Refusing all AI use for HR instead of using it safely",
+          "Fake customer testimonials"],
+  qs: [
+    { q: "Which use of Claude is MOST appropriate in recruiting?",
+      opts: ["Automatically rejecting applicants Claude scores below 6/10",
+             "Drafting an inclusive job description and summarising each application against published criteria for a recruiter who makes the decisions",
+             "Writing fake reviews of the company on job sites", "Inferring applicants' age from their CVs"],
+      a: 1, why: "Claude assists with drafting and summarising while humans make decisions about people; the others are unfair, deceptive or discriminatory." },
+    { q: "Which TWO are inappropriate uses of Claude at work?",
+      opts: ["Generating fake five-star customer reviews for the website", "Deciding alone whether to approve a customer's loan application",
+             "Summarising a long internal report for a meeting", "Brainstorming names for a product launch"],
+      a: [0,1], multi: 2, why: "Deceptive content and unreviewed high-stakes decisions about individuals are inappropriate." }
+  ]
+});
+
+TOPICS.push({
+  id: "6.2", d: 6, title: "Apply data sensitivity, regulatory and privacy considerations",
+  summary: "Know what data you're handling; remove or anonymise sensitive identifiers; use only approved tools and settings.",
+  know: ["Classify data: public, internal, confidential, regulated (personal, health, financial)",
+         "Minimise: share only what the task needs",
+         "Anonymise or remove identifiers (names, account numbers, IDs) before uploading",
+         "Follow regulations (e.g. GDPR, HIPAA where relevant) and contracts",
+         "Use approved accounts/plans; asking Claude 'not to retain' is not a control"],
+  explain: `<p>Before sharing anything, ask: <b>What kind of data is this, and am I allowed to put it here?</b> Personal data (names, emails, account or ID numbers), health information, financial records, client confidential material and trade secrets may be restricted by law, contract, or company policy.</p>
+<p>The usual right answer is <b>not</b> to abandon the task — it's to make it safe: <b>minimise</b> (only the columns you need), <b>anonymise or pseudonymise</b> (replace names with IDs, remove account numbers), <b>aggregate</b> (totals rather than individual rows), and use your organisation's <b>approved</b> Claude plan and settings.</p>
+<p>Things that are <b>not</b> controls: telling Claude "don't remember this", "delete after reading", or "keep this confidential". Policy compliance is about what you upload and where, not instructions to the model.</p>
+<p>Also respect <b>connectors' permissions</b>, avoid pasting others' confidential information into personal accounts, and remember that output can contain sensitive data too — check before sharing it.</p>`,
+  points: ["Classify, then minimise", "Anonymise and proceed", "Approved tools only",
+           "Instructions to Claude don't satisfy policy", "Check outputs for sensitive data too"],
+  traps: ["'It's internal analysis, so upload as-is'", "'Upload but tell Claude not to retain it'", "'Skip the analysis entirely'"],
+  qs: [
+    { q: "A marketing analyst wants Claude to find trends in a spreadsheet of 5,000 customers, including names, emails and card numbers. Policy restricts sharing personal financial data. What's most appropriate?",
+      opts: ["Upload as-is — it's for internal use", "Remove names, emails and card numbers (keeping only the fields needed for trends) before uploading, in line with policy",
+             "Upload it and instruct Claude to forget the data afterwards", "Cancel the analysis"],
+      a: 1, why: "Minimising and anonymising lets the work proceed while complying with policy; instructing the model is not a control." },
+    { q: "Which TWO actions reduce privacy risk when using Claude with employee data?",
+      opts: ["Replace employee names with anonymous IDs", "Include only the fields required for the analysis",
+             "Add 'please keep this confidential' to the prompt", "Use a personal free account so it's not linked to work"],
+      a: [0,1], multi: 2, why: "Anonymisation and data minimisation reduce risk. A confidentiality request to the model and unapproved personal accounts don't." }
+  ]
+});
+
+TOPICS.push({
+  id: "6.3", d: 6, title: "Follow organisational AI policies and governance standards",
+  summary: "Your organisation's rules decide approved tools, permitted data, required reviews and disclosure.",
+  know: ["Use only approved AI tools, accounts and configurations",
+         "Follow rules on data classes, review requirements and record-keeping",
+         "Disclose AI assistance where policy requires",
+         "Ask governance/compliance when policy is unclear",
+         "Report incidents (e.g. accidental upload of restricted data) promptly"],
+  explain: `<p>Most organisations publish an <b>AI acceptable-use policy</b>: which tools are approved (e.g. the company's Claude Team/Enterprise workspace, not personal accounts), which data may be used, which outputs need review, when to disclose AI use, and who to ask.</p>
+<p>Following it means: working inside the <b>approved workspace</b>; respecting <b>admin settings</b> (such as connector restrictions); applying required <b>reviews and approvals</b>; <b>disclosing</b> AI involvement when policy or context calls for it (e.g. client deliverables, published content); and keeping records where needed.</p>
+<p>When the policy is <b>silent or unclear</b>, ask the policy owner (IT, legal, governance) rather than guessing. If something goes wrong — restricted data uploaded by mistake — <b>report it promptly</b> through the defined channel; don't hide it.</p>
+<p>Governance also includes Anthropic's own <b>usage policy</b>, which applies on top of your organisation's rules.</p>`,
+  points: ["Approved workspace only", "Respect admin settings", "Disclose when required",
+           "Unclear? Ask the policy owner", "Mistake? Report quickly"],
+  traps: ["Using a personal account because it's faster", "Quietly deleting the chat after uploading restricted data",
+          "Assuming silence in policy means permission"],
+  qs: [
+    { q: "You realise you pasted a client's confidential contract into a chat that your company's policy doesn't approve for client data. What should you do?",
+      opts: ["Delete the chat and say nothing", "Report it promptly through your organisation's incident or governance channel and follow their guidance",
+             "Ask Claude to forget the contract", "Continue since it's already uploaded"],
+      a: 1, why: "Prompt reporting lets the organisation manage the incident; deleting quietly or instructing the model isn't sufficient." },
+    { q: "Your team's AI policy doesn't mention whether Claude can be used to draft responses to regulators. What's the best approach?",
+      opts: ["Assume it's allowed", "Assume it's banned and never ask", "Check with the policy owner (e.g. compliance) before proceeding",
+             "Use a personal account to avoid the question"],
+      a: 2, why: "When policy is unclear on a sensitive use, ask the governance owner." }
+  ]
+});
+
+TOPICS.push({
+  id: "6.4", d: 6, title: "Understand the ethical implications of AI usage",
+  summary: "Fairness, transparency, accountability, and respect for people affected by AI-assisted work.",
+  know: ["Bias and fairness: check outputs affecting groups or individuals",
+         "Transparency: be honest about AI involvement where it matters",
+         "Accountability: humans remain responsible for what they send and decide",
+         "Avoid deception, manipulation and impersonation",
+         "Consider impacts on colleagues, customers and society; intellectual property"],
+  explain: `<p><b>Fairness:</b> AI can reflect biases in its training data. Review content that describes or affects people — job ads, performance feedback, customer segmentation — for stereotypes and unequal treatment.</p>
+<p><b>Transparency:</b> Be honest when AI materially shaped something others rely on, especially where they'd reasonably expect a human (client advice, assessments, published work) or policy requires disclosure.</p>
+<p><b>Accountability:</b> "Claude wrote it" is never an excuse. You are responsible for what you send, publish, or decide.</p>
+<p><b>Honesty and respect:</b> don't use AI to deceive (fake reviews, impersonating real people, misleading claims) or to manipulate. Respect others' <b>intellectual property</b> — don't ask Claude to reproduce copyrighted works for reuse.</p>
+<p><b>Wider impact:</b> think about how automation affects colleagues' roles, customers' experience, and trust in your organisation.</p>`,
+  points: ["Check for bias in people-related outputs", "Disclose where it matters", "You own the outcome",
+           "No deception or impersonation", "Respect IP"],
+  traps: ["Blaming the AI for an error you sent", "Passing off AI-written client advice as fully personal expert work when disclosure is expected",
+          "Ignoring biased phrasing because 'the AI wrote it'"],
+  qs: [
+    { q: "Claude drafted a job advert that uses phrases like 'young, energetic team' and 'digital native'. What's the ethical issue and best action?",
+      opts: ["None — it's marketing language", "The wording may discourage older applicants (age bias); revise to describe the actual skills and environment neutrally",
+             "Delete the advert entirely", "Ask Claude if it's biased and publish if it says no"],
+      a: 1, why: "Biased language affects fairness; revising to neutral, skills-based wording addresses it." },
+    { q: "A Claude-drafted email you sent to a customer contained a wrong refund amount. Who is accountable?",
+      opts: ["Claude", "Anthropic", "You (and your organisation) — the person who sent it remains responsible", "No one"],
+      a: 2, why: "Humans remain accountable for AI-assisted work they review and send." }
+  ]
+});
+
+/* ================= DOMAIN 7 ================= */
+TOPICS.push({
+  id: "7.1", d: 7, title: "Identify, diagnose and resolve underperforming prompts or poor outputs",
+  summary: "Find the root cause — missing context, vague instructions, missing data, wrong tool or model, stale chat — and fix that.",
+  know: ["Common causes: vague task, missing context/audience, no format, conflicting instructions, missing source data",
+         "Others: wrong feature or model, outdated knowledge, overloaded or drifting conversation",
+         "Diagnose by comparing output to what you actually specified",
+         "Fix the cause rather than regenerating repeatedly"],
+  explain: `<p>When output disappoints, diagnose before retrying. Match the symptom to a likely cause:</p>
+<p><b>Generic or off-target</b> → the prompt lacked audience, purpose or specifics. Add them.<br>
+<b>Wrong format or length</b> → format wasn't stated. State it, or show an example.<br>
+<b>Invented details</b> → no source supplied, or Claude wasn't allowed to say "not found". Provide documents and permission to flag gaps.<br>
+<b>Outdated facts</b> → stale project knowledge or no search. Update files, use a connector or web search.<br>
+<b>Inconsistent behaviour</b> → conflicting instructions (prompt vs project instructions). Resolve the conflict.<br>
+<b>Getting worse over a long chat</b> → context drift. Summarise and restart.<br>
+<b>Shallow on hard reasoning</b> → task too big in one go, or model too small. Decompose, or use a more capable model.</p>
+<p>Change <b>one thing at a time</b> when testing so you know what fixed it.</p>`,
+  points: ["Symptom → cause → targeted fix", "Most problems are input problems", "One change at a time",
+           "Regenerating isn't diagnosing"],
+  traps: ["Hitting regenerate ten times", "Jumping to the biggest model first", "Blaming the model when data was missing"],
+  qs: [
+    { q: "Claude keeps producing customer replies that mention a 30-day return window, but the policy changed to 14 days last month. Prompts haven't changed. What's the most likely cause?",
+      opts: ["The model is too small", "The project knowledge still contains the outdated policy document", "Temperature is too high", "The replies are too short"],
+      a: 1, why: "Outdated knowledge produces outdated answers; update the source." },
+    { q: "Which TWO are likely causes when Claude's summaries are generic and miss what your director cares about?",
+      opts: ["The prompt doesn't say who the summary is for or what decisions it supports", "The prompt gives no format or examples of a good summary",
+             "The document is in PDF format", "You used a Project"],
+      a: [0,1], multi: 2, why: "Missing audience/purpose and missing format guidance are the usual causes of generic output." }
+  ]
+});
+
+TOPICS.push({
+  id: "7.2", d: 7, title: "Adjust approach based on feedback and results",
+  summary: "Use reviewer and user feedback as data: spot patterns, change the prompt, instructions, tool or process.",
+  know: ["Collect feedback from reviewers and end users", "Look for recurring patterns, not one-offs",
+         "Adjust prompts, instructions, knowledge, model or workflow accordingly",
+         "Re-test after changes; compare results",
+         "Sometimes the right adjustment is not to use Claude for that step"],
+  explain: `<p>Feedback is how a Claude workflow improves. Gather it systematically: reviewer edits, user complaints, error logs, time spent fixing drafts.</p>
+<p>Look for <b>patterns</b>. If reviewers always rewrite the opening paragraph, the instructions need to say what the opening should do. If one document type keeps causing errors, add an example of it or route it for extra review. One-off quirks don't justify big changes.</p>
+<p>Adjust the right layer: <b>prompt</b> (clarity, examples), <b>instructions</b> (standing rules), <b>knowledge</b> (missing or outdated info), <b>feature/model</b> (Research instead of chat, a more capable model for hard cases), or the <b>process</b> (add a check, split a step).</p>
+<p><b>Re-test</b> on the same examples after each change and compare. And be willing to conclude that a step needs a human, not more prompt tweaking.</p>`,
+  points: ["Patterns over anecdotes", "Fix the right layer", "Re-test on the same cases",
+           "Some steps should stay human"],
+  traps: ["Overhauling everything after one complaint", "Changing several things at once and not knowing what worked"],
+  qs: [
+    { q: "Over a month, reviewers edited 70% of Claude's meeting summaries to add a 'Decisions and owners' section. What's the best adjustment?",
+      opts: ["Ask reviewers to keep editing", "Update the Project instructions/template to require a 'Decisions and owners' section, then check the next batch",
+             "Switch to a different model", "Stop using Claude for summaries"],
+      a: 1, why: "A recurring pattern in feedback should be folded into the instructions and re-tested." },
+    { q: "After you changed a prompt, outputs improved for invoices but got worse for receipts. What's the best next step?",
+      opts: ["Revert everything", "Re-test both document types, examine what changed for receipts, and adjust (e.g. add a receipt example or separate instructions)",
+             "Ignore receipts", "Change three more things at once"],
+      a: 1, why: "Re-testing and targeted adjustment based on results avoids trading one problem for another." }
+  ]
+});
+
+TOPICS.push({
+  id: "7.3", d: 7, title: "Optimise workflows for efficiency and effectiveness",
+  summary: "Reuse, right-size, and streamline: templates, Projects, connectors, the right model, and fewer manual steps.",
+  know: ["Reusable assets: saved prompts, Project instructions, templates, skills",
+         "Right-size the model for each step (cost and speed)",
+         "Connectors to avoid copy-paste; artifacts/files for ready-to-use output",
+         "Chain steps; remove redundant manual work",
+         "Measure efficiency AND quality — speed isn't the only goal"],
+  explain: `<p>Efficiency gains usually come from <b>not repeating yourself</b>: put recurring context in a Project, save strong prompts as templates, use skills for repeatable formats, and let connectors pull in documents and emails instead of copy-pasting.</p>
+<p><b>Right-size</b> each step: a fast, cheap model for triage or simple drafting; a more capable one for complex analysis. Use <b>Research mode</b> only when you need breadth.</p>
+<p><b>Streamline output</b>: ask for the final format directly (a spreadsheet, a slide deck, an artifact) rather than reformatting by hand.</p>
+<p><b>Effectiveness matters as much as speed.</b> A workflow that's twice as fast but needs heavy rework isn't optimised. Track both time and quality (rework rate, error rate, reviewer satisfaction), and keep the review steps that protect quality.</p>`,
+  points: ["Don't repeat context — persist it", "Templates and skills for recurring formats", "Connectors over copy-paste",
+           "Right model per step", "Measure quality alongside speed"],
+  traps: ["Removing review steps to go faster", "Using the most expensive model for every step", "Optimising speed while rework rises"],
+  qs: [
+    { q: "A team spends 20 minutes each time pasting the same background documents and rules into new chats for client reports. What's the most effective optimisation?",
+      opts: ["Type faster", "Create a Project with those documents as knowledge and the rules as instructions",
+             "Skip the background documents", "Use Research mode"],
+      a: 1, why: "Persisting recurring context in a Project removes repeated manual setup." },
+    { q: "A workflow change cut drafting time by 60%, but reviewers now spend twice as long fixing errors. How should you judge it?",
+      opts: ["A success — drafting is faster", "Not yet optimised: measure total time and quality, then adjust (e.g. better instructions, a more capable model for hard cases) to reduce rework",
+             "Remove the reviewers", "Revert to doing everything manually immediately"],
+      a: 1, why: "Optimisation considers end-to-end efficiency and quality, not just one step's speed." }
+  ]
+});
+
+(function(){
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const dcol = d => `var(--d${d})`;
+const domain = id => DOMAINS.find(x => x.id === id);
+const topicsOf = d => TOPICS.filter(t => t.d === d);
+const LETTERS = ["A","B","C","D"];
+
+/* ---------- persistent progress (window.storage when available) ---------- */
+let progress = { studied: [], exams: [], missed: [] };
+const KEY = CONFIG.key;
+async function loadProgress(){
+  try{
+    if (window.storage){
+      const r = await window.storage.get(KEY, false);
+      if (r && r.value) progress = Object.assign(progress, JSON.parse(r.value));
+    }
+  }catch(e){ /* first run or storage unavailable */ }
+}
+async function saveProgress(){
+  try{ if (window.storage) await window.storage.set(KEY, JSON.stringify(progress), false); }
+  catch(e){ console.error("Could not save progress", e); }
+}
+const isStudied = id => progress.studied.includes(id);
+
+/* ---------- deterministic shuffle so topic questions don't always answer B ---------- */
+function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
+function shuffle(arr, rnd=Math.random){ const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prepQ(q, seed){
+  const order = shuffle([0,1,2,3], seed ? seeded(seed) : Math.random);
+  const a = Array.isArray(q.a) ? q.a.map(i => order.indexOf(i)).sort() : order.indexOf(q.a);
+  return { ...q, opts: order.map(i => q.opts[i]), a, orig: q };
+}
+const isMulti = q => Array.isArray(q.a);
+const isCorrectIdx = (q, i) => isMulti(q) ? q.a.includes(i) : q.a === i;
+const isPicked = (ans, i) => Array.isArray(ans) ? ans.includes(i) : ans === i;
+const NUMW = ["","ONE","TWO","THREE","FOUR"];
+function isRight(q, ans){
+  if (ans === undefined) return false;
+  if (!isMulti(q)) return ans === q.a;
+  return Array.isArray(ans) && ans.length === q.a.length && q.a.every(i => ans.includes(i));
+}
+function isAnswered(q, ans){ return isMulti(q) ? Array.isArray(ans) && ans.length === q.multi : ans !== undefined; }
+function answerLabel(q){ return isMulti(q) ? "the answers are " + q.a.map(i => LETTERS[i]).join(" and ") : "the answer is " + LETTERS[q.a]; }
+function multiTag(q){ return isMulti(q) ? `<span class="multi">Select ${NUMW[q.multi]}</span>` : ""; }
+
+/* ---------- state + routing ---------- */
+let state = { view: "home", param: null };
+function go(view, param=null){
+  state = { view, param };
+  render();
+  closeMenu();
+  $("#main").scrollTop = 0; window.scrollTo(0,0);
+  $("#main").focus({preventScroll:true});
+}
+
+/* ---------- sidebar ---------- */
+let openDomains = new Set([1]);
+function renderSide(){
+  const nav = (v, label, p=null) => `<button class="nav-btn ${state.view===v && state.param===p ? "active":""}" data-go="${v}" ${p!==null?`data-p="${p}"`:""}>${label}</button>`;
+  let h = `<div class="brand"><div class="brand-mark">${CONFIG.brandMark}</div><h1>${esc(CONFIG.brandTitle)}<small>${esc(CONFIG.brandSub)}</small></h1></div>
+  <input class="search" id="search" type="search" placeholder="Search topics and terms…" aria-label="Search the guide" value="${state.view==="search"?esc(state.param||""):""}">
+  ${nav("home","Start here")}${nav("rules",GOLDEN_RULES.length+" rules that win questions")}${nav("scen",CONFIG.scenNav)}
+  <div class="nav-group">Domains and topics</div>`;
+  for (const d of DOMAINS){
+    const ts = topicsOf(d.id), done = ts.filter(t => isStudied(t.id)).length, pct = Math.round(done/ts.length*100);
+    const open = openDomains.has(d.id);
+    h += `<button class="dom-head" data-dom="${d.id}" aria-expanded="${open}"><i class="dom-dot" style="background:${dcol(d.id)}"></i>D${d.id} ${esc(d.short)}<span class="pct">${d.weight}%</span></button>
+    <div class="dom-meter" title="${done} of ${ts.length} studied"><span style="width:${pct}%;background:${dcol(d.id)}"></span></div>`;
+    if (open){
+      h += `<button class="topic-link ${state.view==="domain"&&state.param===d.id?"active":""}" data-go="domain" data-p="${d.id}"><span class="tid">•</span>Domain overview</button>`;
+      for (const t of ts){
+        h += `<button class="topic-link ${state.view==="topic"&&state.param===t.id?"active":""}" data-go="topic" data-p="${t.id}"><span class="tid">${t.id}</span>${esc(t.title)}${isStudied(t.id)?'<span class="tick" aria-label="studied">✓</span>':""}</button>`;
+      }
+    }
+  }
+  h += `<div class="nav-group">Revise and test</div>${nav("exam","Mock exam ("+allQs().length+" questions)")}${nav("qref","Quick reference sheet")}${nav("gloss","Glossary")}${nav("oos","Not on the exam")}`;
+  const total = TOPICS.length, done = progress.studied.length;
+  h += `<div class="nav-group" style="margin-top:22px">Your progress: ${done} of ${total} topics studied</div>`;
+  $("#side").innerHTML = h;
+}
+
+/* ---------- views ---------- */
+function vHome(){
+  const done = progress.studied.length;
+  const best = progress.exams.length ? Math.max(...progress.exams.map(e => e.pct)) : null;
+  return `<h2 class="page">${esc(CONFIG.pageTitle)}</h2>
+  <p class="lede">Everything the exam guide lists, one topic per task statement: what to know, a plain explanation, the traps, and practice questions. ${done ? `You've studied ${done} of ${TOPICS.length} topics${best!==null?`; best mock score ${best}%`:""}.` : CONFIG.lede}</p>
+  <h3 style="margin-top:8px">Where the marks are</h3>
+  <div class="weightbar" role="group" aria-label="Domain weights">${DOMAINS.map(d => `<button style="flex:${d.weight};background:${dcol(d.id)}" data-go="domain" data-p="${d.id}" aria-label="Domain ${d.id}, ${d.weight} percent"><b>${d.weight}%</b><span>D${d.id} ${esc(d.short)}</span></button>`).join("")}</div>
+  <div class="legend">${DOMAINS.map(d => { const ts=topicsOf(d.id); const dn=ts.filter(t=>isStudied(t.id)).length; return `<button data-go="domain" data-p="${d.id}"><i class="dom-dot" style="background:${dcol(d.id)}"></i><span><strong>Domain ${d.id}: ${esc(d.name)}</strong><small>${esc(d.blurb)} ${d.tasks} topics · ${dn} studied</small></span><em>${d.weight}%</em></button>`; }).join("")}</div>
+  <h3>Exam at a glance</h3>
+  <table class="facts">${EXAM_FACTS.map(([k,v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
+  <div class="callout"><p><b>How questions are written.</b> ${CONFIG.howWritten} Read the <a href="#" data-go="rules">${GOLDEN_RULES.length} rules</a> before anything else.</p></div>
+  ${CONFIG.multiNote?`<div class="callout"><p><b>Multiple-response items.</b> ${CONFIG.multiNote}</p></div>`:""}
+  <div class="callout"><p><b>Guide vs current product.</b> ${CONFIG.guideNote}</p></div>
+  <h3>A four-week plan</h3>
+  <ol class="plan">${STUDY_PLAN.map(([w,t]) => `<li><b>${esc(w)}</b>${esc(t)}</li>`).join("")}</ol>
+  <div class="actions" style="justify-content:flex-start;margin-top:24px"><button class="btn" data-go="topic" data-p="1.1">Begin with topic 1.1</button><button class="btn ghost" data-go="exam">Take a mock exam</button></div>`;
+}
+
+function vRules(){
+  return `<h2 class="page">${GOLDEN_RULES.length} rules that win questions</h2>
+  <p class="lede">Most questions are decided by one of these patterns. If two answers look right, the one that follows these rules is almost always correct.</p>
+  <div class="rules">${GOLDEN_RULES.map(([t,d],i) => `<div class="rule"><span class="n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}</div>`;
+}
+
+function vScen(){
+  return `<h2 class="page">${esc(CONFIG.scenTitle)}</h2>
+  <p class="lede">${esc(CONFIG.scenLede)}</p>
+  ${SCENARIOS.map((s,i) => `<div class="scen"><h4>${i+1}. ${esc(s.name)}</h4><div class="chips">${s.domains.map(d => `<button class="chip" data-go="domain" data-p="${d}" style="border:0;cursor:pointer"><i style="background:${dcol(d)}"></i>D${d} ${esc(domain(d).short)}</button>`).join("")}</div><p>${esc(s.desc)}</p><b style="font-size:14px">${esc(CONFIG.scenWatch||"Expect questions on")}</b><ul>${s.watch.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`).join("")}`;
+}
+
+function vDomain(id){
+  const d = domain(id), ts = topicsOf(id);
+  return `<span class="chip"><i style="background:${dcol(id)}"></i>Domain ${id} · ${d.weight}% of the exam</span>
+  <h2 class="page">${esc(d.name)}</h2><p class="lede">${esc(d.blurb)}</p>
+  ${ts.map(t => `<button class="sr" data-go="topic" data-p="${t.id}"><b>${t.id} ${esc(t.title)}</b> ${isStudied(t.id)?'<span class="pass" style="font-size:13px">✓ studied</span>':""}<small>${esc(t.summary)}</small></button>`).join("")}
+  <div class="actions" style="justify-content:flex-start"><button class="btn" data-go="topic" data-p="${ts[0].id}">Start ${ts[0].id}</button><button class="btn ghost" data-exam-domain="${id}">Practise this domain only</button></div>`;
+}
+
+function qHTML(q, key, mode){
+  // mode: "topic" (instant feedback)
+  return `<div class="q" data-qkey="${key}">${multiTag(q)}<div class="q-text">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i) => `<button class="opt" data-pick="${i}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>${isMulti(q)?`<div class="actions"><button class="btn" data-checkmulti disabled>Check answer</button></div>`:""}<div class="whyslot"></div></div>`;
+}
+const topicQs = {};
+function vTopic(id){
+  const i = TOPICS.findIndex(t => t.id === id), t = TOPICS[i], d = domain(t.d);
+  const prev = TOPICS[i-1], next = TOPICS[i+1];
+  const qs = t.qs.map((q,k) => prepQ(q, t.id+"-"+k));
+  topicQs[id] = qs;
+  return `<div class="topic-head"><span class="chip"><i style="background:${dcol(t.d)}"></i>D${t.d} ${esc(d.short)}</span><span class="tidbig">Task ${t.id}</span>
+  <button class="studied" data-studied="${t.id}" aria-pressed="${isStudied(t.id)}">${isStudied(t.id)?"✓ Studied":"Mark as studied"}</button></div>
+  <h2 class="page">${esc(t.title)}</h2><p class="lede">${esc(t.summary)}</p>
+  <div class="box"><h4>What the exam guide expects you to know</h4><ul>${t.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul></div>
+  <h3>Explanation</h3><div class="explain">${t.explain}</div>
+  ${t.code ? `<div class="codelabel">Example (${esc(t.code.lang)})</div><pre><code>${esc(t.code.text)}</code></pre>` : ""}
+  <div class="box remember"><h4>Remember</h4><ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+  <div class="box traps"><h4>Wrong-answer patterns to reject</h4><ul>${t.traps.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+  <h3>Practice questions</h3>
+  ${qs.map((q,k) => qHTML(q, id+"|"+k)).join("")}
+  <div class="pager">${prev?`<button data-go="topic" data-p="${prev.id}"><small>Previous</small>${prev.id} ${esc(prev.title)}</button>`:"<span></span>"}
+  ${next?`<button data-go="topic" data-p="${next.id}" style="text-align:right"><small>Next</small>${next.id} ${esc(next.title)}</button>`:`<button data-go="exam" style="text-align:right"><small>Finished all topics</small>Take the mock exam</button>`}</div>`;
+}
+
+function vQref(){
+  return `<h2 class="page">Quick reference sheet</h2><p class="lede">The facts, flags and file paths that questions hinge on. Read this the morning of the exam.</p>
+  ${QUICK_REF.map(s => `<div class="qr"><h4>${esc(s.title)}</h4><table>${s.rows.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table></div>`).join("")}`;
+}
+function vGloss(){
+  const g = GLOSSARY.slice().sort((a,b) => a[0].localeCompare(b[0]));
+  return `<h2 class="page">Glossary</h2><p class="lede">${g.length} terms used across the exam guide, in plain words.</p>
+  <div class="gl">${g.map(([t,d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div>`;
+}
+function vOos(){
+  return `<h2 class="page">Not on the exam</h2><p class="lede">The guide explicitly excludes these. If an answer option leans on one of them, it's usually a distractor — and you don't need to study them.</p>
+  <ul class="oos">${OUT_OF_SCOPE.map(o => `<li>${esc(o)}</li>`).join("")}</ul>`;
+}
+
+/* ---------- search ---------- */
+function vSearch(term){
+  const q = (term||"").trim().toLowerCase();
+  if (!q) return `<h2 class="page">Search</h2><p class="empty">Type a word like <code>tool_choice</code>, <code>hooks</code> or <code>batch</code>.</p>`;
+  const strip = s => s.replace(/<[^>]+>/g," ");
+  const hit = s => strip(s).toLowerCase().includes(q);
+  const mark = s => esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m => `<mark>${m}</mark>`);
+  const topics = TOPICS.filter(t => [t.title,t.summary,t.explain,...t.know,...t.points,...t.traps,(t.code||{}).text||""].some(hit));
+  const terms = GLOSSARY.filter(([a,b]) => hit(a)||hit(b));
+  const refs = []; QUICK_REF.forEach(s => s.rows.forEach(r => { if (hit(r[0])||hit(r[1])) refs.push([s.title,...r]); }));
+  let h = `<h2 class="page">Results for “${esc(term)}”</h2>`;
+  if (!topics.length && !terms.length && !refs.length) return h + `<p class="empty">Nothing matched. Try a shorter word, or browse the <a href="#" data-go="gloss">glossary</a>.</p>`;
+  if (topics.length) h += `<h3>Topics (${topics.length})</h3>` + topics.map(t => `<button class="sr" data-go="topic" data-p="${t.id}"><b>${t.id} ${mark(t.title)}</b><small>${mark(t.summary)}</small></button>`).join("");
+  if (refs.length) h += `<h3>Quick reference (${refs.length})</h3><div class="qr"><table>${refs.map(([s,a,b]) => `<tr><td>${mark(a)}</td><td>${mark(b)} <span class="empty" style="font-size:12.5px">— ${esc(s)}</span></td></tr>`).join("")}</table></div>`;
+  if (terms.length) h += `<h3>Glossary (${terms.length})</h3><div class="gl">${terms.map(([a,b]) => `<div><b>${mark(a)}</b><span>${mark(b)}</span></div>`).join("")}</div>`;
+  return h;
+}
+
+/* ---------- mock exam ---------- */
+let exam = null;
+function allQs(filterDomain){
+  const out = [];
+  TOPICS.forEach(t => { if (!filterDomain || t.d === filterDomain) t.qs.forEach((q,k) => out.push({ ...q, topic: t.id, d: t.d, key: t.id+"|"+k })); });
+  return out;
+}
+function startExam(kind, param){
+  let pool;
+  if (kind === "full") pool = allQs();
+  else if (kind === "quick") pool = shuffle(allQs()).slice(0, 20);
+  else if (kind === "domain") pool = allQs(param);
+  else if (kind === "missed") pool = allQs().filter(q => progress.missed.includes(q.key));
+  if (!pool.length) return;
+  exam = { kind, param, instant: !!state.instant, qs: shuffle(pool).map(q => ({ ...prepQ(q), topic: q.topic, d: q.d, key: q.key })), i: 0, answers: [], done: false };
+  go("exam");
+}
+function vExam(){
+  if (!exam){
+    const hist = progress.exams.slice(-5).reverse();
+    return `<h2 class="page">Mock exam</h2><p class="lede">${allQs().length} original scenario-style questions covering all ${TOPICS.length} objectives${allQs().some(q=>Array.isArray(q.a))?", including multiple-response items":""}. Options are shuffled every time.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin:8px 0 4px;cursor:pointer"><input type="checkbox" id="instant" ${state.instant?"checked":""}> Show the answer after each question (practice mode)</label>
+    <div class="exam-setup">
+      <button data-start="full"><b>Full mock · ${allQs().length}</b><small>All questions, shuffled. Closest to the real thing; give yourself 120 minutes.</small></button>
+      <button data-start="quick"><b>Quick set · 20</b><small>Random 20 for a daily check.</small></button>
+      ${DOMAINS.map(d => `<button data-start="domain" data-p="${d.id}"><b><i class="dom-dot" style="display:inline-block;background:${dcol(d.id)};margin-right:6px"></i>Domain ${d.id} only</b><small>${esc(d.name)} · ${allQs(d.id).length} questions</small></button>`).join("")}
+      <button data-start="missed" ${progress.missed.length?"":"disabled style='opacity:.5;cursor:default'"}><b>Retry missed · ${progress.missed.length}</b><small>Questions you've got wrong before.</small></button>
+    </div>
+    <div class="callout"><p>The real pass mark is 720 on a scaled 100–1,000 range, and Anthropic doesn't publish how raw scores convert. Treat <b>80% or more here</b> as your signal that you're ready.</p></div>
+    ${hist.length?`<h3>Recent attempts</h3><table class="facts">${hist.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.label)}: <b class="${e.pct>=80?"pass":e.pct>=70?"":"fail"}">${e.pct}%</b> (${e.right}/${e.total})</td></tr>`).join("")}</table>`:""}`;
+  }
+  if (exam.done) return vExamResult();
+  const q = exam.qs[exam.i], ans = exam.answers[exam.i];
+  const answered = isAnswered(q, ans), showFeedback = exam.instant && answered && exam.revealed === exam.i;
+  return `<div class="exam-bar"><span>Question ${exam.i+1} of ${exam.qs.length}</span><button class="btn ghost" data-exam-quit style="padding:6px 12px">End exam</button></div>
+  <div class="progress"><span style="width:${(exam.i)/exam.qs.length*100}%"></span></div>
+  <div class="q"><div class="q-meta"><i class="dom-dot" style="display:inline-block;background:${dcol(q.d)};margin-right:6px"></i>Domain ${q.d} · task ${q.topic}</div>${multiTag(q)}<div class="q-text">${esc(q.q)}</div>
+  <div class="opts">${q.opts.map((o,i) => { let c = ""; if (showFeedback){ if (isCorrectIdx(q,i)) c="correct"; else if (isPicked(ans,i)) c="wrong"; } else if (isPicked(ans,i)) c="picked"; return `<button class="opt ${c}" data-ans="${i}" ${showFeedback?"disabled":""}><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`; }).join("")}</div>
+  ${showFeedback?`<div class="why"><b class="${isRight(q,ans)?"pass":"fail"}">${isRight(q,ans)?"Correct":"Not quite — "+answerLabel(q)}</b>${esc(q.why)}</div>`:""}</div>
+  <div class="actions">${exam.i>0&&!exam.instant?`<button class="btn ghost" data-exam-prev>Back</button>`:""}
+  ${exam.instant && answered && exam.revealed !== exam.i ? `<button class="btn" data-exam-check>Check answer</button>` :
+    `<button class="btn" data-exam-next ${answered?"":"disabled"}>${exam.i===exam.qs.length-1?"Finish and see score":"Next question"}</button>`}</div>`;
+}
+function finishExam(){
+  exam.done = true;
+  const right = exam.qs.filter((q,i) => isRight(q, exam.answers[i])).length;
+  const pct = Math.round(right/exam.qs.length*100);
+  exam.qs.forEach((q,i) => {
+    const wrong = !isRight(q, exam.answers[i]);
+    if (wrong && !progress.missed.includes(q.key)) progress.missed.push(q.key);
+    if (!wrong) progress.missed = progress.missed.filter(k => k !== q.key);
+  });
+  const label = exam.kind==="full"?"Full mock":exam.kind==="quick"?"Quick 20":exam.kind==="missed"?"Missed questions":"Domain "+exam.param;
+  progress.exams.push({ date: new Date().toLocaleDateString(), label, pct, right, total: exam.qs.length });
+  saveProgress();
+}
+function vExamResult(){
+  const right = exam.qs.filter((q,i) => isRight(q, exam.answers[i])).length, total = exam.qs.length, pct = Math.round(right/total*100);
+  const byD = DOMAINS.map(d => { const qs = exam.qs.map((q,i)=>({q,i})).filter(x => x.q.d===d.id); const r = qs.filter(x => isRight(x.q, exam.answers[x.i])).length; return { d, n: qs.length, r }; }).filter(x => x.n);
+  const wrong = exam.qs.map((q,i)=>({q,i})).filter(x => !isRight(x.q, exam.answers[x.i]));
+  const verdict = pct>=80 ? ["pass","Ready-level score."] : pct>=70 ? ["","Borderline — review the weak domains below."] : ["fail","Not there yet — study the topics you missed, then retry."];
+  return `<h2 class="page">Your result</h2>
+  <div class="score"><div class="big ${verdict[0]}">${pct}%</div><div><div class="verdict">${right} of ${total} correct</div><div class="empty">${verdict[1]}</div></div></div>
+  <h3>By domain</h3><div class="dbars">${byD.map(x => { const p = Math.round(x.r/x.n*100); return `<div class="dbar"><span>D${x.d.id} ${esc(x.d.short)}</span><div class="t"><span style="width:${p}%;background:${dcol(x.d.id)}"></span></div><b>${p}%</b></div>`; }).join("")}</div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn" data-exam-new>Start another</button>${wrong.length?`<button class="btn ghost" data-start="missed">Retry the ${wrong.length} I missed</button>`:""}</div>
+  ${wrong.length?`<h3>Review what you missed</h3><div class="result-list">${wrong.map(({q,i}) => `<div class="q"><div class="q-meta">Task ${q.topic} · <a href="#" data-go="topic" data-p="${q.topic}">open topic</a></div>${multiTag(q)}<div class="q-text">${esc(q.q)}</div>
+    <div class="opts">${q.opts.map((o,k) => `<div class="opt ${isCorrectIdx(q,k)?"correct":isPicked(exam.answers[i],k)?"wrong":""}"><span class="k">${LETTERS[k]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="why"><b>Why</b>${esc(q.why)}</div></div>`).join("")}</div>`:`<p class="pass" style="font-weight:600">Every answer correct.</p>`}`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderSide();
+  const v = state.view, p = state.param;
+  const titles = { home:"Start here", rules:"12 rules", scen:"Scenarios", qref:"Quick reference", gloss:"Glossary", oos:"Not on the exam", exam:"Mock exam", search:"Search" };
+  let html;
+  if (v==="home") html = vHome();
+  else if (v==="rules") html = vRules();
+  else if (v==="scen") html = vScen();
+  else if (v==="domain") html = vDomain(p);
+  else if (v==="topic") html = vTopic(p);
+  else if (v==="qref") html = vQref();
+  else if (v==="gloss") html = vGloss();
+  else if (v==="oos") html = vOos();
+  else if (v==="exam") html = vExam();
+  else if (v==="search") html = vSearch(p);
+  $("#view").innerHTML = html;
+  $("#topTitle").textContent = v==="topic" ? `${p} ${TOPICS.find(t=>t.id===p).title}` : v==="domain" ? `Domain ${p}` : titles[v];
+  bindSearch();
+}
+
+function bindSearch(){
+  const s = $("#search"); if (!s) return;
+  s.oninput = () => { const val = s.value; if (val.trim()){ state = { view:"search", param: val }; $("#view").innerHTML = vSearch(val); $("#topTitle").textContent = "Search"; } else go("home"); };
+  if (state.view === "search"){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("button, a"); if (!el) return;
+  if (el.dataset.go){ e.preventDefault(); const p = el.dataset.p; const v = el.dataset.go;
+    const param = v==="domain" ? Number(p) : (p ?? null);
+    if (v==="topic") openDomains.add(TOPICS.find(t=>t.id===p).d);
+    if (v==="domain") openDomains.add(Number(p));
+    if (v==="exam" && exam && exam.done) exam = null;
+    go(v, param); return; }
+  if (el.dataset.dom){ const d = Number(el.dataset.dom); openDomains.has(d) ? openDomains.delete(d) : openDomains.add(d); renderSide(); bindSearch(); return; }
+  if (el.dataset.studied){ const id = el.dataset.studied;
+    progress.studied = isStudied(id) ? progress.studied.filter(x => x!==id) : [...progress.studied, id];
+    saveProgress(); el.setAttribute("aria-pressed", isStudied(id)); el.textContent = isStudied(id) ? "✓ Studied" : "Mark as studied"; renderSide(); bindSearch(); return; }
+  if (el.dataset.pick !== undefined || el.hasAttribute("data-checkmulti")){ // topic page practice question
+    const box = el.closest(".q"); const [tid, k] = box.dataset.qkey.split("|"); const q = topicQs[tid][k];
+    const reveal = picks => {
+      box.querySelectorAll(".opt").forEach((b,i) => { b.disabled = true; b.classList.remove("picked"); if (isCorrectIdx(q,i)) b.classList.add("correct"); else if (picks.includes(i)) b.classList.add("wrong"); });
+      const ok = isRight(q, isMulti(q) ? picks : picks[0]);
+      const cb = box.querySelector("[data-checkmulti]"); if (cb) cb.parentElement.remove();
+      box.querySelector(".whyslot").innerHTML = `<div class="why"><b class="${ok?"pass":"fail"}">${ok?"Correct":"Not quite — "+answerLabel(q)}</b>${esc(q.why)}</div>`;
+    };
+    if (isMulti(q)){
+      if (el.hasAttribute("data-checkmulti")){ reveal([...box.querySelectorAll(".opt.picked")].map(b => Number(b.dataset.pick))); return; }
+      const picked = box.querySelectorAll(".opt.picked").length;
+      if (el.classList.contains("picked")) el.classList.remove("picked"); else if (picked < q.multi) el.classList.add("picked");
+      box.querySelector("[data-checkmulti]").disabled = box.querySelectorAll(".opt.picked").length !== q.multi;
+      return;
+    }
+    reveal([Number(el.dataset.pick)]);
+    return; }
+  if (el.dataset.start){ state.instant = !!($("#instant") && $("#instant").checked); startExam(el.dataset.start, el.dataset.p ? Number(el.dataset.p) : null); return; }
+  if (el.dataset.examDomain){ state.instant = true; startExam("domain", Number(el.dataset.examDomain)); return; }
+  if (el.dataset.ans !== undefined && exam){ const q = exam.qs[exam.i], v = Number(el.dataset.ans);
+    if (isMulti(q)){ let cur = Array.isArray(exam.answers[exam.i]) ? exam.answers[exam.i].slice() : [];
+      if (cur.includes(v)) cur = cur.filter(x => x!==v); else if (cur.length < q.multi) cur.push(v);
+      exam.answers[exam.i] = cur; }
+    else { exam.answers[exam.i] = v; if (exam.instant) exam.revealed = exam.i; }
+    render(); return; }
+  if (el.hasAttribute("data-exam-check")){ exam.revealed = exam.i; render(); return; }
+  if (el.hasAttribute("data-exam-next")){ if (exam.i < exam.qs.length-1){ exam.i++; render(); } else { finishExam(); render(); } window.scrollTo(0,0); return; }
+  if (el.hasAttribute("data-exam-prev")){ exam.i--; render(); return; }
+  if (el.hasAttribute("data-exam-quit")){ if (exam.answers.filter((a,i) => isAnswered(exam.qs[i], a)).length){ let n = 0; while (n < exam.qs.length && isAnswered(exam.qs[n], exam.answers[n])) n++; exam.qs = exam.qs.slice(0, n); exam.answers = exam.answers.slice(0, n); finishExam(); } else exam = null; render(); return; }
+  if (el.hasAttribute("data-exam-new")){ exam = null; go("exam"); return; }
+});
+document.addEventListener("change", e => { if (e.target.id === "instant") state.instant = e.target.checked; });
+
+/* mobile menu */
+function closeMenu(){ $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false"); }
+$("#menuBtn").addEventListener("click", () => { const o = $("#side").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+document.addEventListener("click", e => { if ($("#side").classList.contains("open") && !e.target.closest("#side") && !e.target.closest("#menuBtn")) closeMenu(); });
+
+/* boot */
+render();
+loadProgress().then(render);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCA-F Study Guide — Claude Certified Architect Foundations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F3F4F7; --surface:#FFFFFF; --surface-2:#EEF0F5; --ink:#172033; --muted:#566074; --line:#DADFE8;
+  --accent:#2446C7; --accent-ink:#FFFFFF; --good:#1E7A45; --good-bg:#E5F4EB; --bad:#B42318; --bad-bg:#FCE9E7;
+  --warn:#8A5A00; --warn-bg:#FFF4DB; --code-bg:#1C2333; --code-ink:#E4E8F2;
+  --d1:#5B3FD6; --d2:#0B7A70; --d3:#B4620F; --d4:#B02A6B; --d5:#2F6E3B;
+  --radius-lg:14px; --radius:8px; --radius-sm:5px;
+  --font:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#11151D; --surface:#181E2A; --surface-2:#202839; --ink:#E5E8EF; --muted:#9BA4B6; --line:#2B3446;
+    --accent:#8FA7FF; --accent-ink:#0F1424; --good:#6BD49A; --good-bg:#16301F; --bad:#FF8A80; --bad-bg:#3A1A18;
+    --warn:#F2C76B; --warn-bg:#33280F; --code-bg:#0C1018; --code-ink:#D8DEEA;
+    --d1:#A493FF; --d2:#4FD1C0; --d3:#F0A55A; --d4:#F27BB5; --d5:#7FCB8A;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code{font-family:var(--mono);font-size:.88em;background:var(--surface-2);padding:.1em .35em;border-radius:4px}
+
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:22px 16px 40px}
+.brand{display:flex;gap:10px;align-items:center;margin:0 6px 18px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+.brand h1{font-size:15px;line-height:1.25;margin:0;font-weight:600}
+.brand small{display:block;color:var(--muted);font-size:12.5px;font-weight:400}
+.search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;margin-bottom:14px}
+.nav-group{margin:16px 0 4px;padding:0 8px;font-size:12.5px;color:var(--muted);font-weight:500}
+.nav-btn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;color:var(--ink)}
+.nav-btn:hover{background:var(--surface-2)}
+.nav-btn.active{background:var(--surface-2);font-weight:600}
+.dom-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:8px;border-radius:var(--radius-sm);cursor:pointer;text-align:left;font-size:14px;font-weight:600}
+.dom-head:hover{background:var(--surface-2)}
+.dom-dot{width:10px;height:10px;border-radius:3px;flex:none}
+.dom-head .pct{margin-left:auto;font-weight:500;font-size:12px;color:var(--muted)}
+.dom-meter{height:3px;background:var(--line);border-radius:2px;margin:0 8px 4px 26px;overflow:hidden}
+.dom-meter span{display:block;height:100%}
+.topic-link{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;padding:5px 8px 5px 26px;border-radius:var(--radius-sm);cursor:pointer;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.topic-link:hover{background:var(--surface-2);color:var(--ink)}
+.topic-link.active{color:var(--ink);background:var(--surface-2);font-weight:500}
+.topic-link .tid{font-family:var(--mono);font-size:12px;min-width:26px;padding-top:1px}
+.topic-link .tick{margin-left:auto;color:var(--good);font-size:12px}
+
+/* Main */
+.main{padding:40px 48px 80px;min-width:0}
+.wrap{max-width:780px;margin:0 auto}
+.topbar{display:none}
+h2.page{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px;font-weight:700}
+.lede{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:62ch}
+h3{font-size:20px;margin:36px 0 12px;letter-spacing:-.01em}
+h4{font-size:16px;margin:22px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:3px 10px 3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* Weight bar — the signature element */
+.weightbar{display:flex;height:64px;border-radius:var(--radius-lg);overflow:hidden;margin:10px 0 10px;border:1px solid var(--line)}
+.weightbar button{border:0;cursor:pointer;color:#fff;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;transition:filter .15s}
+.weightbar button:hover{filter:brightness(1.1)}
+.weightbar b{font-size:20px;line-height:1}
+.weightbar span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}
+@media (prefers-color-scheme: dark){.weightbar button{color:#10131A}}
+.legend{display:grid;gap:10px;margin:18px 0 8px}
+.legend button{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;cursor:pointer}
+.legend button:hover{border-color:var(--muted)}
+.legend .dom-dot{margin-top:6px}
+.legend strong{display:block;font-size:15px}
+.legend small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block}
+.legend em{font-style:normal;font-weight:700;font-size:15px}
+
+.facts{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.facts td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.facts tr:last-child td{border-bottom:0}
+.facts td:first-child{color:var(--muted);width:34%;white-space:nowrap}
+.facts code{white-space:nowrap}
+
+.callout{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 var(--radius) var(--radius) 0;margin:18px 0}
+.callout p:last-child{margin:0}
+
+.plan{counter-reset:s;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.plan li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.plan b{display:block}
+
+/* Topic page */
+.topic-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:4px}
+.tidbig{font-family:var(--mono);font-size:14px;color:var(--muted)}
+.studied{margin-left:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.studied[aria-pressed="true"]{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 22px;margin:14px 0}
+.box h4{margin-top:0}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.explain p{font-size:16.5px}
+.remember{border-left:4px solid var(--good)}
+.traps{border-left:4px solid var(--bad)}
+.traps li::marker{color:var(--bad)}
+.remember li::marker{color:var(--good)}
+pre{background:var(--code-bg);color:var(--code-ink);padding:16px 18px;border-radius:var(--radius);overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.55;margin:14px 0}
+pre code{background:none;padding:0;color:inherit}
+.codelabel{font-size:13px;color:var(--muted);margin:22px 0 -6px}
+
+/* Questions */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 22px;margin:14px 0}
+.q-meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+.q-text{font-weight:500;margin-bottom:14px}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:28px 1fr;gap:10px;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;cursor:pointer;line-height:1.45;font-size:15px}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{font-family:var(--mono);font-weight:500;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--surface-2);font-size:13px}
+.opt.correct{border-color:var(--good);background:var(--good-bg)}
+.opt.correct .k{background:var(--good);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:var(--surface)}
+.opt.picked{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt[disabled]{cursor:default}
+.why{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:var(--surface-2);font-size:15px}
+.why b{display:block;margin-bottom:2px}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.pager button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;cursor:pointer;text-align:left;max-width:48%}
+.pager button:hover{border-color:var(--muted)}
+.pager small{display:block;color:var(--muted);font-size:12.5px}
+
+/* Scenarios / cards */
+.scen{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:18px 22px;margin:14px 0}
+.scen h4{margin:0 0 6px;font-size:18px}
+.scen .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.scen ul{margin:8px 0 0;padding-left:20px}
+
+.rules{display:grid;gap:12px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.rule .n{font-family:var(--mono);color:var(--muted);font-size:14px;padding-top:2px}
+.rule b{display:block;margin-bottom:2px}
+.rule p{margin:0;color:var(--muted);font-size:15px}
+
+.qr{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);margin:16px 0;overflow:hidden}
+.qr h4{margin:0;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface-2);font-size:15px}
+.qr table{width:100%;border-collapse:collapse;font-size:14.5px}
+.qr td{padding:8px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.qr tr:last-child td{border-bottom:0}
+.qr td:first-child{width:38%;font-family:var(--mono);font-size:13px;word-break:break-word}
+
+.gl{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.gl div{padding:11px 18px;border-bottom:1px solid var(--line)}
+.gl div:last-child{border-bottom:0}
+.gl b{display:block}
+.gl span{color:var(--muted);font-size:15px}
+
+.oos{columns:2;column-gap:28px;padding-left:20px}
+.oos li{margin:4px 0;break-inside:avoid}
+
+/* Exam */
+.exam-setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.exam-setup button{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px 18px;cursor:pointer;text-align:left}
+.exam-setup button:hover{border-color:var(--accent)}
+.exam-setup b{display:block;font-size:16px}
+.exam-setup small{color:var(--muted);font-size:13.5px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 18px}
+.progress span{display:block;height:100%;background:var(--accent);transition:width .2s}
+.exam-bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius);padding:10px 18px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.score{display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 18px}
+.score .big{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.score .verdict{font-weight:600;font-size:18px}
+.pass{color:var(--good)} .fail{color:var(--bad)}
+.dbars{display:grid;gap:10px;margin:12px 0 24px}
+.dbar{display:grid;grid-template-columns:200px 1fr 54px;gap:12px;align-items:center;font-size:14px}
+.dbar .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.dbar .t span{display:block;height:100%}
+.empty{color:var(--muted)}
+.result-list .q{padding:16px 18px}
+
+/* Search results */
+.sr{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:8px 0;cursor:pointer}
+.sr:hover{border-color:var(--accent)}
+.sr small{color:var(--muted);display:block;font-size:13.5px}
+mark{background:var(--warn-bg);color:var(--ink);padding:0 2px;border-radius:2px}
+
+/* Mobile */
+@media (max-width: 900px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:86%;max-width:330px;z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 0 100vmax transparent}
+  .side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+  .topbar button{background:var(--surface-2);border:0;border-radius:var(--radius);padding:8px 12px;cursor:pointer;font-weight:600}
+  .topbar span{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .main{padding:24px 18px 60px}
+  h2.page{font-size:27px}
+  .weightbar span{display:none}
+  .weightbar b{font-size:15px}
+  .dbar{grid-template-columns:110px 1fr 44px}
+  .oos{columns:1}
+  .facts td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side" aria-label="Study navigation"></aside>
+  <div>
+    <div class="topbar"><button id="menuBtn" aria-controls="side" aria-expanded="false">Menu</button><span id="topTitle">CCA-F Study Guide</span></div>
+    <main class="main" id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+  </div>
+</div>
+<script>
+const DOMAINS = [
+  { id: 1, name: "Agentic Architecture & Orchestration", short: "Agentic Architecture", weight: 27, tasks: 7,
+    blurb: "Agentic loops, coordinator–subagent orchestration, context passing, workflow enforcement, hooks, task decomposition and sessions." },
+  { id: 2, name: "Tool Design & MCP Integration", short: "Tools & MCP", weight: 18, tasks: 5,
+    blurb: "Tool descriptions and boundaries, structured errors, tool distribution and tool_choice, MCP configuration, built-in tools." },
+  { id: 3, name: "Claude Code Configuration & Workflows", short: "Claude Code", weight: 20, tasks: 6,
+    blurb: "CLAUDE.md hierarchy, slash commands and skills, path-scoped rules, plan mode, iterative refinement, CI/CD." },
+  { id: 4, name: "Prompt Engineering & Structured Output", short: "Prompts & Output", weight: 20, tasks: 6,
+    blurb: "Explicit criteria, few-shot examples, tool_use + JSON schema, validation-retry loops, batch processing, multi-pass review." },
+  { id: 5, name: "Context Management & Reliability", short: "Context & Reliability", weight: 15, tasks: 6,
+    blurb: "Preserving facts in long contexts, escalation, error propagation, large codebases, human review and calibration, provenance." }
+];
+
+const EXAM_FACTS = [
+  ["Exam code", "CCA-F (also written CCAR-F)"],
+  ["Questions", "60 multiple choice — 1 correct answer, 3 distractors"],
+  ["Time", "120 minutes (about 135 minutes seat time)"],
+  ["Passing score", "720 on a scaled 100–1,000 range"],
+  ["Guessing penalty", "None — answer every question"],
+  ["Format", "4 scenarios picked at random from a bank of 6; questions hang off each scenario"],
+  ["Delivery", "Pearson VUE, online proctored or test centre"],
+  ["Validity", "12 months, then renew"],
+  ["Launched", "12 March 2026; exam guide v1.0 effective July 2026"],
+  ["Target candidate", "Solution architect with ~6 months hands-on with the Claude API, Agent SDK, Claude Code and MCP"]
+];
+
+const SCENARIOS = [
+  { name: "Customer Support Resolution Agent", domains: [1,2,5],
+    desc: "An Agent SDK agent handles messy requests (returns, billing disputes, account issues) through MCP tools such as get_customer, lookup_order, process_refund and escalate_to_human. Goal: 80%+ first-contact resolution while escalating the right cases.",
+    watch: ["Programmatic prerequisites (verify customer before refunds)", "PreToolUse hooks that block refunds over a threshold", "Clear tool descriptions to stop misrouting", "Explicit escalation criteria + few-shot, not sentiment or self-rated confidence", "Ask for more identifiers when lookups return multiple matches", "Persistent 'case facts' block for long conversations"] },
+  { name: "Code Generation with Claude Code", domains: [3,5],
+    desc: "Using Claude Code for generation, refactoring, debugging and docs, with custom slash commands, CLAUDE.md, and judgement about plan mode vs direct execution.",
+    watch: ["CLAUDE.md hierarchy (user vs project vs directory)", "Project commands in .claude/commands/ (shared via git)", "Plan mode for large/architectural changes", "Test-driven iteration and 2–3 concrete examples", "/compact, scratchpad files and subagents for long sessions"] },
+  { name: "Multi-Agent Research System", domains: [1,2,5],
+    desc: "A coordinator delegates to specialised subagents (web search, document analysis, synthesis, report writing) to produce cited reports.",
+    watch: ["Hub-and-spoke: all traffic through the coordinator", "Subagents do NOT inherit context — pass findings explicitly", "Parallel spawning = several Task calls in one response", "Too-narrow decomposition causes coverage gaps", "Structured error context, not silent empties or full aborts", "Claim–source mappings, dates, conflict annotation"] },
+  { name: "Developer Productivity with Claude", domains: [2,3,1],
+    desc: "Agent SDK tools that help engineers explore unfamiliar code, understand legacy systems, generate boilerplate and automate chores, using Read, Write, Bash, Grep, Glob and MCP servers.",
+    watch: ["Grep = search contents; Glob = match file paths", "Edit needs a unique match; fall back to Read + Write", "Explore incrementally: Grep → Read → follow imports", "Explore subagent to keep verbose discovery out of main context", "Scope tools per agent (4–5, not 18)"] },
+  { name: "Claude Code for Continuous Integration", domains: [3,4],
+    desc: "Claude Code inside CI/CD for automated review, test generation and PR comments, with prompts tuned for actionable feedback and few false positives.",
+    watch: ["-p / --print for non-interactive runs", "--output-format json + --json-schema for machine-readable output", "Independent reviewer instance, not self-review", "Explicit report/skip criteria; disable noisy categories", "Batch API only for non-blocking jobs", "Feed prior findings in to avoid duplicate comments"] },
+  { name: "Structured Data Extraction", domains: [4,5],
+    desc: "Pulling structured data from unstructured documents, validating against JSON schemas, keeping accuracy high, handling edge cases and feeding downstream systems.",
+    watch: ["tool_use + JSON schema for guaranteed structure", "Nullable/optional fields so the model doesn't invent values", "enum + 'other' + detail string; 'unclear' values", "Retry with the specific validation error (useless if data is absent)", "Batch API with custom_id; resubmit failures only", "Stratified sampling, field-level confidence, accuracy by doc type"] }
+];
+
+/* The rules of thumb that decide most answers */
+const GOLDEN_RULES = [
+  ["Deterministic beats probabilistic when stakes are real", "If a rule must ALWAYS hold (money, compliance, identity checks), enforce it in code: hooks, prerequisite gates, schemas. Prompts and few-shot examples only make compliance likely."],
+  ["Pick the simplest fix that addresses the root cause", "Bad tool choice → better tool descriptions, not a routing classifier. Vague output → explicit criteria, not a second model. Extra infrastructure is usually the distractor."],
+  ["stop_reason controls the loop", "Continue on tool_use, stop on end_turn. Never parse 'I'm done' from text; iteration caps are a safety net, not the exit condition."],
+  ["Subagents start blank", "They don't inherit the coordinator's history. Put everything they need (findings, sources, constraints) into their prompt."],
+  ["Least privilege for tools", "Give each agent only the 4–5 tools its role needs. Too many tools or off-role tools cause misuse."],
+  ["Errors must carry meaning", "Return category, retryable flag, what was attempted and partial results. Don't hide failures as empty success, and don't kill the whole workflow for one failure."],
+  ["Fresh eyes review better", "A separate instance without the generator's reasoning finds more bugs than self-review."],
+  ["Split big jobs into focused passes", "Per-file passes + one cross-file integration pass beat one giant pass."],
+  ["Match the API to latency needs", "Batch API (50% cheaper, up to 24h) for overnight work; synchronous calls for anything someone is waiting on."],
+  ["Escalate on clear triggers", "Customer asks for a human, policy is silent or needs an exception, or the agent can't progress. Not on sentiment scores or self-rated confidence."],
+  ["Preserve the facts, trim the noise", "Keep exact numbers/dates in a persistent facts block; trim tool output to relevant fields; put key findings at the start."],
+  ["Answer from the exam guide", "If current docs differ from the July 2026 guide (e.g. Task tool renamed Agent), the exam follows the guide."]
+];
+
+const QUICK_REF = [
+  { title: "stop_reason values", rows: [
+    ["tool_use", "Claude wants tools run → execute, append tool_result, call again"],
+    ["end_turn", "Claude finished → present the answer, exit loop"],
+    ["max_tokens", "Output was cut off → raise max_tokens or continue"],
+    ["stop_sequence", "A custom stop sequence was hit"]]},
+  { title: "tool_choice", rows: [
+    ["{\"type\":\"auto\"}", "Default. Claude may answer in text or call a tool"],
+    ["{\"type\":\"any\"}", "Must call some tool (any of them) — guaranteed structured output across several schemas"],
+    ["{\"type\":\"tool\",\"name\":\"x\"}", "Must call tool x — force a specific first step or one extraction schema"],
+    ["{\"type\":\"none\"}", "Tools are not called"]]},
+  { title: "Where Claude Code files live", rows: [
+    ["~/.claude/CLAUDE.md", "Personal instructions, all projects, not in git"],
+    ["./CLAUDE.md or ./.claude/CLAUDE.md", "Project instructions, shared via git"],
+    ["subdir/CLAUDE.md", "Loaded when Claude works with files in that directory"],
+    [".claude/rules/*.md", "Topic rule files; optional YAML 'paths:' globs for conditional loading"],
+    [".claude/commands/*.md", "Project slash commands (shared)"],
+    ["~/.claude/commands/*.md", "Personal slash commands"],
+    [".claude/skills/<name>/SKILL.md", "Project skills (frontmatter: description, allowed-tools, context: fork, argument-hint)"],
+    [".mcp.json", "Project-scoped MCP servers (shared via git)"],
+    ["~/.claude.json", "User-scoped (personal) MCP servers"],
+    [".claude/settings.json / settings.local.json", "Shared vs personal project settings (permissions, hooks)"]]},
+  { title: "Claude Code CLI for automation", rows: [
+    ["claude -p \"…\"  (--print)", "Non-interactive: run, print, exit — required in CI"],
+    ["--output-format json", "Machine-readable result"],
+    ["--json-schema", "Constrain output to a schema (e.g. PR comment objects)"],
+    ["--resume <name>  / -r", "Continue a named or previous session"],
+    ["--continue  / -c", "Continue the most recent session"],
+    ["--allowedTools / --max-turns", "Restrict tools / bound the run"]]},
+  { title: "Slash commands worth knowing", rows: [
+    ["/memory", "See and edit which memory (CLAUDE.md) files are loaded"],
+    ["/compact", "Summarise the conversation to free context"],
+    ["/clear", "Start with a clean context"],
+    ["/context", "See what is filling the context window"],
+    ["Shift+Tab", "Cycle permission modes, including plan mode"]]},
+  { title: "Built-in tools", rows: [
+    ["Grep", "Search file CONTENTS for a pattern (ripgrep)"],
+    ["Glob", "Find files by PATH pattern, e.g. **/*.test.tsx"],
+    ["Read / Write", "Whole-file read / create-or-overwrite"],
+    ["Edit", "Targeted replace; old text must match uniquely (or use replace_all)"],
+    ["Bash", "Run shell commands (tests, builds, git)"],
+    ["Task (now Agent)", "Spawn a subagent; coordinator's allowedTools must include it"]]},
+  { title: "Hooks", rows: [
+    ["PreToolUse", "Before a tool runs — block/modify (e.g. refund > $500 → deny & escalate)"],
+    ["PostToolUse", "After a tool runs — normalise/trim results before Claude sees them"],
+    ["UserPromptSubmit", "When the user sends a prompt — inject context, validate"],
+    ["Stop / SubagentStop", "When the agent or a subagent finishes — final checks"],
+    ["SessionStart / PreCompact", "Session setup / before context compaction"]]},
+  { title: "Message Batches API", rows: [
+    ["Cost", "50% cheaper than standard calls"],
+    ["Latency", "Up to 24 hours, no latency SLA (most finish much faster)"],
+    ["custom_id", "Your key to match each result to its request; results can come back in any order"],
+    ["Limits", "Single-request turns: no multi-turn tool loop inside one request"],
+    ["Good for", "Overnight reports, backfills, bulk extraction"],
+    ["Bad for", "Pre-merge checks, live chat, anything blocking"]]},
+  { title: "MCP basics", rows: [
+    ["Tools", "Actions the model can call (model-controlled)"],
+    ["Resources", "Readable data/catalogs exposed by the server (application-controlled) — cut down exploratory calls"],
+    ["Prompts", "Reusable templates the user picks"],
+    ["isError: true", "Flag on a tool result saying the call failed — lets Claude react"],
+    ["${VAR}", "Env-var expansion in .mcp.json so secrets aren't committed"],
+    ["Discovery", "Tools from all configured servers are discovered at connection time"]]}
+];
+
+const GLOSSARY = [
+  ["Agentic loop", "Code that repeatedly calls Claude, runs requested tools, appends results, and stops when stop_reason is end_turn."],
+  ["Coordinator (orchestrator)", "The central agent that decomposes the task, picks subagents, passes them context, and merges results. All inter-agent communication goes through it."],
+  ["Subagent", "A separate agent with its own isolated context, prompt and tool set, spawned via the Task (Agent) tool."],
+  ["AgentDefinition", "Agent SDK config for a subagent: description (when to use), prompt (system prompt), tools (allowed tools), model."],
+  ["allowedTools", "The list of tools an agent may use. A coordinator must include \"Task\" to spawn subagents."],
+  ["fork_session", "Branch a new session from an existing one's state so you can explore alternatives independently."],
+  ["--resume", "Continue an earlier (optionally named) session with its history."],
+  ["Hook", "Code that runs automatically at lifecycle events (PreToolUse, PostToolUse…), giving deterministic control."],
+  ["Prerequisite gate", "Programmatic check that blocks a tool until an earlier step succeeded (e.g. no refund before verified customer ID)."],
+  ["Prompt chaining", "A fixed sequence of focused prompts, each feeding the next. Good for predictable work."],
+  ["Dynamic decomposition", "The agent plans subtasks as it learns. Good for open-ended investigation."],
+  ["Tool description", "The text Claude reads to decide which tool to use. The main lever for correct tool selection."],
+  ["tool_choice", "API setting that controls whether/which tool Claude must call: auto, any, tool (forced), none."],
+  ["isError", "MCP tool-result flag signalling failure."],
+  ["Transient error", "Temporary failure (timeout, 503) — retryable."],
+  ["Business-rule error", "Policy blocks the action (refund over limit) — not retryable; route elsewhere."],
+  ["MCP", "Model Context Protocol: open standard for connecting models to tools, resources and prompts via servers."],
+  [".mcp.json", "Project-level MCP config committed to the repo."],
+  ["CLAUDE.md", "Memory/instruction file Claude Code loads automatically; exists at user, project and directory level."],
+  ["@import", "CLAUDE.md syntax (@path/to/file) to pull another file's content in."],
+  ["Path-scoped rule", "A .claude/rules/ file whose 'paths' globs make it load only when matching files are touched."],
+  ["Skill", "A folder with SKILL.md that packages instructions (and optionally scripts) Claude can invoke; frontmatter can fork context and restrict tools."],
+  ["context: fork", "Skill frontmatter that runs the skill in an isolated sub-agent context so its verbose output doesn't pollute the main conversation."],
+  ["Plan mode", "Read-only mode where Claude explores and proposes a plan before changing anything."],
+  ["Explore subagent", "Built-in subagent for read-only codebase discovery; keeps noisy search output out of the main context."],
+  ["-p / --print", "Claude Code non-interactive flag for scripts and CI."],
+  ["Few-shot prompting", "Including a few worked input→output examples to show format and judgement."],
+  ["Interview pattern", "Asking Claude to question you first to surface requirements you hadn't stated."],
+  ["Structured output via tool use", "Defining a tool whose input_schema is the output you want, then reading Claude's tool_use input as the result."],
+  ["Semantic error", "Output that is valid JSON but wrong in meaning (line items don't add up, value in wrong field)."],
+  ["custom_id", "Per-request identifier in the Batches API used to correlate results."],
+  ["Self-review bias", "A model reviewing its own output in the same context tends to defend its earlier reasoning."],
+  ["Lost in the middle", "Models attend best to the start and end of long inputs; middle content is more likely to be missed."],
+  ["Progressive summarisation", "Repeatedly summarising history; risks blurring exact numbers, dates and commitments."],
+  ["Case facts block", "A persistent structured block of key facts (IDs, amounts, dates) re-sent each turn so they survive summarisation."],
+  ["Scratchpad file", "A file where an agent records findings so they survive context resets or compaction."],
+  ["Manifest", "Structured state file an agent writes so work can resume after a crash."],
+  ["Stratified sampling", "Sampling evenly across categories (document type, field) so weak segments aren't hidden by averages."],
+  ["Calibration", "Making confidence scores match real accuracy, measured against a labelled validation set."],
+  ["Provenance", "Where each claim came from (source, URL, page, date), kept attached through summarisation and synthesis."]
+];
+
+const OUT_OF_SCOPE = [
+  "Fine-tuning or training custom models", "API authentication, billing, account management", "Hosting/deploying MCP servers (infra, networking, containers)",
+  "Claude's internal architecture, training or weights", "Constitutional AI, RLHF, safety training methods", "Embeddings and vector databases",
+  "Computer use (browser/desktop automation)", "Vision / image analysis", "Streaming API and server-sent events", "Rate limits, quotas, pricing maths",
+  "OAuth, API key rotation, auth protocols", "Cloud provider configuration (AWS, GCP, Azure)", "Benchmarks and model comparisons",
+  "Prompt caching implementation details", "Token counting and tokenisation specifics"
+];
+
+const STUDY_PLAN = [
+  ["Week 1", "Domain 1 (27%). Build a tiny agentic loop by hand, then a coordinator with two subagents. Read every topic 1.1–1.7 here and do their questions."],
+  ["Week 2", "Domains 2 and 3. Configure a real repo: CLAUDE.md, a rules file with paths, a project command, a skill with context: fork, an .mcp.json with ${VAR}. Run claude -p once."],
+  ["Week 3", "Domains 4 and 5. Build an extraction tool with a JSON schema, a retry-with-error loop and a small batch job. Study escalation and provenance."],
+  ["Week 4", "Quick Reference + Golden Rules daily. Take the 60-question mock exam twice; revisit every topic you miss. Aim for 85%+ before booking."]
+];
+
+const TOPICS = [];
+
+TOPICS.push({
+  id: "1.1", d: 1, title: "Agentic loops for autonomous task execution",
+  summary: "Your code drives the loop; stop_reason tells it whether to keep going.",
+  know: ["Loop lifecycle: send request → inspect stop_reason → run tools → append results → repeat",
+         "Continue on \"tool_use\", stop on \"end_turn\"",
+         "Tool results are appended to the history and the whole history is sent next time",
+         "Model-driven decisions vs hard-coded decision trees",
+         "Anti-patterns: parsing natural language, iteration caps as the main exit, checking text for 'done'"],
+  explain: `<p>An <b>agentic loop</b> is ordinary code around the Messages API. Each turn you send the full conversation (system prompt, messages, and any tool results). Claude replies with content blocks and a <code>stop_reason</code>. If it is <code>"tool_use"</code>, the reply contains one or more <code>tool_use</code> blocks; you execute each tool, then send back a new <b>user</b> message containing matching <code>tool_result</code> blocks (each with the same <code>tool_use_id</code>). If it is <code>"end_turn"</code>, Claude is done and you show the final answer.</p>
+<p>The API is stateless, so the history <i>is</i> the agent's memory. Forgetting to append the assistant's <code>tool_use</code> turn or the <code>tool_result</code> turn breaks the loop.</p>
+<p>What makes it "agentic" is that <b>Claude</b> chooses the next step from the tools available, rather than you scripting a fixed sequence. You still bound its autonomy with the tools you give it, <code>max_tokens</code>, a safety iteration limit, and hooks.</p>
+<p>Other stop reasons: <code>max_tokens</code> (output was cut off — not "done") and <code>stop_sequence</code>. Treating <code>max_tokens</code> as completion is a classic bug.</p>`,
+  points: ["stop_reason is the only reliable loop signal — it's structured, not linguistic",
+           "Several tool_use blocks can arrive in one response; return all their results in one user message",
+           "A max-iteration limit is a safety net against runaways, not the normal exit",
+           "Let the model decide the order of tool calls unless a business rule demands a fixed order (then enforce it in code — see 1.4)"],
+  traps: ["Stopping when the text contains 'task complete' or 'I'm done'",
+          "Stopping after a fixed N iterations as the primary design",
+          "Stopping when the response has any text (Claude often writes text AND calls tools in the same turn)",
+          "Treating max_tokens as a successful finish"],
+  code: { lang: "python", text: `messages = [{"role": "user", "content": task}]
+while True:
+    resp = client.messages.create(model=MODEL, max_tokens=2048,
+                                  system=SYSTEM, tools=TOOLS, messages=messages)
+    messages.append({"role": "assistant", "content": resp.content})
+
+    if resp.stop_reason == "end_turn":
+        break                                   # done
+    if resp.stop_reason == "tool_use":
+        results = []
+        for block in resp.content:
+            if block.type == "tool_use":
+                out = run_tool(block.name, block.input)
+                results.append({"type": "tool_result",
+                                "tool_use_id": block.id,
+                                "content": out})
+        messages.append({"role": "user", "content": results})
+    elif resp.stop_reason == "max_tokens":
+        ...  # handle truncation explicitly` },
+  qs: [
+    { q: "Your agent sometimes stops halfway through a multi-step task. The loop exits whenever Claude's reply contains any text block. Logs show Claude often writes a short sentence ('Let me check the order now') alongside a tool call. What should you change?",
+      opts: ["Exit only when stop_reason is \"end_turn\"; when it is \"tool_use\", run the tools and continue",
+             "Instruct Claude in the system prompt never to write text when calling tools",
+             "Exit only when the text contains the phrase 'FINAL ANSWER'",
+             "Raise the iteration limit so the loop runs longer before exiting"],
+      a: 0, why: "Text and tool_use blocks can coexist in a single turn. The structured stop_reason is the authoritative signal; prompt tricks and magic phrases are brittle, and a higher cap doesn't fix the wrong exit condition." },
+    { q: "A developer's loop works, but after each tool runs Claude seems to forget what it just learned and calls the same tool again. What is the most likely cause?",
+      opts: ["The tool description is too short",
+             "The tool results are not being appended to the messages sent on the next request",
+             "tool_choice is set to \"auto\"",
+             "The model needs a larger context window"],
+      a: 1, why: "The API is stateless. If the assistant's tool_use turn and the user's tool_result turn aren't appended to the history, the next call has no record of the result, so Claude asks again." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.2", d: 1, title: "Multi-agent systems with coordinator–subagent patterns",
+  summary: "Hub-and-spoke: one coordinator decomposes, delegates, and merges.",
+  know: ["Hub-and-spoke: the coordinator manages all communication between subagents",
+         "Subagents have isolated context; they don't inherit the coordinator's history",
+         "Coordinator jobs: decompose, select subagents, delegate, aggregate",
+         "Overly narrow decomposition → incomplete coverage",
+         "Iterative refinement: evaluate → re-delegate → re-synthesise"],
+  explain: `<p>In the <b>coordinator–subagent</b> pattern a central agent receives the goal, breaks it into pieces, chooses which specialist handles each, passes them what they need, then evaluates and merges their output. Subagents never talk to each other directly — everything flows through the hub. That gives you one place to log, observe, apply guardrails, and fix mistakes.</p>
+<p>Because each subagent runs in its <b>own fresh context</b>, it only knows what the coordinator puts in its prompt. That isolation is a feature: it keeps noisy work (dozens of search results) out of the coordinator's context and lets subagents specialise.</p>
+<p>The biggest design risk is <b>decomposition</b>. If the coordinator splits "AI's impact on healthcare" into only "radiology" and "pathology", every subagent can succeed and the report is still incomplete. When a question says each subagent worked correctly but the output has gaps, look at the coordinator's breakdown.</p>
+<p>Good coordinators select subagents dynamically (a simple question may need only one), partition scope so subagents don't duplicate each other, and run a refinement loop: check the merged result against the goal, send follow-up tasks for gaps, re-synthesise.</p>`,
+  points: ["Root cause of coverage gaps is usually the coordinator's decomposition, not the workers",
+           "Route everything through the coordinator — observability and control",
+           "Partition scope (by sub-topic, source type, time range) to avoid duplicated effort",
+           "Not every query needs every subagent; choose based on what the query requires"],
+  traps: ["Blaming the search or synthesis subagent when the coordinator assigned too narrow a scope",
+          "Letting subagents message each other directly (peer-to-peer mesh)",
+          "Assuming subagents can 'see' earlier conversation"],
+  qs: [
+    { q: "A research system on 'renewable energy adoption in Europe' returns polished reports that only discuss solar and wind. Every subagent reports success, and the coordinator log shows the subtasks 'solar policy', 'solar costs', and 'wind capacity'. What is the root cause?",
+      opts: ["The search subagent's queries are too short",
+             "The synthesis subagent is dropping hydro and geothermal findings",
+             "The coordinator decomposed the topic too narrowly, so other energy sources were never assigned",
+             "The report-writer subagent needs a longer max_tokens"],
+      a: 2, why: "The subagents did exactly what they were asked. The coordinator's subtasks never covered hydro, geothermal, biomass, grid, etc. Fix the decomposition (or add a coverage check in the refinement loop)." },
+    { q: "Your team proposes letting the document-analysis subagent send its findings straight to the report-writer subagent to save a hop. What is the main architectural downside?",
+      opts: ["Direct messages are slower than going through the coordinator",
+             "It bypasses the coordinator, losing central observability, error handling and quality control of what flows between agents",
+             "Subagents cannot produce text output",
+             "It would require the Batch API"],
+      a: 1, why: "Hub-and-spoke routes all inter-agent traffic through the coordinator so there is one place to inspect, validate, recover from errors and decide next steps." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.3", d: 1, title: "Subagent invocation, context passing and spawning",
+  summary: "Spawn with the Task tool; pass everything explicitly; parallelise by issuing several Task calls at once.",
+  know: ["The Task tool spawns subagents; the coordinator's allowedTools must include \"Task\"",
+         "No automatic context inheritance — include findings directly in the subagent's prompt",
+         "AgentDefinition: description, prompt (system prompt), tools restrictions",
+         "fork_session for independent branches from a shared baseline",
+         "Parallel subagents = multiple Task tool calls in ONE coordinator response",
+         "Coordinator prompts state goals and quality bars, not step-by-step procedures"],
+  explain: `<p>In the Claude Agent SDK (and Claude Code), subagents are launched through the <b>Task</b> tool. A coordinator can only do this if <code>"Task"</code> is in its <code>allowedTools</code>. (Newer releases renamed the tool <b>Agent</b> and keep Task as an alias; the exam guide uses <b>Task</b> — answer with that.)</p>
+<p>Each subagent is described by an <b>AgentDefinition</b>: a <code>description</code> (tells the coordinator when to use it — this drives selection, like a tool description), a <code>prompt</code> (its system prompt), and a <code>tools</code> list that restricts what it can do.</p>
+<p>Because subagents start blank, the Task prompt must contain everything: the goal, constraints, and the <b>complete findings</b> from earlier agents they need. Use structured data that separates content from metadata, e.g. <code>{claim, excerpt, source_url, page, published}</code>, so attribution survives.</p>
+<p>To run subagents <b>in parallel</b>, the coordinator emits several Task tool_use blocks in the same response; the harness runs them concurrently. Spawning one per turn is sequential and slower.</p>
+<p>Write coordinator prompts around <b>outcomes and quality criteria</b> ("cover all major sub-sectors, at least two independent sources per claim") rather than rigid scripts; this lets the model adapt.</p>`,
+  points: ["Missing \"Task\" in allowedTools = coordinator can't delegate",
+           "A short summary loses detail; pass full relevant findings + metadata",
+           "Parallel = one response, many Task calls",
+           "The AgentDefinition description is how the coordinator picks the right subagent"],
+  traps: ["Assuming the subagent can read the coordinator's earlier messages",
+          "Passing only a one-line summary and expecting accurate citations",
+          "Spawning subagents one per turn when the tasks are independent"],
+  code: { lang: "python", text: `options = ClaudeAgentOptions(
+    allowed_tools=["Task", "Read"],          # Task lets it spawn subagents
+    agents={
+      "web-researcher": AgentDefinition(
+          description="Searches the web for recent sources on a sub-topic. "
+                      "Use for anything needing current external evidence.",
+          prompt="You are a research specialist. Return findings as JSON "
+                 "objects: claim, excerpt, url, published_date.",
+          tools=["WebSearch", "WebFetch"]),
+      "doc-analyst": AgentDefinition(
+          description="Analyses supplied PDFs/papers. Use for internal documents.",
+          prompt="...", tools=["Read", "Grep"]),
+    })` },
+  qs: [
+    { q: "Your coordinator agent keeps answering research questions itself instead of delegating to the configured subagents, and logs show it never attempts a delegation call. What should you check first?",
+      opts: ["Whether \"Task\" is included in the coordinator's allowedTools",
+             "Whether the subagents have a long enough max_tokens",
+             "Whether the Batch API is enabled",
+             "Whether the subagents share the coordinator's session"],
+      a: 0, why: "Subagents are spawned via the Task tool. Without it in allowedTools the coordinator has no way to delegate." },
+    { q: "The synthesis subagent produces reports with claims but wrong or missing citations. The coordinator passes it a prose summary of what the search agents found. What is the best fix?",
+      opts: ["Tell the synthesis agent to 'be careful with citations'",
+             "Let the synthesis agent inherit the coordinator's full conversation history",
+             "Pass the search findings as structured records that keep each claim together with its source URL, excerpt and date",
+             "Run the synthesis agent twice and keep the longer report"],
+      a: 2, why: "Subagents don't inherit context, and a prose summary strips metadata. Structured claim–source records keep provenance intact. Vague 'be careful' instructions don't supply missing data." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.4", d: 1, title: "Multi-step workflows with enforcement and handoff",
+  summary: "If an order of steps must hold, enforce it in code; hand off to humans with a structured summary.",
+  know: ["Programmatic enforcement (hooks, prerequisite gates) vs prompt guidance",
+         "Prompts have a non-zero failure rate — not enough for deterministic requirements",
+         "Structured handoff: customer details, root cause, actions taken, recommended next step",
+         "Decompose multi-concern requests and investigate in parallel"],
+  explain: `<p>Some workflows have rules that must <b>always</b> hold: verify the customer before touching their account, get approval before a refund over a limit. A system prompt saying "always call get_customer first" will be followed most of the time — but "most" isn't acceptable when money or privacy is involved.</p>
+<p>The fix is a <b>prerequisite gate</b> in code: the harness (or a PreToolUse hook) refuses <code>lookup_order</code> / <code>process_refund</code> until <code>get_customer</code> has returned a verified ID in this session, and returns a clear error telling Claude what to do first. Now the ordering is guaranteed regardless of model behaviour.</p>
+<p>When the agent hands a case to a human, a raw transcript wastes the human's time. Produce a <b>structured handoff</b>: who the customer is (verified ID), what they want, what was checked, root cause found, actions already taken, and the recommended next step.</p>
+<p>When a single message contains several issues ("my refund is late AND my address is wrong"), split them into separate items, investigate each (in parallel if independent), then reply once with everything covered.</p>`,
+  points: ["Critical ordering → code gate; preferences/style → prompt",
+           "Few-shot examples and stronger wording still leave a failure rate",
+           "Gate errors should tell the model the missing prerequisite",
+           "Handoffs: structured summary, not the whole transcript"],
+  traps: ["Choosing 'make the system prompt more emphatic' for a financial-safety ordering problem",
+          "Choosing a routing classifier when a simple gate solves it",
+          "Escalating with just 'customer upset, please help'"],
+  qs: [
+    { q: "In 8% of support conversations your agent issues a refund using only the name the customer typed, without first calling verify_identity. A few refunds went to the wrong account. What is the most effective fix?",
+      opts: ["Add 'ALWAYS verify identity first' in capitals to the system prompt",
+             "Add six few-shot examples that call verify_identity first",
+             "Block issue_refund in code until verify_identity has returned a verified account ID for the session",
+             "Lower the model temperature"],
+      a: 2, why: "This is a deterministic, high-stakes requirement. Only a programmatic gate guarantees the order; prompt wording and examples reduce but don't eliminate failures." },
+    { q: "When your support agent escalates, human agents complain they must reread the full 40-turn chat. What should the escalation include?",
+      opts: ["The full raw transcript, highlighted",
+             "A structured summary: verified customer details, the request, what was checked, root cause, actions taken and recommended next step",
+             "Only the customer's last message",
+             "A sentiment score for the conversation"],
+      a: 1, why: "Structured handoff protocols let the human act immediately without re-investigating." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.5", d: 1, title: "Agent SDK hooks: interception and normalisation",
+  summary: "PreToolUse blocks or redirects calls; PostToolUse cleans results — both are deterministic.",
+  know: ["PostToolUse hooks transform tool results before the model sees them",
+         "PreToolUse hooks intercept outgoing calls to enforce policy (e.g. block refunds over a threshold)",
+         "Hooks = guaranteed; prompts = probabilistic",
+         "Normalise heterogeneous data (dates, currencies, field names) in hooks",
+         "Block policy-violating actions and redirect to another workflow (e.g. escalation)"],
+  explain: `<p>Hooks are functions the SDK (or Claude Code) runs automatically at lifecycle points. The two the exam cares most about:</p>
+<p><b>PreToolUse</b> runs <i>before</i> a tool executes and can allow, deny, or modify the call. Example: if <code>process_refund.amount &gt; 500</code>, deny the call and return a message telling Claude to use <code>escalate_to_human</code> instead. The policy now holds 100% of the time.</p>
+<p><b>PostToolUse</b> runs <i>after</i> the tool returns and can rewrite the result before Claude reads it. Example: three backends return dates as <code>"03/04/26"</code>, <code>1714000000</code> and <code>"2026-04-03T…"</code>; the hook converts them all to ISO-8601, and strips 200 irrelevant fields so context isn't wasted.</p>
+<p>In Claude Code, hooks are configured in settings files; a PreToolUse command hook that exits with code 2 blocks the call and its stderr is shown to Claude. Other events include UserPromptSubmit, Stop, SubagentStop, SessionStart and PreCompact.</p>
+<p>Rule of thumb: whenever a question says a rule "must always", "must never" or involves money/compliance, the answer is a hook or gate, not a prompt change.</p>`,
+  points: ["Pre = guard the action; Post = clean the result",
+           "Normalising data in a hook beats asking the model to 'interpret all date formats carefully'",
+           "A blocked call should redirect, not just fail silently",
+           "Hooks also help observability (logging every tool call)"],
+  traps: ["Using a PostToolUse hook to stop a refund (too late — it already ran)",
+          "Relying on a system-prompt rule for a hard dollar limit",
+          "Asking the model to reconcile inconsistent formats every time"],
+  code: { lang: "python", text: `async def refund_limit(input_data, tool_use_id, context):
+    if input_data["tool_name"] == "process_refund" and \\
+       input_data["tool_input"]["amount"] > 500:
+        return {"hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "deny",
+            "permissionDecisionReason":
+              "Refunds over $500 need a human. Call escalate_to_human."}}
+    return {}
+
+options = ClaudeAgentOptions(hooks={
+    "PreToolUse": [HookMatcher(matcher="process_refund", hooks=[refund_limit])]})` },
+  qs: [
+    { q: "Company policy: no automated refund may exceed $250. Despite a clear system-prompt rule, audits found a handful of $300+ refunds. What should you implement?",
+      opts: ["A PostToolUse hook that logs refunds over $250",
+             "A PreToolUse hook that denies process_refund calls over $250 and directs Claude to escalate",
+             "More few-shot examples of refusing large refunds",
+             "A weekly report of large refunds for finance to reverse"],
+      a: 1, why: "A PreToolUse hook intercepts the call before it executes, giving a deterministic guarantee. PostToolUse runs after the refund already happened." },
+    { q: "Your agent calls three legacy inventory systems that return stock dates in different formats, and Claude occasionally misreads them. What's the most reliable fix?",
+      opts: ["Add instructions explaining each date format",
+             "A PostToolUse hook that converts every date to ISO-8601 before results reach Claude",
+             "Switch to a larger model",
+             "Ask Claude to output its date interpretation for review"],
+      a: 1, why: "PostToolUse hooks normalise heterogeneous data deterministically, removing the ambiguity instead of hoping the model handles it." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.6", d: 1, title: "Task decomposition strategies",
+  summary: "Predictable work → fixed prompt chain. Open-ended work → adaptive plan.",
+  know: ["Fixed sequential pipelines (prompt chaining) vs dynamic adaptive decomposition",
+         "Prompt chaining for reviews broken into ordered steps",
+         "Adaptive plans that spawn subtasks based on discoveries",
+         "Large reviews: per-file local passes + a cross-file integration pass",
+         "Open-ended tasks: map the structure first, then make a prioritised plan"],
+  explain: `<p><b>Prompt chaining</b> is a fixed pipeline: step 1's output feeds step 2, and so on. It's ideal when the steps are known in advance — e.g. a code review that always checks (1) correctness, (2) security, (3) style, or a document flow of extract → validate → summarise. It's predictable, testable and cheap to debug.</p>
+<p><b>Dynamic decomposition</b> lets the agent invent subtasks as it learns. It suits open-ended investigation ("why did latency double last week?") where the next question depends on the last answer. Good practice: first <b>map the territory</b> (list services, files, data sources), then build a <b>prioritised plan</b>, then adapt as findings arrive.</p>
+<p>For a large change set, one giant pass dilutes attention. Split into <b>per-file passes</b> for local issues plus <b>one integration pass</b> that looks at cross-file data flow and interfaces.</p>`,
+  points: ["Known, repeatable steps → chaining", "Unknown path → adaptive plan",
+           "Map before you plan on open-ended tasks", "Per-file + integration pass for big reviews"],
+  traps: ["Using a rigid pipeline for an exploratory root-cause hunt",
+          "Using a free-form agent for a compliance checklist that must run identically each time"],
+  qs: [
+    { q: "You must investigate why a legacy billing system intermittently double-charges, in a codebase nobody on the team knows. Which approach fits best?",
+      opts: ["A fixed 4-step prompt chain: read README → read main.py → read tests → summarise",
+             "Map the codebase structure first, then create a prioritised investigation plan that adapts as findings emerge",
+             "Ask for a single-pass answer with all files pasted in",
+             "Use the Batch API to analyse every file overnight"],
+      a: 1, why: "This is open-ended investigation — the next step depends on what's found. Dynamic decomposition, starting with a structural map, fits." },
+    { q: "Each week your pipeline produces a compliance review of contracts using the same five checks in the same order. Which decomposition is most appropriate?",
+      opts: ["Dynamic adaptive decomposition so the agent decides which checks to run",
+             "Prompt chaining: a fixed sequence of focused prompts, one per check",
+             "A single prompt asking for 'a thorough review'",
+             "Five independent agents that vote"],
+      a: 1, why: "The steps are known and must run consistently — exactly what prompt chaining is for." }
+  ]
+});
+
+TOPICS.push({
+  id: "1.7", d: 1, title: "Session state, resumption and forking",
+  summary: "Resume to continue, fork to branch, start fresh with a summary when old tool results are stale.",
+  know: ["Named session resumption: --resume <session-name>",
+         "fork_session creates independent branches from a shared baseline",
+         "When resuming, tell the agent which previously analysed files changed",
+         "Starting fresh with a structured summary beats resuming with stale tool results"],
+  explain: `<p><b>Resuming</b> (<code>claude --resume &lt;name&gt;</code>, or <code>resume=session_id</code> in the SDK) restores a prior conversation so you can continue an investigation tomorrow. But the history contains old tool results — if files changed since then, Claude may trust outdated content. When you resume, explicitly tell it what changed ("auth.py was rewritten; re-read it").</p>
+<p><b>Forking</b> (<code>fork_session=True</code> with resume) copies a session's state into a <i>new</i> session ID. Use it when you've built a shared understanding (analysed the codebase) and now want to try two approaches — e.g. "migrate with an adapter" vs "rewrite the module" — without them contaminating each other.</p>
+<p><b>Fresh start + summary</b>: if much has changed, or the context is long and degraded, it's more reliable to start a new session and inject a structured summary of key findings than to resume with lots of stale tool output.</p>`,
+  points: ["Resume = same thread continues", "Fork = same starting point, separate futures",
+           "Stale tool results are the danger of resuming", "Structured summary is the clean reset"],
+  traps: ["Resuming a week-old session after a big refactor without telling Claude what changed",
+          "Running two competing approaches in the same session"],
+  qs: [
+    { q: "After a long analysis session you want to compare two refactoring strategies, each building on the same understanding of the codebase, without one influencing the other. What should you use?",
+      opts: ["fork_session to create two independent branches from the analysed baseline",
+             "Resume the same session and ask for both strategies in turn",
+             "Start two blank sessions and redo the analysis in each",
+             "/compact and continue"],
+      a: 0, why: "Forking reuses the shared baseline while keeping the branches isolated." },
+    { q: "You resume a named investigation from three days ago, but since then a teammate has heavily modified half the files Claude analysed. What is the most reliable approach?",
+      opts: ["Resume and continue as normal; Claude will notice the changes",
+             "Start a fresh session and inject a structured summary of the earlier findings, noting which files changed and need re-reading",
+             "Fork the old session",
+             "Increase max_tokens"],
+      a: 1, why: "The old session holds stale tool results. A fresh start with a summary (or at minimum explicitly telling Claude what changed) avoids reasoning on outdated content." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.1", d: 2, title: "Tool interfaces with clear descriptions and boundaries",
+  summary: "The description is how Claude chooses a tool — write it like documentation.",
+  know: ["Descriptions are the primary mechanism for tool selection; minimal ones cause unreliable selection",
+         "Include input formats, example queries, edge cases and boundaries (when NOT to use it)",
+         "Ambiguous or overlapping descriptions cause misrouting",
+         "System-prompt wording can create accidental keyword associations",
+         "Rename tools / split generic tools into purpose-specific ones with clear contracts"],
+  explain: `<p>Claude decides which tool to call almost entirely from each tool's <b>name, description and input schema</b>. A description like "Gets customer info" next to "Gets order info" leaves Claude guessing when a user says "where's order 4471?".</p>
+<p>A strong description says: <b>what it does</b>, <b>what inputs it accepts</b> (formats like <code>ORD-12345</code> vs email), <b>example requests</b> it's for, <b>edge cases</b>, and <b>boundaries</b> — "Do not use for X; use lookup_order instead." These negative boundaries are what stop two similar tools from overlapping.</p>
+<p>If two tools still overlap, <b>rename</b> them to make purpose obvious, or <b>split</b> a generic tool (<code>query_database</code>) into purpose-specific ones (<code>get_invoice_by_id</code>, <code>list_open_tickets</code>) with tight contracts.</p>
+<p>Watch the system prompt too: "always check the customer's account when they mention money" may make Claude call <code>get_customer</code> on every refund question because of the keyword association.</p>
+<p>On the exam, when a tool is picked wrongly and descriptions are minimal, <b>improving descriptions is the first, proportionate fix</b> — before few-shot routing examples, classifiers or merging tools.</p>`,
+  points: ["Name + description + schema = Claude's whole understanding of the tool",
+           "Say when to use it AND when not to", "Show accepted identifier formats",
+           "Split vague multi-purpose tools"],
+  traps: ["Building a keyword routing layer before fixing descriptions",
+          "Merging two tools into one 'lookup_anything' tool",
+          "Adding many few-shot examples to compensate for bad descriptions"],
+  code: { lang: "json", text: `{
+  "name": "lookup_order",
+  "description": "Fetch one order's status, items, shipping and refund history. Use when the user mentions an order number (format ORD-12345 or a 5-digit number) or asks about delivery, items or returns for a specific purchase. Do NOT use to find who a customer is — use get_customer for identity, email or account questions. Returns an error with isError=true if the order does not exist.",
+  "input_schema": {
+    "type": "object",
+    "properties": { "order_id": { "type": "string", "description": "e.g. ORD-12345" } },
+    "required": ["order_id"]
+  }
+}` },
+  qs: [
+    { q: "An internal agent has search_tickets ('Searches tickets') and search_kb ('Searches articles'). It often searches tickets when users ask how-to questions that the knowledge base answers. What is the best first step?",
+      opts: ["Add a classifier model that routes queries before the agent sees them",
+             "Rewrite both descriptions to state what each contains, example queries, input expectations, and when to use the other tool instead",
+             "Merge them into one search_everything tool",
+             "Remove search_tickets"],
+      a: 1, why: "Minimal descriptions are the root cause. Richer, differentiated descriptions with explicit boundaries are the low-effort, high-leverage fix." },
+    { q: "Your system prompt says 'Whenever a user mentions billing, verify their account details.' Now the agent calls get_account even for general questions like 'what billing plans do you offer?'. What is happening?",
+      opts: ["The model is ignoring the tool descriptions",
+             "The keyword-triggered instruction created an unintended association that over-triggers the tool",
+             "tool_choice is forced to get_account",
+             "The context window is full"],
+      a: 1, why: "Keyword-sensitive instructions in the system prompt can steer tool selection in unintended ways. Make the instruction condition precise (e.g. 'when the user asks about THEIR account's charges')." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.2", d: 2, title: "Structured error responses for MCP tools",
+  summary: "Tell Claude what went wrong, whether retrying helps, and what to do next.",
+  know: ["MCP isError flag communicates tool failure",
+         "Error categories: transient, validation, business-rule, permission",
+         "Uniform 'Operation failed' errors prevent appropriate recovery",
+         "Retryable vs non-retryable; metadata prevents wasted retries",
+         "Local recovery inside subagents for transient failures",
+         "Access failure ≠ valid empty result"],
+  explain: `<p>In MCP, a tool returns a result with <code>isError: true</code> when the call failed. That flag tells Claude the content is an error, not data. But the flag alone isn't enough — Claude needs to know <b>what kind</b> of failure it was to recover sensibly.</p>
+<p>Return structured metadata such as <code>errorCategory</code>, <code>isRetryable</code>, and a human-readable message with guidance:</p>
+<p><b>Transient</b> (timeout, 503): retryable; ideally retried locally by the subagent with backoff. <b>Validation</b> (bad date format): fix the input and retry. <b>Business rule</b> (refund exceeds policy): <code>retriable: false</code> — retrying is pointless; escalate or tell the customer. <b>Permission</b> (not authorised): don't retry; request access or escalate.</p>
+<p>A crucial distinction: "the search ran and found <b>zero results</b>" is a valid answer; "the search <b>couldn't run</b>" is an error. Returning an empty list for a timeout makes the agent conclude "no records exist" — a silent, dangerous wrong answer.</p>`,
+  points: ["Generic errors → model retries blindly or gives up wrongly",
+           "Business-rule violations are non-retryable — say so",
+           "Empty result ≠ failure; label them differently",
+           "Handle transient errors close to where they happen"],
+  traps: ["Returning [] when the backend timed out",
+          "One generic message for every failure",
+          "Letting the model retry a policy violation repeatedly"],
+  code: { lang: "json", text: `{
+  "isError": true,
+  "content": [{ "type": "text", "text": "{\\"errorCategory\\": \\"business_rule\\", \\"isRetryable\\": false, \\"message\\": \\"Refund of $820 exceeds the $500 self-service limit. Escalate to a human agent with the order ID.\\"}" }]
+}` },
+  qs: [
+    { q: "Your process_refund tool returns {\"error\": \"Operation failed\"} for every failure. Logs show the agent retrying the same refund five times when the real cause was 'item outside 30-day return window'. What should change?",
+      opts: ["Cap retries at two",
+             "Return structured errors with a category (e.g. business_rule), isRetryable: false, and a clear message so the agent can explain or escalate instead of retrying",
+             "Hide errors from the agent and escalate automatically",
+             "Ask the agent to never retry anything"],
+      a: 1, why: "Uniform errors prevent appropriate recovery. A non-retryable business-rule error tells the agent retrying is pointless and what to do instead." },
+    { q: "When the CRM is down, find_customer returns an empty array. The agent then tells callers 'We have no record of your account.' What is the core problem?",
+      opts: ["The agent's tone is wrong",
+             "An access failure is being reported as a valid empty result; it should return isError with a transient, retryable category",
+             "The CRM needs a cache",
+             "The agent should never mention accounts"],
+      a: 1, why: "Distinguish 'couldn't look' from 'looked and found nothing'. Otherwise the model draws a confident false conclusion." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.3", d: 2, title: "Distributing tools across agents and configuring tool_choice",
+  summary: "Few, role-specific tools per agent; tool_choice decides whether a tool call is optional, required, or specific.",
+  know: ["Too many tools (e.g. 18 instead of 4–5) degrades selection reliability",
+         "Agents with tools outside their specialisation tend to misuse them",
+         "Scoped access: only the tools the role needs (least privilege)",
+         "tool_choice: \"auto\", \"any\", forced {\"type\":\"tool\",\"name\":…}",
+         "Replace generic tools with constrained ones; give scoped cross-role tools for common cases"],
+  explain: `<p>Every tool you add is another option Claude must weigh. A synthesis agent with 18 tools, including web search and database writes, will sometimes wander into work that isn't its job. Give each agent the <b>4–5 tools</b> its role needs.</p>
+<p>When one agent occasionally needs a capability owned by another, you don't have to choose between "all tools" and "round-trip through the coordinator". Give it a <b>narrow, scoped tool</b> for the common case (e.g. <code>verify_fact</code> for quick date/name checks) and keep complex cases flowing through the coordinator. That's least privilege applied pragmatically.</p>
+<p><b>tool_choice</b> controls calling behaviour on a request:</p>
+<p><code>auto</code> (default) — Claude may reply in text or call tools. <code>any</code> — Claude <i>must</i> call one of the tools (useful when you need structured output but there are several possible schemas). <code>{"type":"tool","name":"x"}</code> — Claude must call that specific tool (e.g. force <code>extract_invoice</code>, or force <code>get_customer</code> as the first step). <code>none</code> — no tool calls.</p>
+<p>Replace generic, powerful tools with constrained ones: instead of <code>run_sql(query)</code>, offer <code>get_order(order_id)</code>.</p>`,
+  points: ["4–5 tools per agent is the exam's sweet spot",
+           "Scoped cross-role tool for the frequent simple case",
+           "any = must call some tool; tool = must call THIS tool",
+           "Constrained tools reduce both misuse and risk"],
+  traps: ["Giving an agent every tool 'for flexibility'",
+          "Using tool_choice auto when you need a guaranteed tool call",
+          "Confusing 'any' (any tool) with forcing one specific tool"],
+  qs: [
+    { q: "A report-writer subagent has been given 16 tools including database writes and web search. It sometimes runs new web searches and edits records instead of writing. What's the best change?",
+      opts: ["Add 'only write the report' to its prompt",
+             "Restrict its tool set to the few tools its role needs",
+             "Switch to tool_choice: any",
+             "Give it more examples of good reports"],
+      a: 1, why: "Too many tools and tools outside its specialisation lead to misuse. Scope tools to the role (least privilege)." },
+    { q: "You classify incoming emails with three possible schemas (complaint, order_query, other), each defined as a tool. Sometimes Claude replies in plain text instead of calling any tool, breaking your parser. Which setting fixes this while still letting Claude choose the schema?",
+      opts: ["tool_choice: {\"type\": \"auto\"}",
+             "tool_choice: {\"type\": \"any\"}",
+             "tool_choice: {\"type\": \"tool\", \"name\": \"complaint\"}",
+             "Remove two of the tools"],
+      a: 1, why: "'any' guarantees a tool call while leaving the choice of which tool to Claude. Forcing one specific tool would remove the classification." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.4", d: 2, title: "Integrating MCP servers into Claude Code and agents",
+  summary: "Shared servers in .mcp.json, personal ones in ~/.claude.json, secrets via ${VAR}.",
+  know: ["Project scope: .mcp.json (committed, shared with the team)",
+         "User scope: ~/.claude.json (personal, all projects)",
+         "Env var expansion like ${GITHUB_TOKEN} for credentials",
+         "Tools from all configured servers are discovered at connection time",
+         "MCP resources expose content catalogs and reduce exploratory tool calls",
+         "Improve MCP tool descriptions so the agent doesn't prefer built-in tools",
+         "Prefer existing community servers for standard integrations"],
+  explain: `<p>MCP (Model Context Protocol) lets you plug external systems into Claude through <b>servers</b> that expose <b>tools</b> (actions), <b>resources</b> (readable data) and <b>prompts</b> (templates).</p>
+<p><b>Scopes in Claude Code:</b> a server the whole team needs (e.g. the company's Jira) goes in <code>.mcp.json</code> at the repo root, committed to git. A server only you use (an experimental personal tool) goes in your user config <code>~/.claude.json</code>. (There's also a default "local" scope: private to you in one project.) Use <code>claude mcp add --scope project|user</code>.</p>
+<p><b>Never commit secrets.</b> <code>.mcp.json</code> supports environment-variable expansion, e.g. <code>"Authorization": "Bearer \${GITHUB_TOKEN}"</code>; each developer or CI job supplies its own token.</p>
+<p>When Claude connects, it <b>discovers the tools from all configured servers</b>. If an MCP tool overlaps with a built-in (e.g. your <code>code_search</code> vs built-in Grep) and Claude keeps choosing the built-in, strengthen the MCP tool's description to say what it does better.</p>
+<p><b>Resources</b> let the server publish a catalog (list of tables, docs, schemas) that the agent can read up front instead of making many exploratory calls.</p>
+<p>For standard systems (GitHub, Slack, Postgres) use an existing, maintained <b>community server</b> rather than building your own.</p>`,
+  points: ["Team-wide → .mcp.json; personal → ~/.claude.json",
+           "${VAR} keeps tokens out of git", "Resources = catalog, fewer exploratory calls",
+           "Don't reinvent standard integrations"],
+  traps: ["Putting a shared server in each dev's ~/.claude.json (new hires won't get it)",
+          "Hard-coding a token in .mcp.json",
+          "Writing a custom GitHub MCP server when a maintained one exists"],
+  code: { lang: "json", text: `// .mcp.json  (committed to the repo)
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer \${GITHUB_TOKEN}" }
+    }
+  }
+}` },
+  qs: [
+    { q: "Your team wants every developer who clones the repo to have the internal issue-tracker MCP server available, without sharing anyone's personal API token. What should you do?",
+      opts: ["Add the server to each developer's ~/.claude.json with their token",
+             "Add it to the project's .mcp.json and reference the token with environment-variable expansion such as ${TRACKER_TOKEN}",
+             "Commit .mcp.json with a shared service token in plain text",
+             "Describe the server in CLAUDE.md"],
+      a: 1, why: "Project-scoped .mcp.json is shared via version control; ${VAR} expansion lets each person/CI supply their own secret." },
+    { q: "Your agent spends many turns calling list_tables and describe_table to discover what data exists before answering. What MCP feature would reduce these exploratory calls?",
+      opts: ["Expose the schema catalog as an MCP resource the agent can read up front",
+             "Raise max_tokens",
+             "Use tool_choice: none",
+             "Split the server into 20 smaller servers"],
+      a: 0, why: "MCP resources expose content catalogs so the agent can get oriented without many exploratory tool calls." }
+  ]
+});
+
+TOPICS.push({
+  id: "2.5", d: 2, title: "Built-in tools: Read, Write, Edit, Bash, Grep, Glob",
+  summary: "Grep searches inside files, Glob finds files by name; Edit needs a unique match.",
+  know: ["Grep = search file contents; Glob = match file paths",
+         "Read/Write for whole files; Edit for targeted changes via unique text match",
+         "If Edit fails on a non-unique match, fall back to Read + Write",
+         "Build understanding incrementally: Grep → Read → follow imports → trace flows",
+         "Trace usage through wrapper modules: find exported names, then search each"],
+  explain: `<p><b>Grep</b> searches <i>inside</i> files for a pattern (e.g. every call to <code>chargeCard(</code>). <b>Glob</b> finds files whose <i>paths</i> match a pattern (e.g. <code>**/*.test.ts</code>, <code>src/**/migrations/*.sql</code>). Mixing these up is a common distractor.</p>
+<p><b>Read</b> loads a file; <b>Write</b> creates or overwrites a whole file; <b>Edit</b> replaces a specific snippet and requires that snippet to be <b>unique</b> in the file. If the text appears several times, Edit fails — add more surrounding context to make it unique, use replace-all if every occurrence should change, or fall back to Read + Write for a full rewrite. <b>Bash</b> runs commands such as tests, builds and git.</p>
+<p>Exploring an unfamiliar codebase works best <b>incrementally</b>: Grep for an entry point or symbol, Read the relevant files, follow imports, trace the data flow — rather than reading everything up front (which floods context).</p>
+<p>When a function is re-exported through wrapper modules (e.g. <code>utils/index.ts</code> re-exports <code>formatPrice</code> as <code>fmt</code>), first identify all exported names, then Grep for each, or you'll miss callers.</p>`,
+  points: ["Contents → Grep; filenames → Glob", "Edit = unique match", "Read + Write fallback",
+           "Incremental exploration keeps context lean"],
+  traps: ["Using Glob to find where a function is called",
+          "Reading the whole repo into context first",
+          "Searching only the original function name when it's re-exported under aliases"],
+  qs: [
+    { q: "You need to find every file in a monorepo that calls the deprecated function legacyAuth(). Which built-in tool fits?",
+      opts: ["Glob with pattern **/legacyAuth*", "Grep for the pattern legacyAuth\\(", "Read every file", "Bash: ls -R"],
+      a: 1, why: "Grep searches file contents. Glob only matches file paths, so it would only find files named after the function." },
+    { q: "Claude's Edit call to change `timeout = 30` fails because that exact line appears four times in config.py, and only one should change. What should happen next?",
+      opts: ["Use Glob instead", "Retry the identical Edit call",
+             "Include more surrounding context so the match is unique (or Read the file and Write the corrected version)",
+             "Delete the other three lines"],
+      a: 2, why: "Edit needs a unique match. Add context to disambiguate, or fall back to Read + Write." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.1", d: 3, title: "CLAUDE.md hierarchy, scoping and modular organisation",
+  summary: "User file is personal, project file is shared, directory files are local — split big files with @imports and rules.",
+  know: ["Hierarchy: user ~/.claude/CLAUDE.md, project ./CLAUDE.md or ./.claude/CLAUDE.md, directory-level CLAUDE.md",
+         "User-level instructions apply only to that user — not shared through git",
+         "@import syntax to reference other files",
+         ".claude/rules/ for topic-specific rule files",
+         "/memory to verify which memory files are loaded"],
+  explain: `<p>Claude Code loads <b>CLAUDE.md</b> memory files automatically:</p>
+<p><b>User</b> — <code>~/.claude/CLAUDE.md</code>: your personal preferences across all projects. Lives on your machine only. <b>Project</b> — <code>./CLAUDE.md</code> or <code>./.claude/CLAUDE.md</code>: team standards, committed to git, so everyone gets them. <b>Directory</b> — a <code>CLAUDE.md</code> inside a subfolder: loaded when Claude works with files in that folder. (Organisations can also deploy a managed policy file.)</p>
+<p>A classic exam scenario: "A new team member's Claude ignores our conventions." Diagnosis: the conventions were put in someone's <b>user-level</b> file, so they never reached the repo. Move them into the project CLAUDE.md.</p>
+<p>Keep files modular. <b>@import</b> lets CLAUDE.md pull in another file, e.g. <code>@docs/testing-standards.md</code>; in a monorepo, each package's CLAUDE.md can import only the standards relevant to it. A large monolithic CLAUDE.md can be split into focused files in <code>.claude/rules/</code> (e.g. <code>security.md</code>, <code>api-style.md</code>).</p>
+<p>Use <b>/memory</b> to see exactly which memory files are loaded in the current session — the first debugging step when instructions seem ignored.</p>`,
+  points: ["Shared standards → project CLAUDE.md (in git)", "Personal quirks → user CLAUDE.md",
+           "@path imports keep files small and targeted", "/memory shows what's actually loaded"],
+  traps: ["Putting team rules in ~/.claude/CLAUDE.md", "One 2,000-line CLAUDE.md for every package",
+          "Guessing why instructions are ignored instead of checking /memory"],
+  code: { lang: "markdown", text: `# CLAUDE.md (project root)
+Use pnpm, never npm.
+Run \`pnpm test\` before proposing a commit.
+
+@docs/architecture.md
+@docs/testing-standards.md` },
+  qs: [
+    { q: "A senior engineer wrote detailed API conventions and Claude follows them perfectly on her laptop. A new hire cloned the repo and Claude ignores the conventions entirely. What is the most likely cause?",
+      opts: ["The new hire is using an older model",
+             "The conventions are in the senior engineer's user-level ~/.claude/CLAUDE.md, which isn't in the repository",
+             "The project CLAUDE.md is too long",
+             "The new hire didn't run /compact"],
+      a: 1, why: "User-level memory is personal and not shared via version control. Team conventions belong in the project-level CLAUDE.md." },
+    { q: "Your monorepo's root CLAUDE.md has grown to cover frontend, backend, data and infra standards, and Claude's answers are getting less focused. What's the most maintainable improvement?",
+      opts: ["Delete half the rules",
+             "Split standards into focused files (e.g. in .claude/rules/ or docs/) and have each package's CLAUDE.md @import only what it needs",
+             "Paste the rules into every prompt",
+             "Move everything to each developer's user-level CLAUDE.md"],
+      a: 1, why: "Modular files plus selective @imports keep each context relevant and easy to maintain." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.2", d: 3, title: "Custom slash commands and skills",
+  summary: "Project commands in .claude/commands/ (shared), personal in ~/.claude/commands/; skills add frontmatter control.",
+  know: ["Project-scoped commands in .claude/commands/ (shared) vs user-scoped ~/.claude/commands/ (personal)",
+         "Skills in .claude/skills/<name>/SKILL.md with frontmatter",
+         "context: fork runs the skill in an isolated sub-agent context",
+         "allowed-tools restricts which tools the skill can use",
+         "argument-hint prompts for required parameters"],
+  explain: `<p>A <b>custom slash command</b> is a Markdown file whose body is a prompt. File name = command name: <code>.claude/commands/review.md</code> → <code>/review</code>. <code>$ARGUMENTS</code> (or <code>$1</code>, <code>$2</code>) inserts what the user typed after the command.</p>
+<p><b>Scope:</b> put it in the repo's <code>.claude/commands/</code> and everyone who clones gets it. Put it in <code>~/.claude/commands/</code> and only you get it, in every project.</p>
+<p><b>Skills</b> live in <code>.claude/skills/&lt;name&gt;/SKILL.md</code> (or <code>~/.claude/skills/</code>). Besides instructions they can bundle scripts and reference files, and Claude can invoke them automatically when the <code>description</code> matches the task. Useful frontmatter:</p>
+<p><code>context: fork</code> — runs the skill in an <b>isolated sub-agent context</b>, so a verbose skill (say, a full dependency audit) doesn't flood the main conversation; only the result comes back. <code>allowed-tools</code> — limits the skill to specific tools (e.g. read-only <code>Read, Grep, Glob</code>). <code>argument-hint</code> — shows the user what argument is expected, e.g. <code>[ticket-id]</code>.</p>
+<p>(Newer Claude Code versions merge commands into skills; the exam guide still treats them separately.)</p>`,
+  points: ["Shared → .claude/commands/ or .claude/skills/ in the repo",
+           "context: fork isolates noisy output", "allowed-tools = least privilege for skills",
+           "argument-hint documents required input"],
+  traps: ["Putting a team command in ~/.claude/commands/", "Defining commands in CLAUDE.md or a made-up config.json",
+          "Letting a read-only audit skill have Write/Bash access"],
+  code: { lang: "markdown", text: `---
+name: dep-audit
+description: Audit dependencies for known vulnerabilities and outdated majors. Use when asked about dependency health.
+context: fork
+allowed-tools: Read, Grep, Glob, Bash(npm audit:*)
+argument-hint: [package-dir]
+---
+Audit the dependencies in $ARGUMENTS. Return only a table of
+package, current version, issue, recommended action.` },
+  qs: [
+    { q: "You want a /release-notes command that every developer gets automatically after pulling the repository. Where should it live?",
+      opts: ["~/.claude/commands/release-notes.md", ".claude/commands/release-notes.md in the repository",
+             "A section in the root CLAUDE.md", "An environment variable"],
+      a: 1, why: "Project-scoped commands in .claude/commands/ are version-controlled and shared with the whole team." },
+    { q: "A codebase-analysis skill prints thousands of lines of intermediate findings, crowding out the main conversation. You only need its final summary. Which frontmatter setting helps most?",
+      opts: ["argument-hint", "context: fork", "allowed-tools: Write", "model: larger"],
+      a: 1, why: "context: fork runs the skill in an isolated sub-agent context, so the verbose work stays out of the main session and only the result returns." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.3", d: 3, title: "Path-specific rules for conditional loading",
+  summary: "Rules with 'paths' globs load only when matching files are touched — perfect for conventions spread across folders.",
+  know: [".claude/rules/ files with YAML frontmatter 'paths' containing glob patterns",
+         "Path-scoped rules load only when editing matching files → less irrelevant context",
+         "Glob rules vs directory CLAUDE.md for conventions spanning many directories",
+         "e.g. paths: [\"terraform/**/*\"] or \"**/*.test.tsx\""],
+  explain: `<p>A file in <code>.claude/rules/</code> can start with YAML frontmatter listing <code>paths</code> globs. Claude Code loads that rule <b>only when it works on files that match</b>. Without <code>paths</code>, the rule loads always (like CLAUDE.md content).</p>
+<p>This beats a directory-level CLAUDE.md when a convention applies to a <b>file type scattered across the repo</b> — e.g. test files living next to their components in dozens of folders. A single rule with <code>**/*.test.tsx</code> covers them all; you'd otherwise need a CLAUDE.md in every folder.</p>
+<p>It also keeps context lean: Terraform rules don't load while editing React code.</p>`,
+  points: ["paths + globs = conditional loading", "Best for cross-directory file types",
+           "Directory CLAUDE.md is fine when the convention truly belongs to one folder",
+           "Less irrelevant context = better adherence"],
+  traps: ["Copying the same CLAUDE.md into every folder that has tests",
+          "Putting all area conventions in the root file and hoping Claude infers which applies",
+          "Using skills for conventions that should apply automatically"],
+  code: { lang: "markdown", text: `---
+paths:
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+---
+# Test conventions
+- Use Vitest, describe/it blocks, no snapshot tests for logic.
+- One behaviour per test; name tests "does X when Y".` },
+  qs: [
+    { q: "Your Python services keep SQL migration files in many folders (services/*/db/migrations/*.sql) and they must all follow the same naming and rollback conventions. What is the most maintainable setup?",
+      opts: ["A CLAUDE.md in every migrations folder",
+             "A .claude/rules/ file with paths: [\"**/migrations/*.sql\"] containing the conventions",
+             "A skill called /migrations that developers must remember to run",
+             "Put the conventions in each developer's user CLAUDE.md"],
+      a: 1, why: "A path-scoped rule applies automatically wherever matching files are, without duplicating files." },
+    { q: "What is the main context benefit of path-scoped rules compared to putting all conventions in the root CLAUDE.md?",
+      opts: ["They are encrypted", "They load only when matching files are being worked on, reducing irrelevant context",
+             "They override the system prompt", "They run as hooks"],
+      a: 1, why: "Conditional loading keeps unrelated conventions out of context." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.4", d: 3, title: "Plan mode vs direct execution",
+  summary: "Big, ambiguous or architectural → plan first. Small, clear → just do it.",
+  know: ["Plan mode for large-scale changes, multiple valid approaches, architectural decisions",
+         "Direct execution for simple, well-scoped changes",
+         "Plan mode = safe read-only exploration before changes",
+         "Explore subagent isolates verbose discovery output",
+         "Combine: plan to investigate, then execute to implement"],
+  explain: `<p><b>Plan mode</b> (cycle with Shift+Tab, or <code>--permission-mode plan</code>) lets Claude read and analyse but not modify files. It explores, then proposes a plan you approve. Use it when the work is <b>large</b> (a 45-file library migration), has <b>several valid approaches</b>, or carries <b>architectural decisions</b> (service boundaries, data model changes). Planning first prevents expensive wrong turns.</p>
+<p><b>Direct execution</b> suits <b>well-understood, well-scoped</b> changes — fix a typo, add a null check, rename a variable in one file. Plan mode there is just overhead.</p>
+<p>The <b>Explore subagent</b> handles read-only discovery (searching, reading many files) in its own context and returns a summary, keeping the main conversation clean.</p>
+<p>The best workflow often combines them: plan mode to investigate and agree an approach, then switch to direct execution to implement it.</p>`,
+  points: ["Scale + ambiguity + architecture → plan", "Clear and local → direct",
+           "Plan, approve, then execute", "Explore subagent for noisy discovery"],
+  traps: ["'Start coding and let the structure emerge' for a monolith split",
+          "Very detailed upfront instructions instead of exploration",
+          "Using plan mode for a one-line fix"],
+  qs: [
+    { q: "You must replace the app's ORM across roughly 60 files, and there are two plausible migration strategies. What's the right approach?",
+      opts: ["Direct execution, starting with the first file alphabetically",
+             "Plan mode to explore usage and dependencies and choose a strategy, then execute",
+             "Direct execution, switching to plan mode only if problems appear",
+             "Ask Claude to do it in one response"],
+      a: 1, why: "Large scope plus multiple valid approaches is exactly what plan mode is for." },
+    { q: "A test fails because a function returns None for an empty list; the fix is a one-line guard clause. Which mode?",
+      opts: ["Plan mode", "Direct execution", "Fork the session first", "Batch API"],
+      a: 1, why: "Simple, well-scoped change — planning adds overhead without value." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.5", d: 3, title: "Iterative refinement techniques",
+  summary: "Show examples, write tests first, let Claude interview you, and batch related fixes together.",
+  know: ["Concrete input/output examples communicate transformations best",
+         "Test-driven iteration: tests first, then share failures",
+         "Interview pattern: Claude asks questions to surface considerations",
+         "Interacting issues → one message; independent issues → sequentially",
+         "2–3 concrete examples clarify transformation requirements"],
+  explain: `<p>When describing a transformation ("normalise these addresses"), prose is ambiguous. <b>Two or three concrete input → output examples</b> pin down the rules (abbreviations, casing, missing postcodes) far better.</p>
+<p><b>Test-driven iteration:</b> write (or have Claude write) the test suite first, then implement, run the tests, and feed the <b>actual failures</b> back. Failures are precise, objective feedback — better than "it's still not right".</p>
+<p>The <b>interview pattern</b>: in an unfamiliar domain, ask Claude to interview you before building ("ask me questions about edge cases and constraints first"). It surfaces requirements you didn't think to mention.</p>
+<p><b>Batching feedback:</b> if issues <b>interact</b> (fixing the date parser affects the validation logic), send them together so Claude solves them coherently. If they're <b>independent</b>, fix them one at a time to keep each change easy to verify.</p>`,
+  points: ["Examples > adjectives", "Failing tests are the best feedback",
+           "Let Claude ask questions when you're unsure what you need",
+           "Group interacting issues; sequence independent ones"],
+  traps: ["Repeating 'make it better' without specifics", "Sending ten unrelated fixes in one message",
+          "Fixing interdependent bugs one by one and causing churn"],
+  qs: [
+    { q: "Claude keeps mis-formatting phone numbers despite a paragraph describing the rules. What will most effectively clarify the requirement?",
+      opts: ["Rewrite the paragraph in capitals", "Provide 2–3 concrete input → expected output examples covering the tricky cases",
+             "Use a larger model", "Ask Claude to be more careful"],
+      a: 1, why: "Concrete examples are the most effective way to communicate a transformation." },
+    { q: "You report three bugs: the CSV parser drops quoted commas, the totals are wrong because of that dropped data, and a button colour is off. How should you send them?",
+      opts: ["All three in one message", "Parser and totals together (they interact); the colour separately",
+             "Each one separately in random order", "Only the colour bug first"],
+      a: 1, why: "Interacting issues are best fixed together; independent ones can be handled separately." }
+  ]
+});
+
+TOPICS.push({
+  id: "3.6", d: 3, title: "Claude Code in CI/CD pipelines",
+  summary: "Run with -p, ask for JSON (optionally schema-checked), keep reviewers independent, give it context.",
+  know: ["-p / --print for non-interactive mode", "--output-format json and --json-schema for structured output",
+         "CLAUDE.md provides project context to CI runs too",
+         "The session that wrote the code is a weaker reviewer of it",
+         "Include prior review findings to avoid duplicate comments",
+         "Document testing standards in CLAUDE.md for better generated tests"],
+  explain: `<p>In a pipeline there's no human to type, so plain <code>claude "…"</code> waits for input and the job hangs. Use <b><code>claude -p "…"</code></b> (<code>--print</code>): run once, print the result, exit.</p>
+<p>For machine consumption use <b><code>--output-format json</code></b>, and <b><code>--json-schema</code></b> to make the output match a defined shape (e.g. an array of <code>{file, line, severity, message}</code> for PR comments).</p>
+<p>CI runs read the repo's <b>CLAUDE.md</b>, so put review standards and testing conventions (framework, fixtures, coverage expectations) there — generated tests will follow them.</p>
+<p><b>Independent review:</b> the session that generated a change carries its own reasoning and is inclined to approve it. Run the review in a separate, fresh invocation.</p>
+<p><b>Avoid repeat noise:</b> on re-runs after new commits, include the previous findings in context and ask only for new or unresolved issues.</p>`,
+  points: ["-p is the documented headless flag", "JSON + schema → reliable PR annotations",
+           "Fresh instance for review", "Feed prior findings to dedupe"],
+  traps: ["Inventing flags like --batch or CLAUDE_HEADLESS", "Piping /dev/null into interactive mode",
+          "Having the generating session review itself"],
+  code: { lang: "bash", text: `claude -p "Review the diff in this PR against CLAUDE.md standards. \\
+Only report issues in changed lines." \\
+  --output-format json \\
+  --json-schema "$(cat review-schema.json)" \\
+  --allowedTools "Read,Grep,Glob" > review.json` },
+  qs: [
+    { q: "Your GitHub Actions step runs `claude \"Write unit tests for changed files\"` and the job times out after an hour with Claude waiting for input. What fixes it?",
+      opts: ["claude -p \"Write unit tests for changed files\"", "Set CLAUDE_NONINTERACTIVE=1",
+             "claude --batch \"…\"", "Append < /dev/null"],
+      a: 0, why: "-p / --print is the documented non-interactive mode. The others are invented or hacky." },
+    { q: "Every time a developer pushes a new commit, the automated review reposts the same eight comments. What should you change?",
+      opts: ["Run the review less often", "Include the prior review findings in context and instruct Claude to report only new or still-unresolved issues",
+             "Switch to the Batch API", "Use plan mode"],
+      a: 1, why: "Supplying earlier findings lets the reviewer avoid duplicates." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.1", d: 4, title: "Explicit criteria to improve precision and cut false positives",
+  summary: "Define exactly what to report and what to skip; 'be conservative' doesn't work.",
+  know: ["Explicit criteria beat vague instructions",
+         "General instructions like 'be conservative' or 'only high-confidence' don't improve precision",
+         "High false-positive rates destroy trust even in the accurate categories",
+         "Specific report-vs-skip criteria", "Temporarily disable high-false-positive categories",
+         "Severity criteria defined with concrete code examples"],
+  explain: `<p>"Check that comments are accurate" produces dozens of nitpicks. "Flag a comment <b>only when the behaviour it claims contradicts what the code actually does</b>" produces a handful of real issues. Precision comes from <b>categorical, testable criteria</b>, not adjectives.</p>
+<p>Instructions like "be conservative", "only flag important issues" or "use high confidence" barely move precision — the model has no shared definition of "important". Instead list: what to report (e.g. SQL built from user input, unchecked null dereference), and what to <b>skip</b> (style, naming, issues in unchanged lines, TODOs).</p>
+<p><b>Trust is fragile.</b> If one category (say "performance suggestions") is 70% false positives, developers start ignoring <i>all</i> comments, including the accurate security ones. A pragmatic fix is to <b>temporarily disable</b> the noisy category while you refine its criteria.</p>
+<p>Define <b>severity</b> with examples: "Critical = exploitable, e.g. <code>query = "SELECT … " + user_input</code>. Minor = …". Examples anchor the scale.</p>`,
+  points: ["Report/skip lists, not tone words", "Noisy categories poison trust in good ones",
+           "Turning a category off is a valid short-term move", "Severity levels need examples"],
+  traps: ["'Add: only report issues you are highly confident about'", "Adding a second model to filter the first",
+          "Keeping a 70%-noise category on because it sometimes finds things"],
+  qs: [
+    { q: "Your CI reviewer's 'naming and readability' comments are mostly dismissed, and developers now ignore its security findings too. What is the most effective immediate step?",
+      opts: ["Add 'be more conservative' to the prompt",
+             "Temporarily disable the naming/readability category and refine its criteria, so trust in accurate categories recovers",
+             "Add a second model to vote on each comment",
+             "Raise the temperature"],
+      a: 1, why: "High false positives in one category undermine trust in all of them. Removing the noise quickly, then fixing criteria, is the proportionate response." },
+    { q: "Which instruction is most likely to reduce false positives when reviewing docstrings?",
+      opts: ["Be careful and only flag real problems",
+             "Flag a docstring only when its described parameters, return value or behaviour contradict the actual code; ignore wording, grammar and missing optional detail",
+             "Use your best judgement",
+             "Report everything, and we'll filter later"],
+      a: 1, why: "Specific categorical criteria (what to report AND what to skip) improve precision; vague guidance does not." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.2", d: 4, title: "Few-shot prompting for consistency and quality",
+  summary: "2–4 targeted examples — especially of tricky cases, with reasoning — beat paragraphs of rules.",
+  know: ["Few-shot is the most effective technique for consistent formatting",
+         "Use examples to show how ambiguous cases should be handled",
+         "Examples help generalise to new patterns",
+         "Reduce hallucination in extraction",
+         "2–4 targeted examples with reasoning; include acceptable-vs-issue contrasts; varied document formats"],
+  explain: `<p><b>Few-shot prompting</b> means showing worked examples of input → desired output. It's the strongest lever for <b>consistent format</b> and for teaching <b>judgement on ambiguous cases</b>.</p>
+<p>Make examples <b>targeted</b>: don't show five easy cases; show the 2–4 that are hard — the borderline refund, the invoice with no total, the code pattern that looks risky but is fine. Include a short <b>reasoning</b> line so Claude learns the principle, not just the answer, and generalises to unseen cases.</p>
+<p>Use <b>contrast pairs</b>: an acceptable pattern next to a genuine issue, so the model learns the boundary. For extraction, include examples from <b>different document layouts</b> (table invoice, letter-style invoice, scanned receipt) and one where a field is <b>missing → null</b>; this cuts hallucinated values.</p>
+<p>Wrap examples in tags like <code>&lt;example&gt;</code> so they're clearly separated from instructions.</p>`,
+  points: ["Pick hard cases, not easy ones", "Add the 'why'", "Show contrasts at the boundary",
+           "Show a missing-field → null example", "Vary formats"],
+  traps: ["Ten near-identical easy examples", "Examples with no reasoning for ambiguous cases",
+          "Only examples where every field is present (teaches the model to always fill fields)"],
+  qs: [
+    { q: "Your extraction pipeline invents a 'due_date' for invoices that don't have one. Which few-shot change is most likely to help?",
+      opts: ["Add more examples of invoices that have due dates",
+             "Add an example of an invoice without a due date where the expected output has due_date: null, with a note explaining why",
+             "Remove all examples", "Tell it to try harder"],
+      a: 1, why: "Showing the missing-field case with null output teaches the model not to fabricate. (Pair it with a nullable schema field.)" },
+    { q: "A moderation classifier is inconsistent on sarcastic messages that look hostile but aren't. What is the best prompt improvement?",
+      opts: ["2–4 examples of borderline sarcastic messages with the correct label and a one-line reason each",
+             "A longer definition of 'hostile'", "A list of banned words", "Double the max_tokens"],
+      a: 0, why: "Targeted few-shot examples with reasoning are the most effective way to teach handling of ambiguous cases." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.3", d: 4, title: "Structured output with tool use and JSON schemas",
+  summary: "Define a tool whose schema is your output; force it; design fields so the model can say 'unknown'.",
+  know: ["tool_use + JSON schema is the most reliable way to get schema-compliant output",
+         "tool_choice auto (may return text) / any (must call a tool) / forced (specific tool)",
+         "Strict schemas remove syntax errors, NOT semantic errors",
+         "Required vs optional fields; enum + 'other' + detail string",
+         "Nullable/optional fields prevent fabrication; enum value 'unclear' for ambiguity"],
+  explain: `<p>Asking "reply in JSON" works most of the time; the robust approach is to define a <b>tool</b> (e.g. <code>record_invoice</code>) whose <code>input_schema</code> is exactly the structure you want, then force it with <code>tool_choice: {"type":"tool","name":"record_invoice"}</code>. Claude's <code>tool_use.input</code> <i>is</i> your structured data — you don't even need to execute anything. (Strict mode on tool schemas tightens conformance further.)</p>
+<p>Use <code>"any"</code> when there are several schemas (invoice vs receipt vs contract) and Claude should pick one but must pick something.</p>
+<p><b>Schema ≠ correctness.</b> A schema guarantees valid JSON with the right types; it can't guarantee that the total equals the sum of line items or that the vendor name didn't land in the customer field. Those are <b>semantic</b> errors and need validation (topic 4.4).</p>
+<p><b>Design to prevent fabrication:</b> if a field may be absent from the document, make it <b>optional or nullable</b>. A required string field forces Claude to put <i>something</i> there — often an invented value. For categories use an <b>enum plus "other"</b> and a free-text <code>detail</code> field, and include <b>"unclear"</b> when the source is genuinely ambiguous.</p>`,
+  points: ["Tool schema = output contract", "Force the tool for one schema; 'any' for several",
+           "Valid JSON can still be wrong", "Required-but-unknown fields cause hallucination",
+           "enum + other + detail; 'unclear' option"],
+  traps: ["Thinking strict schemas fix arithmetic or misplaced values",
+          "Making every field required", "Closed enums with no 'other' escape hatch",
+          "Using tool_choice auto when output must be structured"],
+  code: { lang: "json", text: `{
+  "name": "record_invoice",
+  "description": "Record fields extracted from one invoice.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "vendor":    { "type": "string" },
+      "invoice_no":{ "type": ["string", "null"] },
+      "due_date":  { "type": ["string", "null"], "description": "ISO date or null if not stated" },
+      "category":  { "type": "string", "enum": ["software","hardware","services","other","unclear"] },
+      "category_detail": { "type": ["string","null"], "description": "Required when category is other" },
+      "stated_total":     { "type": "number" },
+      "calculated_total": { "type": "number", "description": "Sum of line items" }
+    },
+    "required": ["vendor", "category", "stated_total", "calculated_total"]
+  }
+}
+// request: tool_choice = {"type": "tool", "name": "record_invoice"}` },
+  qs: [
+    { q: "Your contract extractor requires a 'termination_notice_days' integer. For contracts without a notice clause, Claude outputs 30 — a common value — which is wrong. What is the best fix?",
+      opts: ["Make the field nullable/optional and instruct Claude to return null when the contract doesn't state it",
+             "Add 'do not guess' to the prompt but keep the field required",
+             "Switch tool_choice to auto", "Post-process: replace every 30 with null"],
+      a: 0, why: "A required field forces a value, inviting fabrication. A nullable field gives the model a legitimate way to say 'not present'." },
+    { q: "You use tool_use with a strict JSON schema for receipts. Output always parses, but sometimes the tax amount appears in the tip field. Which statement is true?",
+      opts: ["Strict schemas should have prevented this; the schema is broken",
+             "Schemas eliminate syntax/type errors but not semantic errors like values in the wrong field; you need semantic validation and/or better examples",
+             "Switching to tool_choice any will fix it", "This only happens with the Batch API"],
+      a: 1, why: "Schema compliance ≠ semantic correctness. Add validation checks (e.g. totals reconcile) and few-shot examples." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.4", d: 4, title: "Validation, retry and feedback loops for extraction quality",
+  summary: "Retry with the exact error — but know that retries can't conjure data that isn't in the document.",
+  know: ["Retry-with-error-feedback: append the specific validation errors on retry",
+         "Retries don't help when the information is absent from the source",
+         "Track a detected_pattern field to analyse dismissals",
+         "Semantic validation errors vs schema syntax errors",
+         "Follow-up includes: original document + failed extraction + specific errors",
+         "Self-check fields: extract calculated_total next to stated_total"],
+  explain: `<p>After extraction, validate in code (Pydantic, custom checks). When validation fails, send a <b>follow-up request containing the original document, the extraction that failed, and the specific error</b> ("line items sum to 1,240.00 but total is 1,420.00 — re-check digits"). Specific feedback lets Claude correct the actual mistake; a bare "try again" mostly reproduces it.</p>
+<p>Know <b>when retries can't work</b>: if the document simply doesn't contain a PO number, no number of retries will produce a real one — you'll just get a fabricated value. Route those cases to null/"not found" or human review instead.</p>
+<p><b>Self-correcting schemas:</b> ask for both <code>stated_total</code> (what the document says) and <code>calculated_total</code> (sum of extracted line items). A mismatch flags either a misread or a genuine error in the document — automatically.</p>
+<p><b>Feedback loops:</b> in review tools, have the model output a <code>detected_pattern</code> field (e.g. "unchecked-null", "sql-concat") with each finding. When developers dismiss findings, you can analyse which patterns produce false positives and fix those criteria.</p>`,
+  points: ["Doc + failed output + exact error", "Absent data → retries are futile",
+           "stated vs calculated totals catch errors", "detected_pattern enables dismissal analysis"],
+  traps: ["Retrying with the same prompt", "Retrying endlessly for a field the document lacks",
+          "Thinking schema validation catches arithmetic mismatches"],
+  qs: [
+    { q: "Validation shows an invoice's line items don't sum to its total. What should the retry request include to be most effective?",
+      opts: ["The same original prompt again", "The original document, the failed extraction, and the specific validation error describing the mismatch",
+             "Only the error message", "A request to use more tokens"],
+      a: 1, why: "Retry-with-error-feedback works when the model sees what it produced and exactly what's wrong." },
+    { q: "About 15% of shipping forms fail validation because the 'customs code' field is empty; three retries don't help. Investigation shows those forms are domestic shipments with no customs code. What should you do?",
+      opts: ["Increase retries to ten", "Recognise the data is absent; make the field nullable (or conditional on shipment type) and stop retrying",
+             "Ask Claude to infer a likely customs code", "Send those forms to the Batch API"],
+      a: 1, why: "Retries are ineffective when the information isn't in the source. Fix the schema/logic instead." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.5", d: 4, title: "Efficient batch processing",
+  summary: "Batch API: half price, up to a day, no SLA — only for work nobody is waiting on.",
+  know: ["Message Batches API: 50% cost saving, up to 24-hour processing, no latency SLA",
+         "Fine for non-blocking jobs (overnight reports); wrong for blocking ones (pre-merge checks)",
+         "No multi-turn tool calling within a single batch request",
+         "custom_id correlates requests and results",
+         "Plan submission frequency from the SLA; resubmit only failures by custom_id",
+         "Refine the prompt on a sample before batching large volumes"],
+  explain: `<p>The <b>Message Batches API</b> takes many requests at once and processes them asynchronously at <b>50% of the normal price</b>. Most batches finish well within a day, but the only promise is "within 24 hours" — there is <b>no latency SLA</b>.</p>
+<p>So the deciding question is: <b>is anyone blocked waiting?</b> Overnight tech-debt reports, weekly analytics, backfilling 200k documents → batch. Pre-merge checks, live chat, a user waiting on a page → synchronous calls.</p>
+<p>Each request carries a <b><code>custom_id</code></b>. Results may come back in any order; you match them by ID. If 40 of 10,000 fail, <b>resubmit only those 40</b> by custom_id.</p>
+<p>A batch request is a single Messages call; there's no agentic loop inside it, so <b>multi-turn tool use</b> can't happen within one batch item. Single-shot extraction with a forced tool works fine.</p>
+<p><b>SLA maths:</b> if results must be ready within 30 hours of a document arriving and batches can take up to 24 hours, you must submit at least every 6 hours (30 − 24).</p>
+<p>Before sending 100k documents, <b>tune the prompt on a small sample</b> — a mistake at batch scale is expensive.</p>`,
+  points: ["Cheap but slow and unguaranteed", "Blocking work never goes to batch",
+           "custom_id for matching and retries", "No tool loops inside a batch item",
+           "Test on a sample first"],
+  traps: ["Batching pre-merge checks with a 'timeout fallback'", "Assuming results return in order",
+          "Re-running the whole batch for a few failures"],
+  qs: [
+    { q: "Leadership wants to move two workloads to the Batch API to save money: (1) a chatbot answering customer questions live, and (2) a nightly job tagging yesterday's 50,000 support tickets. What do you recommend?",
+      opts: ["Move both", "Move only the nightly tagging job; keep the chatbot synchronous",
+             "Move only the chatbot", "Move neither because batch results arrive out of order"],
+      a: 1, why: "Batch has up to 24h latency and no SLA — fine for non-blocking nightly work, unacceptable for live chat. Out-of-order results are handled with custom_id." },
+    { q: "Documents must be processed within 36 hours of arrival. You use the Batch API, which can take up to 24 hours. What's the longest interval you can wait between batch submissions?",
+      opts: ["36 hours", "24 hours", "12 hours", "6 hours"],
+      a: 2, why: "Worst case = wait time + processing time. 12 + 24 = 36 hours, which just meets the requirement." }
+  ]
+});
+
+TOPICS.push({
+  id: "4.6", d: 4, title: "Multi-instance and multi-pass review",
+  summary: "Use a fresh reviewer, split big reviews into per-file passes plus an integration pass.",
+  know: ["Self-review is weak: the model keeps its reasoning and won't question itself",
+         "Independent review instances beat self-review or extended thinking",
+         "Multi-pass: per-file local passes + cross-file integration pass",
+         "Verification passes with self-reported confidence for routing"],
+  explain: `<p>A model asked to review code it just wrote, in the same conversation, still has the reasoning that produced it — so it tends to confirm its own choices. A <b>second, independent instance</b> that sees only the code (and the requirements), not the generator's chain of thought, catches far more. This beats asking the same instance to "think harder" or turning on extended thinking.</p>
+<p>When a review spans many files, attention gets diluted: some files get deep feedback, others superficial; the same pattern is flagged in one file and approved in another. Fix with <b>multi-pass review</b>: one focused pass per file for local issues, then a separate <b>integration pass</b> that looks at how files interact (data flow, contracts, shared state).</p>
+<p>A verification pass can also output a <b>confidence</b> per finding, used to route: high-confidence findings post automatically, low-confidence ones go to a human or a deeper check. (Treat these as routing signals that need calibration — see 5.5.)</p>`,
+  points: ["Fresh context → honest review", "Per-file depth + integration pass",
+           "Inconsistent feedback across files = attention dilution", "Confidence for routing, after calibration"],
+  traps: ["'Use a bigger context window' for diluted reviews", "Majority voting of 3 identical full passes",
+          "Forcing developers to split PRs as the main fix", "Self-review in the same session"],
+  qs: [
+    { q: "A 20-file PR review gives deep comments on the first files and shallow ones on the rest, and contradicts itself on an identical pattern in two files. How should you restructure it?",
+      opts: ["Use a model with a larger context window", "Per-file review passes for local issues, plus one integration pass for cross-file interactions",
+             "Run the same full review three times and keep issues found twice", "Reject PRs larger than five files"],
+      a: 1, why: "The root cause is attention dilution in one big pass. Focused passes give consistent depth; the integration pass covers cross-file issues." },
+    { q: "Your pipeline generates a migration script and then asks the same conversation to review it. Few bugs are caught. What's the best improvement?",
+      opts: ["Enable extended thinking for the review step", "Have a separate Claude instance, without the generator's reasoning context, review the script",
+             "Ask the same session to 'be critical'", "Lower the temperature"],
+      a: 1, why: "Independent review instances avoid the self-confirmation bias of reviewing within the generating context." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.1", d: 5, title: "Preserving critical information in long interactions",
+  summary: "Pin exact facts in a case-facts block, trim tool noise, and put key findings first.",
+  know: ["Progressive summarisation blurs numbers, dates and commitments",
+         "'Lost in the middle': start and end are processed best; middle can be missed",
+         "Tool results pile up and consume tokens out of proportion to their value",
+         "Each API request must carry the complete conversation history",
+         "Persistent 'case facts' block; trim tool output to relevant fields",
+         "Key findings summary at the START of aggregated input; upstream agents return structured data"],
+  explain: `<p>Long support or research conversations hit two problems. First, <b>summarisation drift</b>: when older turns are summarised to save space, "refund of $1,284.50 promised by 14 March" becomes "customer was promised a refund". Exact values vanish.</p>
+<p>Fix: keep a <b>persistent case-facts block</b> — a small structured section (customer ID, order IDs, amounts, dates, commitments made) that is extracted as facts appear and re-sent with every request, outside whatever gets summarised.</p>
+<p>Second, <b>tool-result bloat</b>: an order lookup returning 60 fields when you need 5 eats context fast. Trim tool output to relevant fields (e.g. in a PostToolUse hook), and have upstream agents return <b>structured, concise data</b> rather than verbose prose.</p>
+<p><b>Lost in the middle:</b> models reliably use the beginning and end of a long input but may overlook the middle. When aggregating many subagent reports, put a <b>key-findings summary at the top</b> and use clear section headers.</p>
+<p>Remember the API is stateless: the full history (or your managed version of it) must be sent each time — which is why managing its size matters.</p>`,
+  points: ["Facts block survives summarisation", "Trim tool results to what matters",
+           "Summary first, details after", "Structured upstream outputs"],
+  traps: ["Letting a rolling summary hold the only copy of key amounts", "Passing raw 50KB tool outputs forward",
+          "Burying the critical finding in the middle of a long merged document"],
+  qs: [
+    { q: "In long support chats, the agent later 'forgets' the exact refund amount and the date it promised, after earlier turns are summarised. What is the best fix?",
+      opts: ["Use a model with a bigger context window", "Maintain a persistent structured case-facts block (IDs, amounts, dates, commitments) included in every request, separate from the summarised history",
+             "Summarise more often", "Ask the customer to repeat the details"],
+      a: 1, why: "Progressive summarisation loses precise values. A pinned facts block preserves them reliably." },
+    { q: "A synthesis agent receives 12 long subagent reports concatenated, and keeps missing findings from reports 5–8. What's the most effective change?",
+      opts: ["Shuffle the report order each run", "Place a structured key-findings summary at the beginning and have subagents return concise structured outputs",
+             "Remove reports 5–8", "Increase temperature"],
+      a: 1, why: "This is the lost-in-the-middle effect. Front-load key findings and reduce verbosity upstream." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.2", d: 5, title: "Escalation and ambiguity resolution",
+  summary: "Escalate on clear triggers; ask clarifying questions when data is ambiguous; never guess.",
+  know: ["Escalation triggers: customer asks for a human, policy exceptions/gaps, unable to progress",
+         "Honour an explicit request for a human immediately",
+         "Sentiment and self-reported confidence are unreliable escalation proxies",
+         "Multiple matching customers → ask for clarification, don't pick heuristically",
+         "Explicit escalation criteria + few-shot examples"],
+  explain: `<p>Good escalation is about <b>clear triggers</b>, not vibes:</p>
+<p><b>The customer explicitly asks for a human</b> → escalate now. Don't try to talk them out of it first. (If they haven't asked and the issue is simple, it's fine to offer to resolve it.) <b>Policy is silent or an exception is needed</b> (e.g. a refund outside the window for a special reason) → escalate; the agent shouldn't invent policy. <b>The agent can't make progress</b> (missing data, repeated failures) → escalate with a structured handoff.</p>
+<p><b>Unreliable proxies:</b> sentiment scores (an angry customer may have a trivial, solvable problem; a calm one may need an exception) and the model's self-rated confidence (not calibrated) are poor escalation triggers.</p>
+<p>When calibration is off — escalating easy cases, attempting hard ones — the first fix is <b>explicit escalation criteria in the prompt with few-shot examples</b> of escalate vs resolve. That addresses the root cause (unclear boundaries) before adding classifiers.</p>
+<p><b>Ambiguous matches:</b> if <code>get_customer("J. Smith")</code> returns three accounts, ask for another identifier (email, postcode, order number). Picking the most recent or most likely is how refunds go to the wrong person.</p>`,
+  points: ["Human requested → escalate immediately", "Policy gap → escalate, don't improvise",
+           "Criteria + examples beats sentiment/confidence", "Multiple matches → ask, never guess"],
+  traps: ["Auto-escalating on negative sentiment", "Self-reported confidence thresholds",
+          "Choosing the 'most recent' of several matching accounts", "Persuading a customer to stay with the bot"],
+  qs: [
+    { q: "A customer writes: 'I want to talk to a real person, please.' Their issue looks like a simple password reset the agent could handle. What should the agent do?",
+      opts: ["Resolve the password reset first, then offer a human", "Escalate to a human immediately, with a structured handoff",
+             "Explain that the bot can handle it faster", "Ask them to rate their frustration"],
+      a: 1, why: "Explicit requests for a human should be honoured immediately." },
+    { q: "lookup_customer('Maria Garcia') returns four matching accounts. What should the agent do?",
+      opts: ["Use the most recently active account", "Use the account with the most orders",
+             "Ask the customer for an additional identifier such as email or order number", "Escalate immediately"],
+      a: 2, why: "Multiple matches require clarification, not heuristic selection. Asking is quick and avoids acting on the wrong account." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.3", d: 5, title: "Error propagation across multi-agent systems",
+  summary: "Subagents report rich, structured errors and recover locally from transient ones; the coordinator decides.",
+  know: ["Structured error context: failure type, attempted query, partial results, alternatives",
+         "Access failures (timeouts) vs valid empty results",
+         "Generic statuses hide valuable context from the coordinator",
+         "Anti-patterns: silently suppressing errors; killing the whole workflow on one failure",
+         "Local recovery in subagents for transient failures",
+         "Coverage annotations in the final output for gaps"],
+  explain: `<p>In a multi-agent system, how a subagent reports failure decides whether the coordinator can recover. Return <b>structured error context</b>: what kind of failure (timeout, rate limit, no access, invalid input), <b>what was attempted</b> (the query/URL), any <b>partial results</b>, and <b>possible alternatives</b> (different source, narrower query).</p>
+<p>The subagent should first handle <b>transient</b> failures itself — a quick retry with backoff — and escalate to the coordinator only what it can't fix, with that context attached.</p>
+<p>Two opposite anti-patterns: <b>silent suppression</b> (catch the timeout, return an empty "success" — the coordinator concludes there's no information) and <b>total failure</b> (one timeout crashes the entire research job, discarding everything else). Also avoid generic messages like "search unavailable" that hide which query failed.</p>
+<p>If the coordinator proceeds with partial data, the final report should carry <b>coverage annotations</b> — e.g. "Regulatory sources for 2025 could not be retrieved; findings in section 3 may be incomplete."</p>`,
+  points: ["Rich errors enable smart recovery", "Retry transient errors locally first",
+           "Never disguise failure as empty success", "Don't abort everything for one failure",
+           "Flag gaps in the final output"],
+  traps: ["Empty result marked successful", "Generic 'failed' after retries with no detail",
+          "Top-level exception that ends the whole workflow"],
+  qs: [
+    { q: "The patent-search subagent hits a rate limit halfway through. Which reporting design lets the coordinator recover best?",
+      opts: ["Return an empty list marked success",
+             "Return a structured error with failure type (rate limit, retryable), the queries attempted, partial results gathered so far, and suggested alternatives",
+             "Throw an exception that stops the whole research run",
+             "Return 'patent search unavailable' after retries"],
+      a: 1, why: "Structured context lets the coordinator decide whether to wait, use partial results, or try another source." },
+    { q: "Two of five sources failed but the coordinator produced the report anyway. What should the final report include?",
+      opts: ["Nothing extra; readers don't need to know", "Coverage annotations noting which areas lack data and why",
+             "A refusal to publish", "Invented placeholder findings"],
+      a: 1, why: "Annotating gaps keeps the output honest and lets readers judge completeness." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.4", d: 5, title: "Context in large codebase exploration",
+  summary: "Delegate exploration to subagents, keep a scratchpad, summarise between phases, /compact, write manifests.",
+  know: ["Context degradation in long sessions: inconsistent answers, vague 'typical pattern' talk",
+         "Scratchpad files persist findings across context boundaries",
+         "Subagents isolate verbose exploration output",
+         "Structured state in manifest files for crash recovery",
+         "Summarise findings before spawning the next phase's subagents; use /compact"],
+  explain: `<p>Long exploration sessions degrade: answers contradict earlier ones, and Claude starts saying things like "this probably follows the typical repository pattern" instead of citing actual code — a sign the specifics have fallen out of usable context.</p>
+<p>Countermeasures:</p>
+<p><b>Subagents for investigation questions</b> — "Find every place auth tokens are validated" goes to a subagent (or the Explore subagent) that reads 40 files in its own context and returns a 15-line answer. <b>Scratchpad files</b> — record key findings (<code>NOTES.md</code>: entry points, data flow, gotchas) so they survive <code>/compact</code>, <code>/clear</code> or a new session. <b>Summarise between phases</b> — condense phase-1 findings before launching phase-2 subagents, so they receive a clean brief. <b>/compact</b> — summarise the conversation when it's getting long.</p>
+<p><b>Crash recovery:</b> long-running agents should periodically export structured state to a <b>manifest</b> (files analysed, findings so far, next steps) so work can resume after a crash without starting over.</p>`,
+  points: ["Vague 'typical pattern' answers = context degradation", "Subagent per question",
+           "Scratchpad survives resets", "Manifest = resumable state"],
+  traps: ["Reading the whole repository into the main session", "Relying solely on a bigger context window",
+          "No persisted state in multi-hour jobs"],
+  qs: [
+    { q: "Three hours into exploring a legacy system, Claude's answers become generic ('this likely uses a standard service layer') and contradict its earlier findings. What is the best response?",
+      opts: ["Keep going; it will recover", "Record key findings in a scratchpad file, then /compact or start fresh with that summary, and delegate further deep-dives to subagents",
+             "Ask Claude to be more specific", "Switch to direct execution"],
+      a: 1, why: "These are classic context-degradation symptoms. Persist findings, reduce context, and isolate verbose exploration." },
+    { q: "An overnight agent analysing 3,000 files crashed at file 2,100 and had to restart from zero. What would have prevented the lost work?",
+      opts: ["A higher max_tokens", "Periodically writing structured state (processed files, findings, next steps) to a manifest file it can resume from",
+             "Using the Batch API", "Plan mode"],
+      a: 1, why: "Structured state persistence enables crash recovery." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.5", d: 5, title: "Human review workflows and confidence calibration",
+  summary: "Averages hide weak spots — measure by segment, calibrate confidence, sample high-confidence output.",
+  know: ["Aggregate accuracy (e.g. 97%) can mask poor performance on specific document types",
+         "Stratified random sampling to measure error rates in high-confidence extractions",
+         "Field-level confidence calibrated on a labelled validation set",
+         "Validate by document type and field before automating",
+         "Route low-confidence extractions to humans"],
+  explain: `<p>"97% accuracy" sounds great until you discover handwritten forms — 5% of volume — are at 60%. <b>Aggregate metrics hide segment failures.</b> Break accuracy down <b>by document type and by field</b> before deciding what to automate.</p>
+<p>Ask the model for <b>field-level confidence</b> (not one score per document). Raw model confidence isn't trustworthy on its own, so <b>calibrate</b> it against a <b>labelled validation set</b>: find the threshold where "high confidence" actually means, say, 99% correct.</p>
+<p>Then route: high-confidence fields flow through automatically; low-confidence ones go to <b>human review</b>.</p>
+<p>Don't stop checking the auto-approved stream. Use <b>stratified random sampling</b> of high-confidence results — sample across each document type and field — so drift or a weak segment shows up quickly rather than being averaged away.</p>`,
+  points: ["Segment metrics by type and field", "Confidence per field", "Calibrate on labelled data",
+           "Sample the 'trusted' output too, stratified"],
+  traps: ["Automating everything because overall accuracy is high", "Trusting uncalibrated self-reported confidence",
+          "Purely random sampling that rarely hits rare document types"],
+  qs: [
+    { q: "Your extraction system shows 96% overall accuracy and leadership wants to remove human review. What should you do first?",
+      opts: ["Remove review; 96% is good", "Measure accuracy by document type and field to check no segment performs poorly before automating",
+             "Ask the model to report a single confidence score per document", "Double the review team"],
+      a: 1, why: "Aggregate accuracy can hide weak segments. Validate per type and field first." },
+    { q: "You route only low-confidence fields to humans. How should you monitor the auto-approved high-confidence fields?",
+      opts: ["No need — they're high confidence", "Stratified random sampling across document types and fields to measure their real error rate",
+             "Review only the first 100 each day", "Ask the model if it was right"],
+      a: 1, why: "Stratified sampling measures the error rate of high-confidence output and ensures rare segments are represented." }
+  ]
+});
+
+TOPICS.push({
+  id: "5.6", d: 5, title: "Provenance and uncertainty in multi-source synthesis",
+  summary: "Keep every claim tied to its source and date; show conflicts instead of picking a winner.",
+  know: ["Attribution is lost during summarisation unless claim–source mappings are kept",
+         "Synthesis agents must preserve and merge structured claim–source mappings",
+         "Conflicting statistics: annotate with sources, don't pick one arbitrarily",
+         "Require publication/collection dates to avoid false contradictions",
+         "Separate well-established from contested findings",
+         "Render content appropriately: financial data as tables, news as prose"],
+  explain: `<p>Each time information is summarised, the link to its source tends to fall off. Prevent this by making subagents output <b>structured claim–source mappings</b>: <code>{claim, evidence_excerpt, source, url/page, date}</code>. The synthesis agent must <b>carry these through and merge them</b>, not rewrite them into unsourced prose.</p>
+<p><b>Conflicts:</b> if one source says the market is $4.2B and another $5.1B, don't silently choose one. Report both with attribution and, where possible, explain the difference (scope, methodology, year).</p>
+<p><b>Dates matter.</b> Two figures can "conflict" simply because one is from 2022 and the other from 2025. Requiring publication or data-collection dates in every finding prevents misreading change over time as contradiction.</p>
+<p>Structure the report to separate <b>well-established</b> findings (multiple independent sources agree) from <b>contested or single-source</b> ones, and present content in its natural form — numbers in tables, narrative developments in prose.</p>`,
+  points: ["Claim + source + date travel together", "Show conflicts with attribution",
+           "Dates explain many apparent conflicts", "Label confidence of findings (established vs contested)"],
+  traps: ["Picking the 'more reputable' number without saying so", "Averaging conflicting statistics",
+          "Dropping dates in summaries"],
+  qs: [
+    { q: "Two credible sources give different unemployment rates for the same region. What should the synthesis agent do?",
+      opts: ["Use the average of the two", "Pick the more recent-looking one silently",
+             "Report both values with their sources and dates, noting the discrepancy and any known reason", "Omit the statistic"],
+      a: 2, why: "Conflicts should be annotated with source attribution, not resolved arbitrarily." },
+    { q: "Final reports contain accurate claims but readers can't tell where they came from, although subagents did find sources. Where is attribution most likely being lost, and what's the fix?",
+      opts: ["In the web search tool; use another search engine", "During summarisation/synthesis; require structured claim–source mappings that the synthesis step must preserve",
+             "In the PDF renderer; switch formats", "In the coordinator's tool_choice"],
+      a: 1, why: "Attribution typically disappears when findings are summarised. Structured claim–source records carried through synthesis keep it." }
+  ]
+});
+
+(function(){
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const dcol = d => `var(--d${d})`;
+const domain = id => DOMAINS.find(x => x.id === id);
+const topicsOf = d => TOPICS.filter(t => t.d === d);
+const LETTERS = ["A","B","C","D"];
+
+/* ---------- persistent progress (window.storage when available) ---------- */
+let progress = { studied: [], exams: [], missed: [] };
+const KEY = "cca-f-progress-v1";
+async function loadProgress(){
+  try{
+    if (window.storage){
+      const r = await window.storage.get(KEY, false);
+      if (r && r.value) progress = Object.assign(progress, JSON.parse(r.value));
+    }
+  }catch(e){ /* first run or storage unavailable */ }
+}
+async function saveProgress(){
+  try{ if (window.storage) await window.storage.set(KEY, JSON.stringify(progress), false); }
+  catch(e){ console.error("Could not save progress", e); }
+}
+const isStudied = id => progress.studied.includes(id);
+
+/* ---------- deterministic shuffle so topic questions don't always answer B ---------- */
+function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
+function shuffle(arr, rnd=Math.random){ const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(rnd()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prepQ(q, seed){
+  const order = shuffle([0,1,2,3], seed ? seeded(seed) : Math.random);
+  return { ...q, opts: order.map(i => q.opts[i]), a: order.indexOf(q.a), orig: q };
+}
+
+/* ---------- state + routing ---------- */
+let state = { view: "home", param: null };
+function go(view, param=null){
+  state = { view, param };
+  render();
+  closeMenu();
+  $("#main").scrollTop = 0; window.scrollTo(0,0);
+  $("#main").focus({preventScroll:true});
+}
+
+/* ---------- sidebar ---------- */
+let openDomains = new Set([1]);
+function renderSide(){
+  const nav = (v, label, p=null) => `<button class="nav-btn ${state.view===v && state.param===p ? "active":""}" data-go="${v}" ${p!==null?`data-p="${p}"`:""}>${label}</button>`;
+  let h = `<div class="brand"><div class="brand-mark">CCA</div><h1>Architect Foundations<small>Study guide · exam guide v1.0</small></h1></div>
+  <input class="search" id="search" type="search" placeholder="Search topics, terms, flags…" aria-label="Search the guide" value="${state.view==="search"?esc(state.param||""):""}">
+  ${nav("home","Start here")}${nav("rules","12 rules that win questions")}${nav("scen","The 6 exam scenarios")}
+  <div class="nav-group">Domains and topics</div>`;
+  for (const d of DOMAINS){
+    const ts = topicsOf(d.id), done = ts.filter(t => isStudied(t.id)).length, pct = Math.round(done/ts.length*100);
+    const open = openDomains.has(d.id);
+    h += `<button class="dom-head" data-dom="${d.id}" aria-expanded="${open}"><i class="dom-dot" style="background:${dcol(d.id)}"></i>D${d.id} ${esc(d.short)}<span class="pct">${d.weight}%</span></button>
+    <div class="dom-meter" title="${done} of ${ts.length} studied"><span style="width:${pct}%;background:${dcol(d.id)}"></span></div>`;
+    if (open){
+      h += `<button class="topic-link ${state.view==="domain"&&state.param===d.id?"active":""}" data-go="domain" data-p="${d.id}"><span class="tid">•</span>Domain overview</button>`;
+      for (const t of ts){
+        h += `<button class="topic-link ${state.view==="topic"&&state.param===t.id?"active":""}" data-go="topic" data-p="${t.id}"><span class="tid">${t.id}</span>${esc(t.title)}${isStudied(t.id)?'<span class="tick" aria-label="studied">✓</span>':""}</button>`;
+      }
+    }
+  }
+  h += `<div class="nav-group">Revise and test</div>${nav("exam","Mock exam (60 questions)")}${nav("qref","Quick reference sheet")}${nav("gloss","Glossary")}${nav("oos","Not on the exam")}`;
+  const total = TOPICS.length, done = progress.studied.length;
+  h += `<div class="nav-group" style="margin-top:22px">Your progress: ${done} of ${total} topics studied</div>`;
+  $("#side").innerHTML = h;
+}
+
+/* ---------- views ---------- */
+function vHome(){
+  const done = progress.studied.length;
+  const best = progress.exams.length ? Math.max(...progress.exams.map(e => e.pct)) : null;
+  return `<h2 class="page">Claude Certified Architect — Foundations</h2>
+  <p class="lede">Everything the exam guide lists, one topic per task statement: what to know, a plain explanation, the traps, and practice questions. ${done ? `You've studied ${done} of ${TOPICS.length} topics${best!==null?`; best mock score ${best}%`:""}.` : "Start with Domain 1 — it's over a quarter of the marks."}</p>
+  <h3 style="margin-top:8px">Where the marks are</h3>
+  <div class="weightbar" role="group" aria-label="Domain weights">${DOMAINS.map(d => `<button style="flex:${d.weight};background:${dcol(d.id)}" data-go="domain" data-p="${d.id}" aria-label="Domain ${d.id}, ${d.weight} percent"><b>${d.weight}%</b><span>D${d.id} ${esc(d.short)}</span></button>`).join("")}</div>
+  <div class="legend">${DOMAINS.map(d => { const ts=topicsOf(d.id); const dn=ts.filter(t=>isStudied(t.id)).length; return `<button data-go="domain" data-p="${d.id}"><i class="dom-dot" style="background:${dcol(d.id)}"></i><span><strong>Domain ${d.id}: ${esc(d.name)}</strong><small>${esc(d.blurb)} ${d.tasks} topics · ${dn} studied</small></span><em>${d.weight}%</em></button>`; }).join("")}</div>
+  <h3>Exam at a glance</h3>
+  <table class="facts">${EXAM_FACTS.map(([k,v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>
+  <div class="callout"><p><b>How questions are written.</b> Each question sits inside a realistic scenario and offers four plausible fixes. The right one is usually the <b>simplest change that fixes the root cause</b>, and anything that must <i>always</i> hold is enforced in code rather than in a prompt. Read the <a href="#" data-go="rules">12 rules</a> before anything else.</p></div>
+  <div class="callout"><p><b>Guide vs current docs.</b> The exam follows exam guide v1.0 (July 2026). If the product has since changed — for example the Task tool was renamed Agent in newer Claude Code — answer the way the guide describes it.</p></div>
+  <h3>A four-week plan</h3>
+  <ol class="plan">${STUDY_PLAN.map(([w,t]) => `<li><b>${esc(w)}</b>${esc(t)}</li>`).join("")}</ol>
+  <div class="actions" style="justify-content:flex-start;margin-top:24px"><button class="btn" data-go="topic" data-p="1.1">Begin with topic 1.1</button><button class="btn ghost" data-go="exam">Take a mock exam</button></div>`;
+}
+
+function vRules(){
+  return `<h2 class="page">12 rules that win questions</h2>
+  <p class="lede">Most questions are decided by one of these patterns. If two answers look right, the one that follows these rules is almost always correct.</p>
+  <div class="rules">${GOLDEN_RULES.map(([t,d],i) => `<div class="rule"><span class="n">${String(i+1).padStart(2,"0")}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}</div>`;
+}
+
+function vScen(){
+  return `<h2 class="page">The 6 exam scenarios</h2>
+  <p class="lede">You'll get 4 of these at random, so prepare for all 6. Each lists what questions in that scenario tend to test.</p>
+  ${SCENARIOS.map((s,i) => `<div class="scen"><h4>${i+1}. ${esc(s.name)}</h4><div class="chips">${s.domains.map(d => `<button class="chip" data-go="domain" data-p="${d}" style="border:0;cursor:pointer"><i style="background:${dcol(d)}"></i>D${d} ${esc(domain(d).short)}</button>`).join("")}</div><p>${esc(s.desc)}</p><b style="font-size:14px">Expect questions on</b><ul>${s.watch.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>`).join("")}`;
+}
+
+function vDomain(id){
+  const d = domain(id), ts = topicsOf(id);
+  return `<span class="chip"><i style="background:${dcol(id)}"></i>Domain ${id} · ${d.weight}% of the exam</span>
+  <h2 class="page">${esc(d.name)}</h2><p class="lede">${esc(d.blurb)}</p>
+  ${ts.map(t => `<button class="sr" data-go="topic" data-p="${t.id}"><b>${t.id} ${esc(t.title)}</b> ${isStudied(t.id)?'<span class="pass" style="font-size:13px">✓ studied</span>':""}<small>${esc(t.summary)}</small></button>`).join("")}
+  <div class="actions" style="justify-content:flex-start"><button class="btn" data-go="topic" data-p="${ts[0].id}">Start ${ts[0].id}</button><button class="btn ghost" data-exam-domain="${id}">Practise this domain only</button></div>`;
+}
+
+function qHTML(q, key, mode){
+  // mode: "topic" (instant feedback)
+  return `<div class="q" data-qkey="${key}"><div class="q-text">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i) => `<button class="opt" data-pick="${i}"><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join("")}</div><div class="whyslot"></div></div>`;
+}
+const topicQs = {};
+function vTopic(id){
+  const i = TOPICS.findIndex(t => t.id === id), t = TOPICS[i], d = domain(t.d);
+  const prev = TOPICS[i-1], next = TOPICS[i+1];
+  const qs = t.qs.map((q,k) => prepQ(q, t.id+"-"+k));
+  topicQs[id] = qs;
+  return `<div class="topic-head"><span class="chip"><i style="background:${dcol(t.d)}"></i>D${t.d} ${esc(d.short)}</span><span class="tidbig">Task ${t.id}</span>
+  <button class="studied" data-studied="${t.id}" aria-pressed="${isStudied(t.id)}">${isStudied(t.id)?"✓ Studied":"Mark as studied"}</button></div>
+  <h2 class="page">${esc(t.title)}</h2><p class="lede">${esc(t.summary)}</p>
+  <div class="box"><h4>What the exam guide expects you to know</h4><ul>${t.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul></div>
+  <h3>Explanation</h3><div class="explain">${t.explain}</div>
+  ${t.code ? `<div class="codelabel">Example (${esc(t.code.lang)})</div><pre><code>${esc(t.code.text)}</code></pre>` : ""}
+  <div class="box remember"><h4>Remember</h4><ul>${t.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+  <div class="box traps"><h4>Wrong-answer patterns to reject</h4><ul>${t.traps.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+  <h3>Practice questions</h3>
+  ${qs.map((q,k) => qHTML(q, id+"|"+k)).join("")}
+  <div class="pager">${prev?`<button data-go="topic" data-p="${prev.id}"><small>Previous</small>${prev.id} ${esc(prev.title)}</button>`:"<span></span>"}
+  ${next?`<button data-go="topic" data-p="${next.id}" style="text-align:right"><small>Next</small>${next.id} ${esc(next.title)}</button>`:`<button data-go="exam" style="text-align:right"><small>Finished all topics</small>Take the mock exam</button>`}</div>`;
+}
+
+function vQref(){
+  return `<h2 class="page">Quick reference sheet</h2><p class="lede">The facts, flags and file paths that questions hinge on. Read this the morning of the exam.</p>
+  ${QUICK_REF.map(s => `<div class="qr"><h4>${esc(s.title)}</h4><table>${s.rows.map(([a,b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("")}</table></div>`).join("")}`;
+}
+function vGloss(){
+  const g = GLOSSARY.slice().sort((a,b) => a[0].localeCompare(b[0]));
+  return `<h2 class="page">Glossary</h2><p class="lede">${g.length} terms used across the exam guide, in plain words.</p>
+  <div class="gl">${g.map(([t,d]) => `<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div>`;
+}
+function vOos(){
+  return `<h2 class="page">Not on the exam</h2><p class="lede">The guide explicitly excludes these. If an answer option leans on one of them, it's usually a distractor — and you don't need to study them.</p>
+  <ul class="oos">${OUT_OF_SCOPE.map(o => `<li>${esc(o)}</li>`).join("")}</ul>`;
+}
+
+/* ---------- search ---------- */
+function vSearch(term){
+  const q = (term||"").trim().toLowerCase();
+  if (!q) return `<h2 class="page">Search</h2><p class="empty">Type a word like <code>tool_choice</code>, <code>hooks</code> or <code>batch</code>.</p>`;
+  const strip = s => s.replace(/<[^>]+>/g," ");
+  const hit = s => strip(s).toLowerCase().includes(q);
+  const mark = s => esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m => `<mark>${m}</mark>`);
+  const topics = TOPICS.filter(t => [t.title,t.summary,t.explain,...t.know,...t.points,...t.traps,(t.code||{}).text||""].some(hit));
+  const terms = GLOSSARY.filter(([a,b]) => hit(a)||hit(b));
+  const refs = []; QUICK_REF.forEach(s => s.rows.forEach(r => { if (hit(r[0])||hit(r[1])) refs.push([s.title,...r]); }));
+  let h = `<h2 class="page">Results for “${esc(term)}”</h2>`;
+  if (!topics.length && !terms.length && !refs.length) return h + `<p class="empty">Nothing matched. Try a shorter word, or browse the <a href="#" data-go="gloss">glossary</a>.</p>`;
+  if (topics.length) h += `<h3>Topics (${topics.length})</h3>` + topics.map(t => `<button class="sr" data-go="topic" data-p="${t.id}"><b>${t.id} ${mark(t.title)}</b><small>${mark(t.summary)}</small></button>`).join("");
+  if (refs.length) h += `<h3>Quick reference (${refs.length})</h3><div class="qr"><table>${refs.map(([s,a,b]) => `<tr><td>${mark(a)}</td><td>${mark(b)} <span class="empty" style="font-size:12.5px">— ${esc(s)}</span></td></tr>`).join("")}</table></div>`;
+  if (terms.length) h += `<h3>Glossary (${terms.length})</h3><div class="gl">${terms.map(([a,b]) => `<div><b>${mark(a)}</b><span>${mark(b)}</span></div>`).join("")}</div>`;
+  return h;
+}
+
+/* ---------- mock exam ---------- */
+let exam = null;
+function allQs(filterDomain){
+  const out = [];
+  TOPICS.forEach(t => { if (!filterDomain || t.d === filterDomain) t.qs.forEach((q,k) => out.push({ ...q, topic: t.id, d: t.d, key: t.id+"|"+k })); });
+  return out;
+}
+function startExam(kind, param){
+  let pool;
+  if (kind === "full") pool = allQs();
+  else if (kind === "quick") pool = shuffle(allQs()).slice(0, 20);
+  else if (kind === "domain") pool = allQs(param);
+  else if (kind === "missed") pool = allQs().filter(q => progress.missed.includes(q.key));
+  if (!pool.length) return;
+  exam = { kind, param, instant: !!state.instant, qs: shuffle(pool).map(q => ({ ...prepQ(q), topic: q.topic, d: q.d, key: q.key })), i: 0, answers: [], done: false };
+  go("exam");
+}
+function vExam(){
+  if (!exam){
+    const hist = progress.exams.slice(-5).reverse();
+    return `<h2 class="page">Mock exam</h2><p class="lede">${allQs().length} original scenario-style questions covering all 30 task statements. Options are shuffled every time.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin:8px 0 4px;cursor:pointer"><input type="checkbox" id="instant" ${state.instant?"checked":""}> Show the answer after each question (practice mode)</label>
+    <div class="exam-setup">
+      <button data-start="full"><b>Full mock · 60</b><small>All questions, shuffled. Closest to the real thing; give yourself 120 minutes.</small></button>
+      <button data-start="quick"><b>Quick set · 20</b><small>Random 20 for a daily check.</small></button>
+      ${DOMAINS.map(d => `<button data-start="domain" data-p="${d.id}"><b><i class="dom-dot" style="display:inline-block;background:${dcol(d.id)};margin-right:6px"></i>Domain ${d.id} only</b><small>${esc(d.name)} · ${allQs(d.id).length} questions</small></button>`).join("")}
+      <button data-start="missed" ${progress.missed.length?"":"disabled style='opacity:.5;cursor:default'"}><b>Retry missed · ${progress.missed.length}</b><small>Questions you've got wrong before.</small></button>
+    </div>
+    <div class="callout"><p>The real pass mark is 720 on a scaled 100–1,000 range, and Anthropic doesn't publish how raw scores convert. Treat <b>80% or more here</b> as your signal that you're ready.</p></div>
+    ${hist.length?`<h3>Recent attempts</h3><table class="facts">${hist.map(e => `<tr><td>${esc(e.date)}</td><td>${esc(e.label)}: <b class="${e.pct>=80?"pass":e.pct>=70?"":"fail"}">${e.pct}%</b> (${e.right}/${e.total})</td></tr>`).join("")}</table>`:""}`;
+  }
+  if (exam.done) return vExamResult();
+  const q = exam.qs[exam.i], ans = exam.answers[exam.i];
+  const answered = ans !== undefined, showFeedback = exam.instant && answered && exam.revealed === exam.i;
+  return `<div class="exam-bar"><span>Question ${exam.i+1} of ${exam.qs.length}</span><button class="btn ghost" data-exam-quit style="padding:6px 12px">End exam</button></div>
+  <div class="progress"><span style="width:${(exam.i)/exam.qs.length*100}%"></span></div>
+  <div class="q"><div class="q-meta"><i class="dom-dot" style="display:inline-block;background:${dcol(q.d)};margin-right:6px"></i>Domain ${q.d} · task ${q.topic}</div><div class="q-text">${esc(q.q)}</div>
+  <div class="opts">${q.opts.map((o,i) => { let c = ""; if (showFeedback){ if (i===q.a) c="correct"; else if (i===ans) c="wrong"; } else if (ans===i) c="picked"; return `<button class="opt ${c}" data-ans="${i}" ${showFeedback?"disabled":""}><span class="k">${LETTERS[i]}</span><span>${esc(o)}</span></button>`; }).join("")}</div>
+  ${showFeedback?`<div class="why"><b class="${ans===q.a?"pass":"fail"}">${ans===q.a?"Correct":"Not quite — the answer is "+LETTERS[q.a]}</b>${esc(q.why)}</div>`:""}</div>
+  <div class="actions">${exam.i>0&&!exam.instant?`<button class="btn ghost" data-exam-prev>Back</button>`:""}
+  ${exam.instant && answered && exam.revealed !== exam.i ? `<button class="btn" data-exam-check>Check answer</button>` :
+    `<button class="btn" data-exam-next ${answered?"":"disabled"}>${exam.i===exam.qs.length-1?"Finish and see score":"Next question"}</button>`}</div>`;
+}
+function finishExam(){
+  exam.done = true;
+  const right = exam.qs.filter((q,i) => exam.answers[i] === q.a).length;
+  const pct = Math.round(right/exam.qs.length*100);
+  exam.qs.forEach((q,i) => {
+    const wrong = exam.answers[i] !== q.a;
+    if (wrong && !progress.missed.includes(q.key)) progress.missed.push(q.key);
+    if (!wrong) progress.missed = progress.missed.filter(k => k !== q.key);
+  });
+  const label = exam.kind==="full"?"Full mock":exam.kind==="quick"?"Quick 20":exam.kind==="missed"?"Missed questions":"Domain "+exam.param;
+  progress.exams.push({ date: new Date().toLocaleDateString(), label, pct, right, total: exam.qs.length });
+  saveProgress();
+}
+function vExamResult(){
+  const right = exam.qs.filter((q,i) => exam.answers[i] === q.a).length, total = exam.qs.length, pct = Math.round(right/total*100);
+  const byD = DOMAINS.map(d => { const qs = exam.qs.map((q,i)=>({q,i})).filter(x => x.q.d===d.id); const r = qs.filter(x => exam.answers[x.i]===x.q.a).length; return { d, n: qs.length, r }; }).filter(x => x.n);
+  const wrong = exam.qs.map((q,i)=>({q,i})).filter(x => exam.answers[x.i] !== x.q.a);
+  const verdict = pct>=80 ? ["pass","Ready-level score."] : pct>=70 ? ["","Borderline — review the weak domains below."] : ["fail","Not there yet — study the topics you missed, then retry."];
+  return `<h2 class="page">Your result</h2>
+  <div class="score"><div class="big ${verdict[0]}">${pct}%</div><div><div class="verdict">${right} of ${total} correct</div><div class="empty">${verdict[1]}</div></div></div>
+  <h3>By domain</h3><div class="dbars">${byD.map(x => { const p = Math.round(x.r/x.n*100); return `<div class="dbar"><span>D${x.d.id} ${esc(x.d.short)}</span><div class="t"><span style="width:${p}%;background:${dcol(x.d.id)}"></span></div><b>${p}%</b></div>`; }).join("")}</div>
+  <div class="actions" style="justify-content:flex-start"><button class="btn" data-exam-new>Start another</button>${wrong.length?`<button class="btn ghost" data-start="missed">Retry the ${wrong.length} I missed</button>`:""}</div>
+  ${wrong.length?`<h3>Review what you missed</h3><div class="result-list">${wrong.map(({q,i}) => `<div class="q"><div class="q-meta">Task ${q.topic} · <a href="#" data-go="topic" data-p="${q.topic}">open topic</a></div><div class="q-text">${esc(q.q)}</div>
+    <div class="opts">${q.opts.map((o,k) => `<div class="opt ${k===q.a?"correct":k===exam.answers[i]?"wrong":""}"><span class="k">${LETTERS[k]}</span><span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="why"><b>Why</b>${esc(q.why)}</div></div>`).join("")}</div>`:`<p class="pass" style="font-weight:600">Every answer correct.</p>`}`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  renderSide();
+  const v = state.view, p = state.param;
+  const titles = { home:"Start here", rules:"12 rules", scen:"Scenarios", qref:"Quick reference", gloss:"Glossary", oos:"Not on the exam", exam:"Mock exam", search:"Search" };
+  let html;
+  if (v==="home") html = vHome();
+  else if (v==="rules") html = vRules();
+  else if (v==="scen") html = vScen();
+  else if (v==="domain") html = vDomain(p);
+  else if (v==="topic") html = vTopic(p);
+  else if (v==="qref") html = vQref();
+  else if (v==="gloss") html = vGloss();
+  else if (v==="oos") html = vOos();
+  else if (v==="exam") html = vExam();
+  else if (v==="search") html = vSearch(p);
+  $("#view").innerHTML = html;
+  $("#topTitle").textContent = v==="topic" ? `${p} ${TOPICS.find(t=>t.id===p).title}` : v==="domain" ? `Domain ${p}` : titles[v];
+  bindSearch();
+}
+
+function bindSearch(){
+  const s = $("#search"); if (!s) return;
+  s.oninput = () => { const val = s.value; if (val.trim()){ state = { view:"search", param: val }; $("#view").innerHTML = vSearch(val); $("#topTitle").textContent = "Search"; } else go("home"); };
+  if (state.view === "search"){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("button, a"); if (!el) return;
+  if (el.dataset.go){ e.preventDefault(); const p = el.dataset.p; const v = el.dataset.go;
+    const param = v==="domain" ? Number(p) : (p ?? null);
+    if (v==="topic") openDomains.add(TOPICS.find(t=>t.id===p).d);
+    if (v==="domain") openDomains.add(Number(p));
+    if (v==="exam" && exam && exam.done) exam = null;
+    go(v, param); return; }
+  if (el.dataset.dom){ const d = Number(el.dataset.dom); openDomains.has(d) ? openDomains.delete(d) : openDomains.add(d); renderSide(); bindSearch(); return; }
+  if (el.dataset.studied){ const id = el.dataset.studied;
+    progress.studied = isStudied(id) ? progress.studied.filter(x => x!==id) : [...progress.studied, id];
+    saveProgress(); el.setAttribute("aria-pressed", isStudied(id)); el.textContent = isStudied(id) ? "✓ Studied" : "Mark as studied"; renderSide(); bindSearch(); return; }
+  if (el.dataset.pick !== undefined){ // topic page practice question
+    const box = el.closest(".q"); const [tid, k] = box.dataset.qkey.split("|"); const q = topicQs[tid][k]; const pick = Number(el.dataset.pick);
+    box.querySelectorAll(".opt").forEach((b,i) => { b.disabled = true; if (i===q.a) b.classList.add("correct"); else if (i===pick) b.classList.add("wrong"); });
+    box.querySelector(".whyslot").innerHTML = `<div class="why"><b class="${pick===q.a?"pass":"fail"}">${pick===q.a?"Correct":"Not quite — the answer is "+LETTERS[q.a]}</b>${esc(q.why)}</div>`;
+    return; }
+  if (el.dataset.start){ state.instant = !!($("#instant") && $("#instant").checked); startExam(el.dataset.start, el.dataset.p ? Number(el.dataset.p) : null); return; }
+  if (el.dataset.examDomain){ state.instant = true; startExam("domain", Number(el.dataset.examDomain)); return; }
+  if (el.dataset.ans !== undefined && exam){ exam.answers[exam.i] = Number(el.dataset.ans); if (exam.instant) exam.revealed = exam.i; render(); return; }
+  if (el.hasAttribute("data-exam-check")){ exam.revealed = exam.i; render(); return; }
+  if (el.hasAttribute("data-exam-next")){ if (exam.i < exam.qs.length-1){ exam.i++; render(); } else { finishExam(); render(); } window.scrollTo(0,0); return; }
+  if (el.hasAttribute("data-exam-prev")){ exam.i--; render(); return; }
+  if (el.hasAttribute("data-exam-quit")){ if (exam.answers.filter(a => a!==undefined).length){ exam.qs = exam.qs.slice(0, exam.answers.length); finishExam(); } else exam = null; render(); return; }
+  if (el.hasAttribute("data-exam-new")){ exam = null; go("exam"); return; }
+});
+document.addEventListener("change", e => { if (e.target.id === "instant") state.instant = e.target.checked; });
+
+/* mobile menu */
+function closeMenu(){ $("#side").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false"); }
+$("#menuBtn").addEventListener("click", () => { const o = $("#side").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+document.addEventListener("click", e => { if ($("#side").classList.contains("open") && !e.target.closest("#side") && !e.target.closest("#menuBtn")) closeMenu(); });
+
+/* boot */
+render();
+loadProgress().then(render);
+})();
+
+</script>
+</body>
+</html>
